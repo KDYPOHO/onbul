@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온말 ONMAL — 게임 음성 통역 자막</title>
+<meta name="description" content="게임 중 팀원의 외국어 음성을 내 PC에서 알아듣고, 번역해서 게임 화면 위 자막으로 보여 주는 무료 통역 앱.">
+<link rel="icon" href="../assets/onmal-icon.png">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../"><img src="../assets/studio-mark.svg" alt="" width="22" height="22">온말 · 봉화 <small>홈</small></a>
+  <nav aria-label="주요 메뉴">
+    <a href="#how">쓰는 법</a>
+    <a href="#private">내 PC에서</a>
+    <a href="#words">게임 용어집</a>
+    <a href="../bonghwa/">봉화</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <canvas id="wave" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 class="title"><img src="../assets/onmal-icon.png" alt="" width="64" height="64"><span>온말</span></h1>
+      <p class="lede">모든 말이, 내 말이 되도록.</p>
+      <p class="sub">게임 중 팀원의 외국어 음성을 내 PC에서 알아듣고, 번역해서 게임 화면 위 자막으로 보여 주는 무료 통역 앱입니다.</p>
+      <div class="caption-demo" aria-label="자막 예시">
+        <p class="src" lang="en">Come to B, Jett is pushing.</p>
+        <p class="dst">B 사이트로 와 줘, 제트가 밀고 있어.</p>
+        <small>설명용 예시 문장</small>
+      </div>
+      <div class="cta">
+        <a class="btn" data-link="discord">디스코드 참여하기</a>
+        <a class="btn ghost" data-link="instagram">인스타그램 보기</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>소리를 고르고, 시작을 누르면 끝</h2>
+    <ol class="steps">
+      <li><b>번역할 소리를 고릅니다.</b> 디스코드, 게임 보이스 같은 프로그램을 고르면 그 소리만 듣습니다.</li>
+      <li><b>번역할 언어를 정합니다.</b> 상대 언어는 자동으로 알아냅니다. 기본은 한국어와 영어입니다.</li>
+      <li><b>시작을 누릅니다.</b> 자막이 게임 위에 떠 있는 별도 창에 나옵니다. 말이 끝나기 전에 흐린 글씨로 먼저 보여 줍니다.</li>
+    </ol>
+  </section>
+
+  <section id="private" class="private">
+    <h2>내 말은 내 PC를 떠나지 않습니다</h2>
+    <div class="points">
+      <p><b>인식도 번역도 내 PC에서.</b> 계정이 필요 없고, 음성과 자막 내용을 외부 서버로 보내거나 파일로 남기지 않습니다. 모델을 내려받을 때와 Steam을 쓸 때만 인터넷에 연결합니다.</p>
+      <p><b>게임에 끼어들지 않습니다.</b> 자막은 온말의 독립된 창에 나옵니다. 게임 프로그램이나 메모리를 건드리지 않습니다.</p>
+      <p><b>무료입니다.</b> 광고도 결제도 구독도 없습니다. 개인이 만드는 비수익 프로젝트입니다.</p>
+    </div>
+  </section>
+
+  <section id="words" class="words">
+    <h2>게임에서 쓰는 말은, 게임에서 쓰는 대로</h2>
+    <p class="words-intro">요원 이름, 무기, 지도 위치처럼 일반 번역기가 자주 틀리는 말을 게임별 용어집으로 지킵니다. 내 용어도 직접 추가할 수 있습니다.</p>
+    <table class="glossary">
+      <caption>용어집 예시 (발로란트)</caption>
+      <thead><tr><th scope="col">한국어</th><th scope="col">English</th><th scope="col">다르게 부르는 말</th></tr></thead>
+      <tbody>
+        <tr><td>제트</td><td>Jett</td><td>젯트</td></tr>
+        <tr><td>브림스톤</td><td>Brimstone</td><td>브림, Brim</td></tr>
+        <tr><td>밴달</td><td>Vandal</td><td></td></tr>
+        <tr><td>오퍼</td><td>Operator</td><td></td></tr>
+      </tbody>
+    </table>
+    <dl class="facts">
+      <div><dt>가격</dt><dd>무료</dd></div>
+      <div><dt>환경</dt><dd>Windows 11 64비트 · Steam</dd></div>
+      <div><dt>언어</dt><dd>한국어 ↔ 영어</dd></div>
+      <div><dt>처리</dt><dd>내 PC, 계정 없이</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-links">
+    <a data-link="discord">디스코드</a>
+    <a data-link="instagram">인스타그램</a>
+  </div>
+  <p>자막은 AI 음성 인식과 기계 번역이 자동으로 만든 결과여서 틀릴 수 있습니다. 온말은 내가 참여하고 있는 음성 대화에서만 써 주세요. 함께 대화하는 사람에게 사용 사실을 알려 주세요.</p>
+  <p>사용한 공개 모델: Whisper(OpenAI, MIT), Silero VAD(MIT), OPUS-MT(Helsinki-NLP, CC BY 4.0). 게임 이름과 게임 속 명칭은 각 권리자의 상표이며, 온말은 해당 게임사와 제휴하지 않았습니다.</p>
+  <p>이 사이트는 방문 정보를 수집하지 않고 쿠키와 분석 도구를 쓰지 않습니다. © 2026 온말</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>

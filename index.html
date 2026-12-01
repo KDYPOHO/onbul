@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>온말 · 봉화</title>
+<meta name="description" content="게임 음성 통역 앱 온말, 근미래 부산 5대5 전술 슈팅 봉화. 같은 팀이 만듭니다.">
+<link rel="icon" href="assets/studio-mark.svg">
+<link rel="stylesheet" href="assets/base.css">
+<style>
+  :root { --bg: #13110f; --ink: #efe6d6; --muted: #a39a8a; --accent: #e3a84a; --on-accent: #13110f; }
+  .split { display: grid; grid-template-columns: 1fr 1fr; min-height: 100svh; }
+  .panel { position: relative; overflow: hidden; display: grid; align-items: end; text-decoration: none; color: var(--ink); isolation: isolate; }
+  .panel canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; transition: filter .5s; filter: brightness(.8); }
+  .panel:hover canvas, .panel:focus-visible canvas { filter: brightness(1.08); }
+  .panel:focus-visible { outline-offset: -6px; }
+  .copy { padding: 0 clamp(1.2rem, 4vw, 4rem) clamp(3rem, 10vh, 6rem); max-width: 34rem; }
+  .copy h2 { font: 800 clamp(3.5rem, 8vw, 6.5rem)/1 var(--serif); }
+  .copy .what { margin-top: .5rem; font: 400 clamp(1.1rem, 2vw, 1.45rem)/1.45 var(--serif); }
+  .copy p:not(.what) { margin-top: .8rem; color: var(--muted); max-width: 36ch; }
+  .copy .go { display: inline-block; margin-top: 1.4rem; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+  .onmal .copy h2 { color: #f2e8d6; } .onmal .go { color: #d9a84e; }
+  .bonghwa .copy h2 { color: #ebe4d3; } .bonghwa .go { color: #f2a541; }
+  .bonghwa { border-left: 1px solid rgba(239,230,214,.12); }
+  .intro { position: absolute; top: 5.2rem; left: 50%; translate: -50% 0; text-align: center; width: min(90%, 30rem); font-size: .95rem; color: var(--muted); z-index: 2; pointer-events: none; }
+  @media (max-width: 760px) {
+    .split { grid-template-columns: 1fr; }
+    .panel { min-height: 80svh; }
+    .bonghwa { border-left: 0; border-top: 1px solid rgba(239,230,214,.12); }
+    .intro { position: static; translate: none; margin: 5rem auto 0; padding: 0 1rem; }
+  }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="./"><img src="assets/studio-mark.svg" alt="" width="22" height="22">온말 · 봉화</a>
+  <nav aria-label="제품">
+    <a href="onmal/">온말</a>
+    <a href="bonghwa/">봉화</a>
+  </nav>
+</header>
+<main>
+  <p class="intro">게임하는 사람이 만드는, 게임을 위한 두 가지</p>
+  <div class="split">
+    <a class="panel onmal" href="onmal/">
+      <canvas id="wave" aria-hidden="true"></canvas>
+      <div class="copy">
+        <h2>온말</h2>
+        <p class="what">외국 팀원의 말이 게임 화면 위 자막으로.</p>
+        <p>내 PC에서 듣고 번역하는 무료 음성 통역 앱. 계정도 광고도 없습니다.</p>
+        <span class="go">온말 보러 가기</span>
+      </div>
+    </a>
+    <a class="panel bonghwa" href="bonghwa/">
+      <canvas id="fire" aria-hidden="true"></canvas>
+      <div class="copy">
+        <h2>봉화</h2>
+        <p class="what">근미래 부산, 봉수대에 불이 오른다.</p>
+        <p>불씨단과 등대지기가 맞붙는 5대5 라운드전 전술 슈팅. Steam 무료 출시 예정.</p>
+        <span class="go">봉화 보러 가기</span>
+      </div>
+    </a>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot-links">
+    <a href="onmal/">온말</a>
+    <a href="bonghwa/">봉화</a>
+    <a href="https://www.instagram.com/onmal05/" target="_blank" rel="noopener">온말 인스타그램</a>
+  </div>
+  <p>이 사이트는 방문 정보를 수집하지 않고 쿠키와 분석 도구를 쓰지 않습니다. © 2026</p>
+</footer>
+<script type="module">
+  import { voiceField, fireScene } from "./assets/scenes.js";
+  voiceField(document.getElementById("wave"));
+  fireScene(document.getElementById("fire"));
+</script>
+</body>
+</html>

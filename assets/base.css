@@ -1,0 +1,39 @@
+/* 온말·봉화 공통: 글꼴(이 사이트에 직접 넣음, 외부 요청 없음), 상단 막대, 버튼, 바닥글 */
+@font-face { font-family: "Nanum Myeongjo"; font-weight: 400; font-display: swap; src: url("fonts/NanumMyeongjo-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Nanum Myeongjo"; font-weight: 800; font-display: swap; src: url("fonts/NanumMyeongjo-ExtraBold.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 400; font-display: swap; src: url("fonts/Pretendard-Regular.woff2") format("woff2"); }
+@font-face { font-family: "Pretendard"; font-weight: 700; font-display: swap; src: url("fonts/Pretendard-Bold.woff2") format("woff2"); }
+
+:root {
+  --serif: "Nanum Myeongjo", serif;
+  --sans: "Pretendard", system-ui, sans-serif;
+  --pad: clamp(1rem, 6vw, 6rem);
+}
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font: 400 1.0625rem/1.7 var(--sans); word-break: keep-all; overflow-wrap: anywhere; }
+img { display: block; max-width: 100%; }
+a { color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1rem var(--pad); background: linear-gradient(var(--bg), transparent); }
+.home { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-weight: 700; font-size: .95rem; }
+.home small { font-weight: 400; color: var(--muted); }
+.bar nav { display: flex; gap: clamp(.8rem, 2.5vw, 2rem); font-size: .95rem; }
+.bar nav a { text-decoration: none; opacity: .8; }
+.bar nav a:hover, .bar nav a[aria-current] { opacity: 1; }
+.bar nav a[aria-current] { color: var(--accent); }
+
+.btn { display: inline-block; padding: .85rem 1.4rem; border-radius: 2px; background: var(--accent); color: var(--on-accent);
+  font-weight: 700; text-decoration: none; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 50%, transparent); }
+.btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--ink); filter: none; }
+.btn[aria-disabled="true"] { opacity: .55; cursor: default; }
+
+.foot { padding: 3rem var(--pad); border-top: 1px solid color-mix(in srgb, var(--ink) 15%, transparent); font-size: .9rem; color: var(--muted); display: grid; gap: .5rem; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 1.5rem; font-size: 1rem; color: var(--ink); margin-bottom: .5rem; }
+
+@media (max-width: 760px) { .bar nav { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

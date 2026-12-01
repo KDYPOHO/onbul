@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>봉화 BONGHWA — 근미래 부산 5대5 전술 슈팅</title>
+<meta name="description" content="근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.">
+<link rel="stylesheet" href="../assets/base.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar">
+  <a class="home" href="../"><img src="../assets/studio-mark.svg" alt="" width="22" height="22">온말 · 봉화 <small>홈</small></a>
+  <nav aria-label="주요 메뉴">
+    <a href="#signal">이야기</a>
+    <a href="#sides">캐릭터</a>
+    <a href="#play">게임 방식</a>
+    <a href="#map">맵</a>
+    <a href="../onmal/">온말</a>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <canvas id="fire" aria-hidden="true"></canvas>
+    <div class="hero-copy">
+      <h1 class="title"><span>봉</span><span>화</span></h1>
+      <p class="lede">근미래 부산.<br>누군가 봉수대에<br>불을 올리려 한다.</p>
+      <p class="sub">5대5 라운드전 전술 슈팅 · Steam 무료 출시 예정</p>
+      <div class="cta">
+        <a class="btn" href="#" data-link="discord">디스코드 참여하기</a>
+        <a class="btn ghost" href="#" data-link="instagram">인스타그램 보기</a>
+      </div>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">아래로 내리면 불이 하나씩 오릅니다</p>
+  </section>
+
+  <section id="signal" class="signal">
+    <div class="signal-pin">
+      <div class="torches" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="signal-text">
+        <h2>다섯 개의 불</h2>
+        <p class="intro">조선의 봉수는 불의 개수로 위급함을 알렸습니다. 2041년 부산, 그 신호가 다시 쓰입니다.</p>
+        <ol class="steps">
+          <li><b>하나.</b> 평시. 광안대교 위로 드론 택배가 오가는 평범한 밤.</li>
+          <li><b>둘.</b> 불씨단이 나타난다. 나라와 사회에 등을 돌린 사람들이 모였다.</li>
+          <li><b>셋.</b> 그들이 옛 봉수대를 노린다. 불을 올리면 도시 전체 통신이 끊긴다.</li>
+          <li><b>넷.</b> 등대지기 출동. 자기 동네를 지키는 국가 특수대응부대.</li>
+          <li><b>다섯.</b> 접전. 갈매산 골목과 부두에서 10명이 맞붙는다.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="sides" class="sides">
+    <h2 class="sides-title">두 진영, 열한 명</h2>
+    <div class="side guard">
+      <div class="side-head">
+        <h3>등대지기</h3>
+        <p>수비. 남색 전술 쾌자를 입은 국가 공무원들. 봉수대를 끝까지 지킨다.</p>
+      </div>
+      <ul class="roster">
+        <li><img src="img/chars/doyun.jpg" alt="도윤, 남색 쾌자를 입은 등대지기 팀장" loading="lazy"><b>도윤</b><span>팀장</span></li>
+        <li><img src="img/chars/haneul.jpg" alt="하늘, 긴 검은 머리의 등대지기 정찰 요원" loading="lazy"><b>하늘</b><span>정찰·통신</span></li>
+        <li><img src="img/chars/taeo.jpg" alt="태오, 근육질 등대지기 돌격 요원" loading="lazy"><b>태오</b><span>돌격</span></li>
+        <li><img src="img/chars/seoyun.jpg" alt="서윤, 의무 완장을 찬 등대지기 의무 요원" loading="lazy"><b>서윤</b><span>의무·지원</span></li>
+        <li><img src="img/chars/kangmin.jpg" alt="강민, 저격총을 멘 등대지기 저격수" loading="lazy"><b>강민</b><span>저격</span></li>
+      </ul>
+    </div>
+    <div class="side ember">
+      <div class="side-head">
+        <h3>불씨단</h3>
+        <p>공격. 진홍 철릭에 금색 매듭. 저마다의 불만으로 모인 사람들이 봉화를 올리려 한다.</p>
+      </div>
+      <ul class="roster">
+        <li><img src="img/chars/jiho.jpg" alt="지호, 진홍 철릭을 입은 불씨단 현장 리더" loading="lazy"><b>지호</b><span>현장 리더</span></li>
+        <li><img src="img/chars/hangyeol.jpg" alt="한결, 탄띠를 두른 불씨단 지원 요원" loading="lazy"><b>한결</b><span>지원</span></li>
+        <li><img src="img/chars/dain.jpg" alt="다인, 포니테일의 불씨단 저격수" loading="lazy"><b>다인</b><span>저격</span></li>
+        <li><img src="img/chars/seokwoo.jpg" alt="석우, 소매를 걷은 불씨단 돌격 요원" loading="lazy"><b>석우</b><span>돌격</span></li>
+        <li><img src="img/chars/mir.jpg" alt="미르, 고글을 쓴 불씨단 기술 요원" loading="lazy"><b>미르</b><span>기술</span></li>
+        <li><img src="img/chars/hina.jpg" alt="히나, 긴 검은 머리의 불씨단 요원" loading="lazy"><b>히나</b><span>침투</span></li>
+      </ul>
+    </div>
+    <p class="note">캐릭터 그림은 제작 중인 콘셉트 아트입니다. 실제 게임 모습과 다를 수 있습니다.</p>
+  </section>
+
+  <section id="play" class="play">
+    <h2>어떻게 싸우나</h2>
+    <div class="modes">
+      <article>
+        <h3>봉화 올리기</h3>
+        <p>불씨단은 봉수대 A나 B에 불을 붙이고, 등대지기는 막거나 끈다. 라운드마다 장비를 사고, 먼저 13라운드를 이기면 승리. 12라운드 뒤 공수를 바꾼다.</p>
+      </article>
+      <article>
+        <h3>팀 데스매치</h3>
+        <p>쓰러지면 바로 다시 들어간다. 10분 안에 먼저 75번 쓰러뜨린 팀이 이긴다. 손을 풀기 좋은 모드.</p>
+      </article>
+    </div>
+    <dl class="facts">
+      <div><dt>인원</dt><dd>5대5</dd></div>
+      <div><dt>가격</dt><dd>무료</dd></div>
+      <div><dt>날씨</dt><dd>맑음, 또는 기상청이 발표한 실제 부산 날씨</dd></div>
+      <div><dt>권장 사양</dt><dd>RTX 4060 · 최소 RTX 2060 (DLSS)</dd></div>
+    </dl>
+  </section>
+
+  <section id="map" class="map">
+    <h2>첫 번째 맵, 갈매산</h2>
+    <p class="map-intro">산비탈 달동네와 시장 골목, 부두 창고가 한 동네에 붙어 있습니다. 모든 건물에 들어갈 수 있고, 길은 세 갈래 이상입니다.</p>
+    <figure class="map-main">
+      <img src="img/shots/k1_topdown_labeled.jpg" alt="갈매산 맵을 위에서 본 모습. 위쪽 부두에 공격 스폰, 아래쪽 산마루에 수비 스폰, 봉수대 A와 B" loading="lazy">
+      <figcaption>위에서 본 갈매산. 양 팀 스폰은 맵 양 끝에 대칭으로, 봉수대 A·B까지 거리는 같습니다.</figcaption>
+    </figure>
+    <div class="strip">
+      <img src="img/shots/h1_village_lamps.jpg" alt="가로등과 간판이 켜진 갈매산 시장 골목의 밤" loading="lazy">
+      <img src="img/shots/k2_siteA.jpg" alt="엄폐물로 둘러싸인 봉수대 A" loading="lazy">
+      <img src="img/shots/h5_overview.jpg" alt="부두 쪽에서 내려다본 갈매산 전체" loading="lazy">
+    </div>
+    <p class="note">개발 중인 언리얼 엔진 5 화면입니다.</p>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-links">
+    <a href="#" data-link="discord">디스코드</a>
+    <a href="#" data-link="instagram">인스타그램</a>
+  </div>
+  <p>청소년이용불가(19세) 등급 신청 예정 · 가상의 이야기이며 실제 인물·단체와 관계없습니다.</p>
+  <p>© 2026 봉화 개발팀</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
