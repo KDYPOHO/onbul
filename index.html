@@ -18,6 +18,7 @@
   .panel:focus-visible { outline-offset: -6px; }
   .copy { padding: 0 clamp(1.2rem, 4vw, 4rem) clamp(3rem, 10vh, 6rem); max-width: 34rem; }
   .copy h2 { font: 800 clamp(3.5rem, 8vw, 6.5rem)/1 var(--serif); }
+  .copy .logo-img { width: min(70%, 380px); height: auto; margin-left: -4%; }
   .copy .what { margin-top: .5rem; font: 400 clamp(1.1rem, 2vw, 1.45rem)/1.45 var(--serif); }
   .copy p:not(.what) { margin-top: .8rem; color: var(--muted); max-width: 36ch; }
   .copy .go { display: inline-block; margin-top: 1.4rem; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
@@ -57,7 +58,7 @@
     <a class="panel bonghwa" href="bonghwa/">
       <canvas id="fire" aria-hidden="true"></canvas>
       <div class="copy">
-        <h2>봉화</h2>
+        <h2><img src="bonghwa/img/logo.svg" alt="봉화" class="logo-img"></h2>
         <p class="what">근미래 부산, 봉수대에 불이 오른다.</p>
         <p>불씨단과 등대지기가 맞붙는 5대5 라운드전 전술 슈팅. Steam 무료 출시 예정.</p>
         <span class="go">봉화 보러 가기</span>
