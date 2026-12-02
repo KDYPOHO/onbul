@@ -1,7 +1,7 @@
 // 외부 연결은 홈페이지·디스코드·인스타그램만. 주소가 정해지지 않은 곳은 비워 두면 "준비 중"으로 표시된다.
 export const LINKS = {
-  onmal: { discord: "", instagram: "https://www.instagram.com/onbul.studio/" },
-  bonghwa: { discord: "", instagram: "https://www.instagram.com/onbul.studio/" },
+  onmal: { discord: "https://discord.gg/W6rv7ABFpy", instagram: "https://www.instagram.com/onbul.studio/" },
+  bonghwa: { discord: "https://discord.gg/W6rv7ABFpy", instagram: "https://www.instagram.com/onbul.studio/" },
 };
 
 export function applyLinks(product) {
