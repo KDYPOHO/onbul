@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>온말 · 봉화</title>
-<meta name="description" content="게임 음성 통역 앱 온말, 근미래 부산 5대5 전술 슈팅 봉화. 같은 팀이 만듭니다.">
-<link rel="icon" href="assets/studio-mark.svg">
+<title>온불 — 온말 · 봉화</title>
+<meta name="description" content="온불 — 게임 음성 통역 앱 온말, 근미래 부산 5대5 전술 슈팅 봉화.">
+<link rel="icon" href="assets/onbul-icon.png">
 <link rel="stylesheet" href="assets/base.css">
 <style>
   :root { --bg: #13110f; --ink: #efe6d6; --muted: #a39a8a; --accent: #e3a84a; --on-accent: #13110f; }
@@ -25,7 +25,8 @@
   .onmal .copy h2 { color: #f2e8d6; } .onmal .go { color: #d9a84e; }
   .bonghwa .copy h2 { color: #ebe4d3; } .bonghwa .go { color: #f2a541; }
   .bonghwa { border-left: 1px solid rgba(239,230,214,.12); }
-  .intro { position: absolute; top: 5.2rem; left: 50%; translate: -50% 0; text-align: center; width: min(90%, 30rem); font-size: .95rem; color: var(--muted); z-index: 2; pointer-events: none; }
+  .intro .brand { width: min(46vw, 240px); height: auto; margin: 0 auto .4rem; }
+  .intro { position: absolute; top: 4.2rem; left: 50%; translate: -50% 0; text-align: center; width: min(90%, 30rem); font-size: .95rem; color: var(--muted); z-index: 2; pointer-events: none; }
   @media (max-width: 760px) {
     .split { flex-direction: column; }
     .split:hover .panel, .split .panel:hover { flex-grow: 1; }
@@ -37,19 +38,19 @@
 </head>
 <body>
 <header class="bar">
-  <a class="home" href="./"><img src="assets/studio-mark.svg" alt="" width="22" height="22">온말 · 봉화</a>
+  <a class="home" href="./"><img src="assets/onbul-icon.png" alt="" width="26" height="26">온불</a>
   <nav aria-label="제품">
     <a href="onmal/">온말</a>
     <a href="bonghwa/">봉화</a>
   </nav>
 </header>
 <main>
-  <p class="intro">게임하는 사람이 만드는, 게임을 위한 두 가지</p>
+  <div class="intro"><img src="assets/onbul-logo.svg" alt="온불" class="brand"><p>온 세상의 말에 불을 밝히다. 온불이 만드는 두 가지.</p></div>
   <div class="split">
     <a class="panel onmal" href="onmal/">
       <canvas id="wave" aria-hidden="true"></canvas>
       <div class="copy">
-        <h2>온말</h2>
+        <h2><img src="onmal/logo.svg" alt="온말" class="logo-img"></h2>
         <p class="what">외국 팀원의 말이 게임 화면 위 자막으로.</p>
         <p>내 PC에서 듣고 번역하는 무료 음성 통역 앱. 계정도 광고도 없습니다.</p>
         <span class="go">온말 보러 가기</span>
@@ -72,7 +73,7 @@
     <a href="bonghwa/">봉화</a>
     <a href="https://www.instagram.com/onmal05/" target="_blank" rel="noopener">온말 인스타그램</a>
   </div>
-  <p>이 사이트는 방문 정보를 수집하지 않고 쿠키와 분석 도구를 쓰지 않습니다. © 2026</p>
+  <p>이 사이트는 방문 정보를 수집하지 않고 쿠키와 분석 도구를 쓰지 않습니다. © 2026 온불</p>
 </footer>
 <script type="module">
   import { voiceField, fireScene } from "./assets/scenes.js";
