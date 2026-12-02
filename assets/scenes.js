@@ -19,7 +19,7 @@ export function voiceField(canvas, opts = {}) {
   const mouse = { x: 0, y: 0 };
   addEventListener("pointermove", (e) => { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; });
   function size() { const w = canvas.clientWidth, h = canvas.clientHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
-  addEventListener("resize", size); size();
+  new ResizeObserver(size).observe(canvas); size();
   // 말하는 리듬: 음절 덩어리가 오른쪽에서 왼쪽으로 지나간다
   function envelope(x, t) {
     const s = x * 0.9 + t * 2.6;
@@ -127,7 +127,7 @@ function size() {
   renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
   beacon.position.x = origin.x = hill.position.x = w / h < 1 ? 0.6 : (w / h > 1.4 ? 4.6 : 2.4); glow.position.x = origin.x;
 }
-addEventListener("resize", size); size();
+new ResizeObserver(size).observe(canvas); size();
 
 for (let i = 0; i < embers.n; i++) { respawn(embers, i, false); embers.life[i] = Math.random(); }
 for (let i = 0; i < smoke.n; i++) { respawn(smoke, i, true); smoke.life[i] = Math.random(); }
@@ -153,9 +153,13 @@ function frame(now) {
   if (heroVisible) {
     step(embers, dt, false, t); step(smoke, dt, true, t);
     glow.intensity = 16 + Math.sin(t * 9) * 2.5 + Math.sin(t * 23) * 1.5;
-    camera.position.x += (mouse.x * 2.2 - camera.position.x) * 0.04;
-    camera.position.y += (3.2 - mouse.y * 1.2 - camera.position.y) * 0.04;
-    camera.lookAt(0.6, 2.2, 0);
+    // 스크롤하면 카메라가 불 쪽으로 다가가며 위로 올라간다
+    const sc = Math.min(1, scrollY / Math.max(1, canvas.clientHeight));
+    const tx = mouse.x * 2.2 + (origin.x - 0.6) * sc * 0.8, ty = 3.6 - mouse.y * 1.2 + sc * 4.5, tz = 19 - sc * 9;
+    camera.position.x += (tx - camera.position.x) * 0.06;
+    camera.position.y += (ty - camera.position.y) * 0.06;
+    camera.position.z += (tz - camera.position.z) * 0.06;
+    camera.lookAt(0.6 + (origin.x - 0.6) * sc, 2.2 + sc * 3.5, 0);
     renderer.render(scene, camera);
   }
   if (!reduce) requestAnimationFrame(frame);
