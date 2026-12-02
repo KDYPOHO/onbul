@@ -1,4 +1,4 @@
-// 한국어가 기본. 스팀이 지원하는 30개 언어로 볼 수 있다.
+// 기본 언어는 영어(DEFAULT). 스팀이 지원하는 30개 언어로 볼 수 있다. 한국어 원문은 HTML에 그대로 있다.
 // 한국어 원문은 HTML에 그대로 있고, 번역은 assets/i18n/<언어>.json (한국어 원문 → 번역)에서 찾는다.
 // 번역이 없는 문구는 영어, 그것도 없으면 한국어 원문 그대로 보인다.
 export const LANGS = [
@@ -31,6 +31,7 @@ export function units(root = document.body) {
 }
 
 const KEY = "onbul-lang";
+export const DEFAULT = "en";
 const ATTRS = ["alt", "aria-label", "title"];
 const cache = {};
 let list = null; // [{el, ko}]  한국어 상태에서 한 번만 모은다
@@ -71,10 +72,11 @@ export async function initLang() {
     s.addEventListener("change", async () => { const c = s.value; try { localStorage.setItem(KEY, c); } catch (e) {} apply(c, await load(c)); });
   });
 
-  // 3) 처음 언어: 주소의 ?lang= → 저장된 선택 → 한국어
-  let code = "ko";
-  try { code = new URLSearchParams(location.search).get("lang") || localStorage.getItem(KEY) || "ko"; } catch (e) {}
-  if (!LANGS.some(([c]) => c === code)) code = "ko";
+  // 3) 처음 언어: 주소의 ?lang= → 저장된 선택 → 기본(영어)
+  let code = DEFAULT;
+  try { code = new URLSearchParams(location.search).get("lang") || localStorage.getItem(KEY) || DEFAULT; } catch (e) {}
+  if (!LANGS.some(([c]) => c === code)) code = DEFAULT;
   enDict = await load("en");
   apply(code, await load(code));
+  document.documentElement.classList.remove("i18n-wait");
 }
