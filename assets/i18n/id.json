@@ -112,12 +112,8 @@
 "권장": "Disarankan",
 "운영체제": "OS",
 "프로세서": "Prosesor",
-"4코어 · AVX2": "4 core · AVX2",
-"6코어 이상": "6 core atau lebih",
 "메모리": "Memori",
 "그래픽": "Grafis",
-"DirectX 11 (자막 그리기용). 인식·번역은 GPU 없이도 동작": "DirectX 11 (untuk menggambar subtitle). Pengenalan dan terjemahan berjalan tanpa GPU",
-"Vulkan 지원 전용 GPU · VRAM 8 GB 이상": "GPU dedicated yang mendukung Vulkan · VRAM 8 GB atau lebih",
 "저장 공간": "Penyimpanan",
 "자막 지연": "Jeda subtitle",
 "약 2~3초 (CPU)": "Sekitar 2–3 dtk (CPU)",
@@ -252,5 +248,13 @@
 "엄폐물로 둘러싸인 봉수대 A": "Suar A yang dikelilingi perlindungan",
 "부두 쪽에서 내려다본 갈매산 전체": "Seluruh Galmaesan dilihat dari sisi dermaga",
 "봉화 BONGHWA — 근미래 부산 5대5 전술 슈팅": "Bonghwa — game tembak-menembak taktis 5v5 di Busan masa depan dekat",
-"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Busan masa depan dekat. Embers mencoba menyalakan menara suar, dan Lighthouse Keepers menghentikan mereka. Bonghwa, game tembak-menembak taktis 5v5 berbasis ronde."
+"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Busan masa depan dekat. Embers mencoba menyalakan menara suar, dan Lighthouse Keepers menghentikan mereka. Bonghwa, game tembak-menembak taktis 5v5 berbasis ronde.",
+"Windows 11 64비트": "Windows 11 64-bit",
+"최신 업데이트를 받은 Windows 11 64비트": "Windows 11 64-bit dengan pembaruan terbaru",
+"x64 4코어, AVX2 지원": "x64 4 inti dengan AVX2",
+"x64 6코어 이상": "x64 6 inti atau lebih",
+"전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)": "Tidak perlu GPU khusus (kualitas Minimum berjalan di CPU)",
+"Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "GPU yang mendukung Vulkan dengan VRAM 8 GB atau lebih (diukur pada RTX 4060 8 GB)",
+"5 GB 사용 가능 공간": "5 GB ruang tersedia",
+"8 GB 사용 가능 공간 (SSD 권장)": "8 GB ruang tersedia (disarankan SSD)"
 }

@@ -112,12 +112,8 @@
 "권장": "Ajánlott",
 "운영체제": "Operációs rendszer",
 "프로세서": "Processzor",
-"4코어 · AVX2": "4 mag · AVX2",
-"6코어 이상": "6 mag vagy több",
 "메모리": "Memória",
 "그래픽": "Grafika",
-"DirectX 11 (자막 그리기용). 인식·번역은 GPU 없이도 동작": "DirectX 11 (a feliratok megrajzolásához). A felismerés és a fordítás GPU nélkül is működik",
-"Vulkan 지원 전용 GPU · VRAM 8 GB 이상": "Vulkan-képes dedikált GPU · 8 GB VRAM vagy több",
 "저장 공간": "Tárhely",
 "자막 지연": "Feliratkésleltetés",
 "약 2~3초 (CPU)": "Kb. 2–3 mp (CPU)",
@@ -252,5 +248,13 @@
 "엄폐물로 둘러싸인 봉수대 A": "Fedezékekkel körülvett A jelzőtűz",
 "부두 쪽에서 내려다본 갈매산 전체": "Az egész Galmaesan a dokk felől nézve",
 "봉화 BONGHWA — 근미래 부산 5대5 전술 슈팅": "Bonghwa — 5v5 taktikai lövöldözős a közeljövő Busanjában",
-"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "A közeljövő Busanja. Az Embers megpróbálja meggyújtani a jelzőtornyot, a Lighthouse Keepers pedig megállítja őket. Bonghwa, körökre osztott 5v5 taktikai lövöldözős."
+"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "A közeljövő Busanja. Az Embers megpróbálja meggyújtani a jelzőtornyot, a Lighthouse Keepers pedig megállítja őket. Bonghwa, körökre osztott 5v5 taktikai lövöldözős.",
+"Windows 11 64비트": "Windows 11 64 bites",
+"최신 업데이트를 받은 Windows 11 64비트": "Windows 11 64 bites, a legújabb frissítésekkel",
+"x64 4코어, AVX2 지원": "x64, 4 mag, AVX2",
+"x64 6코어 이상": "x64, legalább 6 mag",
+"전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)": "Nem kell külön videokártya (a Minimális minőség a processzoron fut)",
+"Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "Vulkan-támogatású videokártya legalább 8 GB VRAM-mal (RTX 4060 8 GB-on mérve)",
+"5 GB 사용 가능 공간": "5 GB szabad hely",
+"8 GB 사용 가능 공간 (SSD 권장)": "8 GB szabad hely (SSD ajánlott)"
 }

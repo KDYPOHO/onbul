@@ -112,12 +112,8 @@
 "권장": "Recomendado",
 "운영체제": "SO",
 "프로세서": "Processador",
-"4코어 · AVX2": "4 núcleos · AVX2",
-"6코어 이상": "6 núcleos ou mais",
 "메모리": "Memória",
 "그래픽": "Placa de vídeo",
-"DirectX 11 (자막 그리기용). 인식·번역은 GPU 없이도 동작": "DirectX 11 (para desenhar as legendas). O reconhecimento e a tradução funcionam sem GPU",
-"Vulkan 지원 전용 GPU · VRAM 8 GB 이상": "GPU dedicada compatível com Vulkan · 8 GB de VRAM ou mais",
 "저장 공간": "Armazenamento",
 "자막 지연": "Atraso da legenda",
 "약 2~3초 (CPU)": "Cerca de 2–3 s (CPU)",
@@ -252,5 +248,13 @@
 "엄폐물로 둘러싸인 봉수대 A": "O farol A cercado de coberturas",
 "부두 쪽에서 내려다본 갈매산 전체": "Toda Galmaesan vista do lado das docas",
 "봉화 BONGHWA — 근미래 부산 5대5 전술 슈팅": "Bonghwa — um shooter tático 5v5 na Busan do futuro próximo",
-"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Busan num futuro próximo. As Brasas tentam acender a torre de sinalização, e os Faroleiros as impedem. Bonghwa, um shooter tático 5v5 por rodadas."
+"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Busan num futuro próximo. As Brasas tentam acender a torre de sinalização, e os Faroleiros as impedem. Bonghwa, um shooter tático 5v5 por rodadas.",
+"Windows 11 64비트": "Windows 11 64 bits",
+"최신 업데이트를 받은 Windows 11 64비트": "Windows 11 64 bits com as atualizações mais recentes",
+"x64 4코어, AVX2 지원": "x64 de 4 núcleos com AVX2",
+"x64 6코어 이상": "x64 de 6 núcleos ou mais",
+"전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)": "Não precisa de GPU dedicada (a qualidade Mínima usa a CPU)",
+"Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "GPU compatível com Vulkan e 8 GB de VRAM ou mais (medido em uma RTX 4060 8 GB)",
+"5 GB 사용 가능 공간": "5 GB de espaço disponível",
+"8 GB 사용 가능 공간 (SSD 권장)": "8 GB de espaço disponível (SSD recomendado)"
 }

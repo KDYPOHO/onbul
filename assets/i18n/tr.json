@@ -112,12 +112,8 @@
 "권장": "Önerilen",
 "운영체제": "İşletim sistemi",
 "프로세서": "İşlemci",
-"4코어 · AVX2": "4 çekirdek · AVX2",
-"6코어 이상": "6 çekirdek veya daha fazla",
 "메모리": "Bellek",
 "그래픽": "Grafik",
-"DirectX 11 (자막 그리기용). 인식·번역은 GPU 없이도 동작": "DirectX 11 (altyazı çizimi için). Tanıma ve çeviri GPU olmadan da çalışır",
-"Vulkan 지원 전용 GPU · VRAM 8 GB 이상": "Vulkan destekli ayrı GPU · 8 GB veya üzeri VRAM",
 "저장 공간": "Depolama",
 "자막 지연": "Altyazı gecikmesi",
 "약 2~3초 (CPU)": "Yaklaşık 2–3 sn (CPU)",
@@ -252,5 +248,13 @@
 "엄폐물로 둘러싸인 봉수대 A": "Siperlerle çevrili A işaret ateşi",
 "부두 쪽에서 내려다본 갈매산 전체": "Rıhtım tarafından görülen tüm Galmaesan",
 "봉화 BONGHWA — 근미래 부산 5대5 전술 슈팅": "Bonghwa — yakın gelecekte Busan'da geçen 5v5 taktik nişancı",
-"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Yakın gelecekte Busan. Közler işaret kulesini yakmaya çalışır, Fener Bekçileri onları durdurur. Bonghwa, turlu bir 5v5 taktik nişancı."
+"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Yakın gelecekte Busan. Közler işaret kulesini yakmaya çalışır, Fener Bekçileri onları durdurur. Bonghwa, turlu bir 5v5 taktik nişancı.",
+"Windows 11 64비트": "Windows 11 64 bit",
+"최신 업데이트를 받은 Windows 11 64비트": "Son güncellemeleri yüklenmiş Windows 11 64 bit",
+"x64 4코어, AVX2 지원": "x64 4 çekirdek, AVX2 desteği",
+"x64 6코어 이상": "x64 6 çekirdek veya üzeri",
+"전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)": "Harici ekran kartı gerekmez (Minimum kalite CPU'da çalışır)",
+"Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "Vulkan destekli, 8 GB veya daha fazla VRAM'li ekran kartı (RTX 4060 8 GB ile ölçüldü)",
+"5 GB 사용 가능 공간": "5 GB kullanılabilir alan",
+"8 GB 사용 가능 공간 (SSD 권장)": "8 GB kullanılabilir alan (SSD önerilir)"
 }

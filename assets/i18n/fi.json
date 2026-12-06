@@ -112,12 +112,8 @@
 "권장": "Suositus",
 "운영체제": "Käyttöjärjestelmä",
 "프로세서": "Suoritin",
-"4코어 · AVX2": "4 ydintä · AVX2",
-"6코어 이상": "6 ydintä tai enemmän",
 "메모리": "Muisti",
 "그래픽": "Grafiikka",
-"DirectX 11 (자막 그리기용). 인식·번역은 GPU 없이도 동작": "DirectX 11 (tekstitysten piirtämiseen). Tunnistus ja käännös toimivat ilman näytönohjainta",
-"Vulkan 지원 전용 GPU · VRAM 8 GB 이상": "Vulkan-yhteensopiva erillinen näytönohjain · vähintään 8 Gt VRAM",
 "저장 공간": "Tallennustila",
 "자막 지연": "Tekstityksen viive",
 "약 2~3초 (CPU)": "Noin 2–3 s (CPU)",
@@ -252,5 +248,13 @@
 "엄폐물로 둘러싸인 봉수대 A": "Suojien ympäröimä majakka A",
 "부두 쪽에서 내려다본 갈매산 전체": "Koko Galmaesan satamalaiturin puolelta nähtynä",
 "봉화 BONGHWA — 근미래 부산 5대5 전술 슈팅": "Bonghwa — lähitulevaisuuden Busaniin sijoittuva 5v5-taktiikkaräiskintä",
-"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Lähitulevaisuuden Busan. Embers yrittää sytyttää majakkatornin, ja Lighthouse Keepers pysäyttää heidät. Bonghwa, kierrospohjainen 5v5-taktiikkaräiskintä."
+"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Lähitulevaisuuden Busan. Embers yrittää sytyttää majakkatornin, ja Lighthouse Keepers pysäyttää heidät. Bonghwa, kierrospohjainen 5v5-taktiikkaräiskintä.",
+"Windows 11 64비트": "Windows 11 64-bit",
+"최신 업데이트를 받은 Windows 11 64비트": "Windows 11 64-bit uusimmilla päivityksillä",
+"x64 4코어, AVX2 지원": "x64, 4 ydintä ja AVX2",
+"x64 6코어 이상": "x64, vähintään 6 ydintä",
+"전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)": "Erillistä näytönohjainta ei tarvita (Minimi-laatu toimii suorittimella)",
+"Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "Vulkania tukeva näytönohjain, vähintään 8 Gt VRAM (mitattu RTX 4060 8 Gt:llä)",
+"5 GB 사용 가능 공간": "5 Gt vapaata tilaa",
+"8 GB 사용 가능 공간 (SSD 권장)": "8 Gt vapaata tilaa (SSD suositeltu)"
 }

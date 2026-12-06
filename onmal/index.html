@@ -44,16 +44,21 @@
       <p class="lede">모든 말이, 내 말이 되도록.</p>
       <p class="sub">게임 중 팀원의 외국어 음성을 내 PC에서 알아듣고, 번역해서 게임 화면 위 자막으로 보여 주는 무료 통역 앱입니다.</p>
       <p class="status"><b>Windows · Steam · 무료</b> &nbsp; Steam Playtest 진행 중, 정식 출시 예정</p>
-      <div class="caption-demo" aria-label="자막 예시">
-        <p class="src" lang="es">Vengan a B, Jett está entrando.</p>
-        <p class="dst">B 사이트로 와 줘, 제트가 밀고 있어.</p>
-        <small>설명용 예시 문장</small>
-      </div>
       <div class="cta">
         <a class="btn" data-link="discord">디스코드 참여하기</a>
         <a class="btn ghost" data-link="instagram">인스타그램 보기</a>
       </div>
     </div>
+    <!-- 2026-12-06 첫 화면 '영상 배경 + 좌우 분할': 코드로 그린 예시 게임 장면(8초 무음 반복) 위에 자막 예시. -->
+    <figure class="hero-art">
+      <video class="hero-video" src="img/hero-game-loop.mp4" poster="img/hero-game-loop.jpg" width="800" height="800"
+             muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>
+      <div class="caption-demo" aria-label="자막 예시">
+        <p class="src" lang="es">Vengan a B, Jett está entrando.</p>
+        <p class="dst">B 사이트로 와 줘, 제트가 밀고 있어.</p>
+      </div>
+      <figcaption><small>설명용 예시 문장</small></figcaption>
+    </figure>
   </section>
 
   <section id="how" class="block">
@@ -156,11 +161,11 @@
     <div class="tablewrap"><table class="spec">
       <thead><tr><th></th><th>최소</th><th>권장</th></tr></thead>
       <tbody>
-        <tr><th scope="row">운영체제</th><td>Windows 10 64-bit (21H2)</td><td>Windows 11</td></tr>
-        <tr><th scope="row">프로세서</th><td>4코어 · AVX2</td><td>6코어 이상</td></tr>
-        <tr><th scope="row">메모리</th><td>8 GB</td><td>16 GB</td></tr>
-        <tr><th scope="row">그래픽</th><td>DirectX 11 (자막 그리기용). 인식·번역은 GPU 없이도 동작</td><td>Vulkan 지원 전용 GPU · VRAM 8 GB 이상</td></tr>
-        <tr><th scope="row">저장 공간</th><td>3 GB</td><td>3 GB</td></tr>
+        <tr><th scope="row">운영체제</th><td>Windows 11 64비트</td><td>최신 업데이트를 받은 Windows 11 64비트</td></tr>
+        <tr><th scope="row">프로세서</th><td>x64 4코어, AVX2 지원</td><td>x64 6코어 이상</td></tr>
+        <tr><th scope="row">메모리</th><td>8 GB RAM</td><td>16 GB RAM</td></tr>
+        <tr><th scope="row">그래픽</th><td>전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)</td><td>Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)</td></tr>
+        <tr><th scope="row">저장 공간</th><td>5 GB 사용 가능 공간</td><td>8 GB 사용 가능 공간 (SSD 권장)</td></tr>
         <tr><th scope="row">자막 지연</th><td>약 2~3초 (CPU)</td><td>약 1초 (GPU)</td></tr>
       </tbody>
     </table></div>
