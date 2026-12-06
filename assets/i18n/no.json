@@ -43,10 +43,8 @@
 "내 언어로 화면 위에": "Til ditt språk, på skjermen",
 "게임을 가리지 않는 자리에, 클릭이 통과하는 자막으로. 조작을 방해하지 않습니다.": "Underteksten ligger der den ikke blokkerer spillet, og klikk går gjennom den. Den kommer aldri i veien.",
 "실제 앱 화면": "Ekte appskjermer",
-"꾸민 그림이 아니라 앱을 띄워 그대로 찍은 화면입니다. 초기 버전 화면이라 지금의 Playtest 화면과 조금 다를 수 있습니다. 창은 통역, 설정, 정보 세 군데뿐입니다.": "Dette er ikke mock-ups. Det er skjermer tatt fra den kjørende appen. De stammer fra en tidlig versjon, så de kan avvike litt fra dagens Playtest. Det finnes bare tre steder: Tolk, Innstillinger og Info.",
 "<b>홈</b>소리 가져올 곳과 내 언어. 정할 것은 이 둘뿐입니다.": "<b>Hjem</b>Hvor lyden skal hentes fra, og ditt språk. Disse to er alt du stiller inn.",
 "<b>설정</b>자막 크기와 위치, 창 색, 앱 언어.": "<b>Innstillinger</b>Størrelse og plassering av undertekster, vindusfarge, appspråk.",
-"<b>정보</b>사용 방법과 법적 문서. 인터넷 없이도 읽힙니다.": "<b>Info</b>Slik bruker du den, og de juridiske dokumentene. Du kan lese dem uten internett.",
 "게임 안에서는 이렇게 보입니다.": "Slik ser det ut i et spill.",
 "자막은 게임 위에 떠 있는 별도 창에 나옵니다. 말하는 도중에도 흐린 글씨로 먼저 보여 주고, 끝나면 확정된 자막으로 바꿉니다. 아래는 모두 설명용 예시 문장입니다.": "Underteksten vises i et eget vindu over spillet. Mens noen fortsatt snakker, vises den først i svak tekst, og bytter til den endelige underteksten når setningen er slutt. Alle setningene nedenfor er eksempler til illustrasjon.",
 "<em>Mika · 日本語</em>右から足音がした。 <b>오른쪽에서 발소리 났어.</b>": "<em>Mika · 日本語</em>右から足音がした。 <b>Jeg hørte fottrinn til høyre.</b>",
@@ -256,5 +254,7 @@
 "전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)": "Ikke behov for separat skjermkort (Minimum-kvalitet kjører på prosessoren)",
 "Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "Skjermkort med Vulkan-støtte og minst 8 GB VRAM (målt på RTX 4060 8 GB)",
 "5 GB 사용 가능 공간": "5 GB ledig plass",
-"8 GB 사용 가능 공간 (SSD 권장)": "8 GB ledig plass (SSD anbefales)"
+"8 GB 사용 가능 공간 (SSD 권장)": "8 GB ledig plass (SSD anbefales)",
+"꾸민 그림이 아니라 앱을 띄워 그대로 찍은 화면입니다. 지금 Playtest(0.6.0)의 한국 전통 테마 화면입니다. 창은 통역, 설정, 안내 세 군데뿐입니다.": "Dette er ikke skisser, men skjermbilder fra appen mens den kjører: dagens Playtest (0.6.0) med det koreanske tradisjonelle temaet. Det finnes bare tre steder: Tolking, Innstillinger og Veiledning.",
+"<b>안내</b>사용 방법과 법적 문서. 인터넷 없이도 읽힙니다.": "<b>Veiledning</b>Slik bruker du den, og de juridiske dokumentene. Du kan lese dem uten internett."
 }

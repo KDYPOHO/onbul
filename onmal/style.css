@@ -142,5 +142,5 @@
   [data-tilt]::after { content: ""; position: absolute; left: 0; top: 0; right: 0; aspect-ratio: 1; border-radius: 6px; pointer-events: none; opacity: var(--glare, 0); transition: opacity .4s;
     background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,236,190,.16), transparent 55%); }
   .shots figure[data-tilt] { position: relative; }
-  .shots figure[data-tilt]::after { aspect-ratio: 1180 / 820; }
+  .shots figure[data-tilt]::after { aspect-ratio: 1028 / 741; }
 }
