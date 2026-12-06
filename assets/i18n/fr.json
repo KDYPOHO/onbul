@@ -112,12 +112,8 @@
 "권장": "Recommandée",
 "운영체제": "Système",
 "프로세서": "Processeur",
-"4코어 · AVX2": "4 cœurs · AVX2",
-"6코어 이상": "6 cœurs ou plus",
 "메모리": "Mémoire",
 "그래픽": "Graphismes",
-"DirectX 11 (자막 그리기용). 인식·번역은 GPU 없이도 동작": "DirectX 11 (pour dessiner les sous-titres). La reconnaissance et la traduction fonctionnent sans GPU",
-"Vulkan 지원 전용 GPU · VRAM 8 GB 이상": "GPU dédié compatible Vulkan · 8 Go de VRAM ou plus",
 "저장 공간": "Stockage",
 "자막 지연": "Délai des sous-titres",
 "약 2~3초 (CPU)": "Environ 2–3 s (CPU)",
@@ -252,5 +248,13 @@
 "엄폐물로 둘러싸인 봉수대 A": "La balise A entourée de couverts",
 "부두 쪽에서 내려다본 갈매산 전체": "Tout Galmaesan vu depuis le côté du quai",
 "봉화 BONGHWA — 근미래 부산 5대5 전술 슈팅": "Bonghwa — un jeu de tir tactique 5v5 dans le Busan d'un futur proche",
-"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Busan dans un futur proche. Les Embers tentent d'allumer la tour de balise, et les Lighthouse Keepers les arrêtent. Bonghwa, un jeu de tir tactique 5v5 par manches."
+"근미래 부산. 불씨단이 봉수대에 불을 올리려 하고, 등대지기가 막는다. 5대5 라운드전 전술 슈팅 게임 봉화.": "Busan dans un futur proche. Les Embers tentent d'allumer la tour de balise, et les Lighthouse Keepers les arrêtent. Bonghwa, un jeu de tir tactique 5v5 par manches.",
+"Windows 11 64비트": "Windows 11 64 bits",
+"최신 업데이트를 받은 Windows 11 64비트": "Windows 11 64 bits à jour",
+"x64 4코어, AVX2 지원": "x64 4 cœurs avec AVX2",
+"x64 6코어 이상": "x64 6 cœurs ou plus",
+"전용 GPU가 없어도 됩니다(최소 품질은 CPU로 처리)": "Aucun GPU dédié nécessaire (la qualité Minimale utilise le processeur)",
+"Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "GPU compatible Vulkan avec 8 Go de VRAM ou plus (mesuré sur une RTX 4060 8 Go)",
+"5 GB 사용 가능 공간": "5 GB d'espace disque disponible",
+"8 GB 사용 가능 공간 (SSD 권장)": "8 GB d'espace disque disponible (SSD recommandé)"
 }
