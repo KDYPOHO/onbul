@@ -15,6 +15,17 @@
 .cta { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.8rem; }
 .soon { font-weight: 400; font-size: .85em; }
 
+/* 2026-12-06 첫 화면 좌우 분할: 왼쪽 글, 오른쪽 예시 게임 장면 영상 + 자막 예시 */
+.hero { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+.hero-art { position: relative; align-self: center; margin: 5rem var(--pad) 0 0; max-width: 640px; justify-self: end; width: 100%; }
+.hero-video { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.hero-art .caption-demo { position: absolute; left: 6%; right: 6%; bottom: 7%; margin: 0; display: grid; background: rgba(10,8,5,.72); backdrop-filter: blur(6px); }
+@media (max-width: 900px) {
+  .hero { grid-template-columns: 1fr; align-items: start; }
+  .hero-copy { padding-top: 5rem; padding-bottom: 1.5rem; }
+  .hero-art { margin: 0 var(--pad) 3rem; justify-self: center; max-width: 520px; width: auto; }
+}
+
 .how, .private, .words { padding: 6rem var(--pad); max-width: 1200px; }
 .how h2, .private h2, .words h2 { font: 800 clamp(1.9rem, 4.5vw, 3.2rem)/1.2 var(--serif); max-width: 20ch; }
 .steps { margin-top: 2.5rem; padding-left: 1.4rem; display: grid; gap: 1.4rem; max-width: 58ch; }
