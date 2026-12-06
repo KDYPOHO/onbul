@@ -124,7 +124,7 @@
 "약 1초 (GPU)": "Sekitar 1 dtk (GPU)",
 "자막 지연은 단계별로 따로 잰 값에 여유를 둔 것이고, NVIDIA RTX 4060 기준입니다. 말한 순간부터 글자가 뜰 때까지 통째로 잰 값과, 게임을 돌리면서 잰 값은 테스트 단계에서 재어 공개합니다.": "Jeda subtitle adalah tiap langkah yang diukur terpisah dengan sedikit tambahan margin, pada NVIDIA RTX 4060. Total dari saat seseorang bicara sampai teks muncul, serta nilai yang diukur saat game berjalan, akan diukur dan dipublikasikan selama pengujian.",
 "앞으로 — 날짜 대신 완료 기준.": "Selanjutnya — kriteria penyelesaian, bukan tanggal.",
-"각 단계는 달력이 아니라 완료 기준을 채워야 넘어갑니다. 서두르지 않고, 본체는 끝까지 무료입니다. 지금은 Steam Playtest 0.3.0이 열려 있습니다.": "Setiap tahap berlanjut setelah memenuhi kriteria penyelesaian, bukan menurut kalender. Kami tidak terburu-buru, dan aplikasinya tetap gratis sampai akhir. Steam Playtest 0.3.0 sudah dibuka sekarang.",
+"각 단계는 달력이 아니라 완료 기준을 채워야 넘어갑니다. 서두르지 않고, 본체는 끝까지 무료입니다. 지금은 Steam Playtest 0.6.0이 열려 있습니다.": "Setiap tahap berlanjut setelah memenuhi kriteria penyelesaian, bukan menurut kalender. Kami tidak terburu-buru, dan aplikasinya tetap gratis sampai akhir. Steam Playtest 0.6.0 sudah dibuka sekarang.",
 "실시간 번역 자막의 뼈대 — 로컬 인식·번역·오버레이": "Kerangka subtitle terjemahan langsung — pengenalan lokal, terjemahan, dan overlay",
 "안정화 — 장시간 실행, 게임과 동시 구동 검증": "Stabilisasi — pemakaian lama, diverifikasi bersama game",
 "알파 테스트 — 소수 테스터가 설명 없이 설치부터 자막까지": "Tes alfa — beberapa penguji berjalan dari instalasi sampai subtitle tanpa penjelasan",
