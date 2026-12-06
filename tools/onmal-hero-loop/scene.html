@@ -17,33 +17,40 @@ function roof(px,w,top,base,col,cam,k,glow){
 function frame(t){
   const ph=t/L*Math.PI*2, cam=Math.sin(ph)*28, bob=Math.sin(ph*2)*3;
   x.save(); x.translate(0,bob-170);
-  let g=x.createLinearGradient(0,170,0,H+170);g.addColorStop(0,'#0e0b08');g.addColorStop(0.45,'#1d1610');g.addColorStop(0.62,'#3a2a18');g.addColorStop(0.72,'#6b4a22');g.addColorStop(1,'#16120d');
+  let g=x.createLinearGradient(0,170,0,H+170);g.addColorStop(0,'#141a26');g.addColorStop(0.42,'#2a2a2e');g.addColorStop(0.6,'#5a4026');g.addColorStop(0.72,'#94652c');g.addColorStop(1,'#241a10');
   x.fillStyle=g;x.fillRect(0,150,W,H+40);
   // moon
   x.fillStyle='rgba(234,223,198,0.9)';x.beginPath();x.arc(600+cam*0.1,290,34,0,7);x.fill();
   x.fillStyle='rgba(234,223,198,0.10)';x.beginPath();x.arc(600+cam*0.1,290,80,0,7);x.fill();
   for(const[s0,s1,s2,s3] of stars){x.fillStyle=`rgba(234,223,198,${0.35+0.35*Math.sin(ph*2+s3)})`;x.fillRect(s0+cam*0.1,s1+170,s2,s2)}
-  for(const[a,w,tp] of far) roof(a,w,tp,620,'#2a2016',cam,0.3);
-  for(const[a,w,tp,q] of mid) roof(a,w,tp,660,'#1f1810',cam,0.6,q>0.5?'rgba(226,169,59,0.55)':null);
+  for(const[a,w,tp] of far) roof(a,w,tp,620,'#3d2f22',cam,0.3);
+  for(const[a,w,tp,q] of mid) roof(a,w,tp,660,'#2e2318',cam,0.6,q>0.4?'rgba(240,186,80,0.8)':null);
   // lanterns + string
   x.strokeStyle='rgba(234,223,198,0.25)';x.lineWidth=1;x.beginPath();for(const[lx,ly] of lanterns){x.lineTo(lx+cam*0.7,ly-12)}x.stroke();
   for(const[lx,ly,lp] of lanterns){const X=lx+cam*0.7,f=0.75+0.25*Math.sin(ph*3+lp);
-    let rg=x.createRadialGradient(X,ly,2,X,ly,46);rg.addColorStop(0,`rgba(226,169,59,${0.55*f})`);rg.addColorStop(1,'rgba(226,169,59,0)');x.fillStyle=rg;x.beginPath();x.arc(X,ly,46,0,7);x.fill();
+    let rg=x.createRadialGradient(X,ly,2,X,ly,46);rg.addColorStop(0,`rgba(240,186,80,${0.7*f})`);rg.addColorStop(1,'rgba(226,169,59,0)');x.fillStyle=rg;x.beginPath();x.arc(X,ly,46,0,7);x.fill();
     x.fillStyle='#c0402f';x.beginPath();x.ellipse(X,ly,8,11,0,0,7);x.fill();}
   // street perspective
-  let sg=x.createLinearGradient(0,640,0,980);sg.addColorStop(0,'#3d2c18');sg.addColorStop(1,'#16120d');x.fillStyle=sg;x.fillRect(0,640,W,400);
-  x.strokeStyle='rgba(217,168,78,0.22)';x.lineWidth=1.5;
+  let sg=x.createLinearGradient(0,640,0,980);sg.addColorStop(0,'#5a4122');sg.addColorStop(1,'#1e170f');x.fillStyle=sg;x.fillRect(0,640,W,400);
+  x.strokeStyle='rgba(230,180,90,0.3)';x.lineWidth=1.5;
   for(let i=-8;i<=8;i++){x.beginPath();x.moveTo(400+cam*0.9+i*14,640);x.lineTo(400+cam*1.6+i*260,1000);x.stroke()}
   for(let j=0;j<6;j++){const yy=640+Math.pow(j/6,1.7)*360;x.beginPath();x.moveTo(0,yy);x.lineTo(W,yy);x.stroke()}
-  for(const[a,w,tp] of near) roof(a,w,tp,1000,'#0d0a07',cam,1.0);
+  for(const[a,w,tp] of near) roof(a,w,tp,1000,'#120e0a',cam,1.0);
   // moving figure (enemy silhouette) crossing far street
   const fx=400-Math.cos(ph)*230+cam*0.9, fy=655;
   x.fillStyle='#05080e';x.beginPath();x.arc(fx,fy-30,9,0,7);x.fill();x.fillRect(fx-7,fy-23,14,24);x.fillRect(fx-6+Math.sin(ph*8)*3,fy,5,14);x.fillRect(fx+1-Math.sin(ph*8)*3,fy,5,14);
   // marker above enemy
   x.fillStyle='#c0402f';x.beginPath();x.moveTo(fx-6,fy-52);x.lineTo(fx+6,fy-52);x.lineTo(fx,fy-44);x.fill();
+  // teammate in front (the one talking), voice rings while speaking (0.6s-3.0s, synced with the page caption)
+  const mx=250+cam*1.15, my=760, talk=t>0.6&&t<3.0;
+  x.fillStyle='#0a0d12';x.beginPath();x.arc(mx,my-62,15,0,7);x.fill();
+  x.beginPath();x.roundRect(mx-17,my-46,34,46,8);x.fill();x.fillRect(mx-13,my,11,30);x.fillRect(mx+2,my,11,30);
+  x.fillStyle='#1f6f78';x.beginPath();x.roundRect(mx-26,my-108,52,20,10);x.fill();
+  x.fillStyle='#EADFC6';x.font='700 12px sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText('Lucía',mx,my-98);
+  if(talk){for(let k=0;k<3;k++){const a=((t*2.2+k/3)%1);x.strokeStyle=`rgba(70,190,200,${0.8*(1-a)})`;x.lineWidth=2.5;x.beginPath();x.arc(mx,my-62,18+a*26,-0.9,0.9);x.stroke();}}
   x.restore();
   // vignette
-  let v=x.createRadialGradient(400,380,200,400,400,560);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,0.55)');x.fillStyle=v;x.fillRect(0,0,W,H);
+  let v=x.createRadialGradient(400,380,200,400,400,560);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,0.38)');x.fillStyle=v;x.fillRect(0,0,W,H);
   // HUD: crosshair
   x.strokeStyle='rgba(234,223,198,0.9)';x.lineWidth=2;
   [[0,-1],[0,1],[-1,0],[1,0]].forEach(([a,b])=>{x.beginPath();x.moveTo(400+a*7,330+b*7);x.lineTo(400+a*17,330+b*17);x.stroke()});
