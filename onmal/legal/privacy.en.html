@@ -40,38 +40,83 @@
   </header>
 
   <article>
-<p><em>This is the English notice for people outside Korea. The <a href="privacy.html" lang="ko">Korean privacy policy</a> is the governing text; if the two differ, the Korean text prevails, except where the law of your country requires otherwise.</em></p>
+<p><em>This is the English notice for people outside Korea. The Korean privacy policy (privacy.html) is the governing text; if the two differ, the Korean text prevails, except where the law of your country requires otherwise.</em></p>
 <h2>In short</h2>
 <ul>
-<li><strong>Onmal processes sound and subtitles on your own PC.</strong> Microphone audio, game or chat audio, subtitles, settings and logs stay on your computer. They are not sent to the developer, and the developer cannot see them. <strong>Only exception:</strong> if you turn on <strong>Cloud speech recognition</strong> (off by default) and agree in the separate prompt, finished phrases are sent to a server for recognition (see below). Nothing is stored.</li>
+<li><strong>Onmal processes sound and subtitles on your own PC.</strong> Microphone audio, game or chat audio, subtitles, settings and logs stay on your computer. They are not sent to the developer, and the developer cannot see them. <strong>Only exception:</strong> if you agree to <strong>Cloud speech recognition</strong> (optional) in its separate question, finished phrases are sent to a server for recognition (see section 2). Nothing is stored.</li>
 <li><strong>The only personal data the developer receives is an email you choose to send</strong> (support questions, bug reports, privacy requests).</li>
 <li>No account, no sign-in, no ads, no analytics, no automatic crash reports. We do not sell or share personal data, and we do not use it for profiling or advertising.</li>
 <li>Subtitles and translations are produced automatically by AI models running on your PC. They can be wrong. Do not rely on them for important decisions.</li>
 </ul>
 <h2>1. Who is responsible</h2>
-<p>Onmal is made by an individual developer in the Republic of Korea, 강동엽 (Kang Dongyeop, "todak"), who is the controller and privacy contact for the data described here. Contact: <strong><a href="mailto:todaklife@gmail.com">todaklife@gmail.com</a></strong> (English or Korean).</p>
+<p>Onmal is made by an individual developer in the Republic of Korea, 강동엽 (Kang Dongyeop, "todak"), who is the controller and privacy contact for the data described here.
+Contact: <strong><a href="mailto:todaklife@gmail.com">todaklife@gmail.com</a></strong> (English or Korean).</p>
 <h2>2. What happens on your PC (not received by the developer)</h2>
-<table class="stack">
-<thead><tr><th scope="col">Data</th><th scope="col">What Onmal does</th><th scope="col">Stored?</th></tr></thead>
+<table>
+<thead>
+<tr>
+<th>Data</th>
+<th>What Onmal does</th>
+<th>Stored?</th>
+</tr>
+</thead>
 <tbody>
-<tr><td data-label="Data">Microphone / game / chat audio</td><td data-label="What Onmal does">Converted to text by a local AI model</td><td data-label="Stored?">No recordings. Audio is held in memory only while being processed</td></tr>
-<tr><td data-label="Data">Subtitles and translations</td><td data-label="What Onmal does">Shown on screen</td><td data-label="Stored?">Not saved to files. Voice-room subtitles keep the latest 100 lines in memory</td></tr>
-<tr><td data-label="Data">Names of teammates (name hints)</td><td data-label="What Onmal does">Used to spell names correctly</td><td data-label="Stored?">Memory only, cleared when Onmal closes</td></tr>
-<tr><td data-label="Data">Settings, consent record, logs</td><td data-label="What Onmal does">Saved in your Windows user folder</td><td data-label="Stored?">Yes, on your PC. Logs replace your user folder name with a placeholder</td></tr>
+<tr>
+<td>Microphone / game / chat audio</td>
+<td>Converted to text by a local AI model</td>
+<td>No recordings. Audio is held in memory only while being processed</td>
+</tr>
+<tr>
+<td>Subtitles and translations</td>
+<td>Shown on screen</td>
+<td>Not saved to files. Voice-room subtitles keep the latest 100 lines in memory</td>
+</tr>
+<tr>
+<td>Names of teammates (name hints)</td>
+<td>Used to spell names correctly</td>
+<td>Memory only, cleared when Onmal closes</td>
+</tr>
+<tr>
+<td>Settings, consent record, logs</td>
+<td>Saved in your Windows user folder</td>
+<td>Yes, on your PC. Logs replace your user folder name with a placeholder</td>
+</tr>
 </tbody>
 </table>
-<p><strong>Voice room removed.</strong> From 0.6.0 Onmal no longer has a Steam friends voice room and never sends your voice to other people.</p>
-<p><strong>Cloud speech recognition (optional, off by default, from 0.2.6).</strong> If you turn it on in Settings and agree in the separate prompt, only finished phrases (0.4–15 s of 16 kHz audio, which may include teammates' voices) are sent over HTTPS to a relay server the developer runs on Cloudflare Workers, transcribed by Cloudflare Workers AI (whisper-large-v3-turbo), and the text is returned. Live preview captions and translation stay on your PC. The server checks a Steam Web API ticket only to confirm you are an Onmal Playtest user. Audio and text are not stored or logged. To manage the free limit it keeps a one-way hash of your Steam ID with the daily seconds used, deleted after two days. If the limit is reached, the reply is slower than 1.5 s, or you are offline, your PC handles that phrase. Turn it off at any time; nothing changes if you never turn it on. Legal basis: your consent (GDPR Art. 6(1)(a); Korea PIPA Art. 15(1)(1) and 28-8(1)(1)).</p>
+<p><strong>Voice room removed.</strong> The Steam friends voice room was removed in 0.6.0. Onmal does not send your voice to other people.</p>
+<p><strong>Game link (BONGHWA, turned on in the game).</strong> When you turn on Onmal interpreting in the game BONGHWA, the game hands your teammates' voice (received through Steam) and team text chat to Onmal on the same PC through a same-user local connection (no network port). Onmal transcribes and translates it only with on-device models and returns text to the game. Cloud recognition and cloud translation are never used for this. Nothing is saved.</p>
 <p><strong>Steam Cloud settings (from 0.5.0, can be turned off).</strong> When Onmal is started from Steam and Steam Cloud is on, your app language, listening/subtitle languages, subtitle look, hotkeys, profanity masking, speech style and glossary switches, per-game settings (languages and subtitle position/size you used in a game, with the game's name) and the "My terms" glossary you entered yourself are saved to Valve's Steam Cloud (your Steam account storage) so your other PCs use them too. Audio devices, monitors, graphics, models, quality level, terms and cross-border consent records, the cloud recognition switch, logs, voice and subtitles are never included. Turn it off with "Save settings to Steam Cloud" in Settings or in Steam's cloud settings; then only this PC's settings are used. Valve's privacy policy applies.</p>
+<p><strong>Cloud speech recognition (optional, only if you agree).</strong> From 0.6.0 the first-run screen asks about it separately from the terms (never pre-checked); existing users are asked once after the update, and never while a game is in front. You can also turn it on or off in Settings &gt; Privacy, with the same consent prompt. If you agree, only finished phrases (0.4–15 s of 16 kHz audio, which may include teammates' voices) are sent over HTTPS to a relay server the developer runs on Cloudflare Workers, transcribed by Cloudflare Workers AI (whisper-large-v3-turbo), and the text is returned. Live preview captions and translation stay on your PC. The server checks a Steam Web API ticket only to confirm you are an Onmal (full game or Playtest) user. Audio and text are not stored or logged. To manage the free limit it keeps a one-way hash of your Steam ID with the daily seconds used, deleted after two days. If the limit is reached, the reply is slower than 1.5 s, or you are offline, your PC handles that phrase. Turn it off at any time; if you say no, everything still works on your PC. Legal basis: your consent (GDPR Art. 6(1)(a); Korea PIPA Art. 15(1)(1) and 28-8(1)(1)).</p>
 <p><strong>Model downloads.</strong> Onmal may download AI model files over HTTPS. Like any download, this reveals your IP address to the download host. No audio or text is sent.</p>
 <h2>3. Support email (the only data the developer receives)</h2>
-<table class="stack">
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
 <tbody>
-<tr><th scope="row">Purpose</th><td>To answer your question or bug report, and to handle privacy requests</td></tr>
-<tr><th scope="row">Data</th><td>Your email address, any name you write, your message and anything you attach</td></tr>
-<tr><th scope="row">Legal basis</th><td>EU/UK GDPR Art. 6(1)(b) (steps you asked for) and 6(1)(f) (legitimate interest in answering support requests); Korea PIPA Art. 15(1)(4); Brazil LGPD Art. 7(V); and the equivalent basis in your country</td></tr>
-<tr><th scope="row">Retention</th><td>1 year after the reply is finished, then deleted (moved to trash monthly; the email provider deletes trash permanently after 30 days). You can ask for earlier deletion at any time</td></tr>
-<tr><th scope="row">Who else handles it</th><td>Google LLC (Gmail, USA) stores the mailbox as our processor</td></tr>
+<tr>
+<td>Purpose</td>
+<td>To answer your question or bug report, and to handle privacy requests</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>Your email address, any name you write, your message and anything you attach</td>
+</tr>
+<tr>
+<td>Legal basis</td>
+<td>EU/UK GDPR Art. 6(1)(b) (steps you asked for) and 6(1)(f) (legitimate interest in answering support requests); Korea PIPA Art. 15(1)(4); Brazil LGPD Art. 7(V); and the equivalent basis in your country</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>1 year after the reply is finished, then deleted (moved to trash monthly; the email provider deletes trash permanently after 30 days). You can ask for earlier deletion at any time</td>
+</tr>
+<tr>
+<td>Who else handles it</td>
+<td>Google LLC (Gmail, USA) stores the mailbox as our processor</td>
+</tr>
 </tbody>
 </table>
 <p>Please do not send recordings, full conversations, other people's names, passwords, API keys or ID numbers. The developer never asks for them.</p>
@@ -82,11 +127,11 @@
 <p>Depending on where you live, you can ask to <strong>access, correct, delete, restrict or object to</strong> the processing of your email data, to <strong>receive a copy</strong> (portability), and to <strong>withdraw consent</strong> where consent is the basis. Email <a href="mailto:todaklife@gmail.com">todaklife@gmail.com</a> from the address you used. We answer within 10 days where possible and always within the period your law allows (GDPR: one month).</p>
 <p>You can also complain to your data protection authority, for example:</p>
 <ul>
-<li>EU/EEA: your national supervisory authority (list: <a href="https://edpb.europa.eu">edpb.europa.eu</a>)</li>
-<li>UK: Information Commissioner's Office (<a href="https://www.ico.org.uk">ico.org.uk</a>)</li>
-<li>Korea: Personal Information Protection Commission (<a href="https://www.privacy.go.kr">privacy.go.kr</a>)</li>
-<li>Japan: Personal Information Protection Commission (<a href="https://www.ppc.go.jp">ppc.go.jp</a>)</li>
-<li>Brazil: ANPD (<a href="https://www.gov.br/anpd">gov.br/anpd</a>)</li>
+<li>EU/EEA: your national supervisory authority (list: edpb.europa.eu)</li>
+<li>UK: Information Commissioner's Office (ico.org.uk)</li>
+<li>Korea: Personal Information Protection Commission (privacy.go.kr)</li>
+<li>Japan: Personal Information Protection Commission (ppc.go.jp)</li>
+<li>Brazil: ANPD (gov.br/anpd)</li>
 </ul>
 <p><strong>US residents.</strong> We do not sell or share personal information, and we do not use sensitive personal information. Onmal falls below the thresholds of the CCPA/CPRA and similar state laws, but we honor access and deletion requests from anyone.</p>
 <h2>6. Children</h2>
@@ -97,11 +142,7 @@
 <p>Subtitles, translations and any synthesized speech are generated automatically by AI models on your PC and are labeled as AI output in the app. They may contain errors, especially names, slang and noisy audio.</p>
 <h2>9. Changes</h2>
 <p>When this notice changes in a way that matters, we announce it in the Steam news for Onmal and ship the new text with the app. Changes to the terms of use that need your agreement are shown in the app before voice features are used.</p>
-<p><em>Updated December 5, 2026: the voice room section was removed because Onmal 0.6.0 no longer has that feature (less data processed, no new consent needed).</em></p>
-<p><em>Effective: December 5, 2026 (Onmal 0.5.0 adds saving settings to Steam Cloud, stored only in your own Steam account and switchable off in Settings). Previous version: November 2026.</em></p>
-<h2>10. This website</h2>
-<p>The official website uses no cookies, no analytics or advertising tools, and makes no requests for external fonts or scripts. It stores only your chosen language and color theme in your browser (<code>onmal-lang</code> and <code>onmal-theme</code> in localStorage); these values are never sent to the developer, and you can delete them by clearing site data.</p>
-<p>The website is hosted on GitHub Pages by GitHub, Inc., which may process access logs such as IP addresses to run and secure the service under the <a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub General Privacy Statement</a>. The developer does not receive these logs. Links to Steam, Discord and other services take you to their own policies.</p>
+<p><em>Effective: from the Onmal 0.6.0 Playtest update (December 2026). Changes: cloud speech recognition is now asked separately at first launch (or once after the update) and is on only if you agree; the Steam friends voice room was removed. Previous versions: December 5, 2026 (0.5.0 Steam Cloud settings), November 2026.</em></p>
   </article>
   </main>
 

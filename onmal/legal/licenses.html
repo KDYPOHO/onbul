@@ -39,263 +39,667 @@
     <p class="kicker" data-i18n="lic.kicker">법적 고지</p>
     <h1 data-i18n="lic.h1">저작권 및 라이선스</h1>
     <p class="lede" data-i18n="lic.lede">온말은 아래 소프트웨어와 모델 위에서 동작합니다. 각 저작권자와 라이선스를 밝히고, 의도적으로 쓰지 않은 것도 함께 적었습니다.</p>
-    <p class="meta"><span data-i18n="lic.updated">최종 갱신</span> 2026-11-21</p>
+    <p class="meta"><span data-i18n="lic.updated">최종 갱신</span> 2026-12-05</p>
     <p class="meta" style="margin-top:6px">이 문서는 한국어가 정본입니다 · The Korean text is authoritative</p>
     <p class="meta" style="margin-top:6px" data-i18n="lic.same_in_app">같은 내용이 앱 안에도 들어 있습니다 (정보 → 저작권 및 라이선스). 인터넷이 없어도 읽을 수 있습니다.</p>
-    <p class="note" id="release-scope"><span lang="ko">지금 Steam Playtest 기본 빌드는 무료·비수익 Windows 0.1.1입니다. 아래 "이번 배포에 들어 있는 것"이 실제 0.1.1 배포물의 기준이며, 그 아래 표에는 선택 설치하거나 다른 운영체제·이전 시험판에서만 쓰는 구성요소의 고지도 함께 남겨 둡니다. 앱 안의 동봉 고지(THIRD_PARTY_NOTICES.md)와 같은 내용입니다.</span><br>
-      <span lang="en">The current Steam Playtest default build is free, non-commercial Windows 0.1.1. "What this release ships" below is the reference for the actual 0.1.1 distribution; the later tables also keep notices for components used only when installed optionally, on other operating systems or in earlier test builds. This matches the notice bundled in the app (THIRD_PARTY_NOTICES.md).</span></p>
+    <p class="note" id="release-scope"><span lang="ko">지금 Steam Playtest 기본 빌드는 무료·비수익 Windows 0.6.0입니다. 아래 내용은 앱 안의 동봉 고지(정보 → 저작권 및 라이선스)와 같습니다.</span><br>
+      <span lang="en">The current Steam Playtest default build is free, non-commercial Windows 0.6.0. The notices below match the ones bundled in the app (About → Copyright &amp; licenses).</span></p>
   </header>
 
   <article>
-
-    <h2><span class="num">00</span><span>이번 배포에 들어 있는 것 · What this release ships</span></h2>
-    <p class="dim">Steam Playtest Windows 0.1.1의 앱 디포와 모델 디포 기준입니다(2026-11-21 확인). · Based on the Windows 0.1.1 app and model depots.</p>
-    <div class="scroll" role="region" tabindex="0" aria-label="표 1 · 가로로 스크롤할 수 있습니다">
-      <table>
-        <thead><tr><th>모델 · Model</th><th>저작권자 · Copyright</th><th>라이선스 · License</th><th>용도 · Use</th></tr></thead>
-        <tbody>
-          <tr class="bundled"><td class="name">Silero VAD</td><td>Silero Team</td><td class="lic">MIT</td><td>말소리 구간 감지 · Voice activity detection</td></tr>
-          <tr class="bundled"><td class="name">Whisper tiny · base (ggml)</td><td>OpenAI</td><td class="lic">MIT</td><td>음성 인식·언어 감지 · Speech recognition</td></tr>
-          <tr class="bundled"><td class="name">Whisper large-v3-turbo q8_0 (ggml)</td><td>OpenAI</td><td class="lic">MIT</td><td>최고 품질 음성 인식 · Highest-quality recognition</td></tr>
-          <tr class="bundled"><td class="name">Opus-MT <code>opus-mt-ko-en</code> (ONNX)</td><td>Helsinki-NLP</td><td class="lic">Apache-2.0</td><td>한국어 → 영어 · Korean → English</td></tr>
-          <tr class="bundled"><td class="name">Opus-MT <code>opus-mt-tc-big-en-ko</code> (ONNX)</td><td>Helsinki-NLP</td><td class="lic">CC-BY-4.0</td><td>영어 → 한국어 (저작자 표시는 01장) · English → Korean (attribution in section 01)</td></tr>
-          <tr class="bundled"><td class="name">Hy-MT2-1.8B Q4_K_M (GGUF)</td><td>Tencent</td><td class="lic">Apache-2.0</td><td>PC 안에서 하는 다국어 번역 · On-device multilingual translation</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>소프트웨어: .NET 10 런타임(self-contained), Whisper.net·whisper.cpp, ONNX Runtime, Microsoft.ML.Tokenizers, NAudio, Steamworks.NET, Microsoft.Extensions 구성요소, llama.cpp <code>llama-server</code>(b12359)와 함께 빌드된 구성요소, Lucide 아이콘, Pretendard 글꼴(각 저작권자·라이선스는 02·04·05장). Valve의 <code>steam_api64.dll</code>은 Steamworks SDK 재배포 파일로 Valve의 Steamworks SDK 접근 계약에 따라 함께 배포합니다.<br>
-      <span lang="en">Software: .NET 10 runtime (self-contained), Whisper.net/whisper.cpp, ONNX Runtime, Microsoft.ML.Tokenizers, NAudio, Steamworks.NET, Microsoft.Extensions components, llama.cpp <code>llama-server</code> (b12359) and the components built into it, Lucide icons and the Pretendard font (see sections 02, 04 and 05). Valve's <code>steam_api64.dll</code> is a Steamworks SDK redistributable shipped under Valve's Steamworks SDK Access Agreement.</span></p>
-    <p class="dim">그 밖의 모델·구성요소(Whisper small, 다른 Opus-MT 언어쌍, M2M100·Noto 팩, CTranslate2 네이티브 번역 구성, Supertonic 음성, macOS 구성요소)는 0.1.1 Windows 배포물에 들어 있지 않습니다. 0.1.1부터 M2M100 선택 팩은 받을 수 없고 다국어 번역은 Hy-MT2가 맡습니다. 읽어주기(음성 합성)는 없습니다.<br>
-      <span lang="en">Other models and components (Whisper small, other Opus-MT pairs, the M2M100/Noto pack, the CTranslate2 native translator, Supertonic voices, macOS components) are not in the 0.1.1 Windows distribution. 0.1.1 removed the optional M2M100 pack download; Hy-MT2 handles multilingual translation. There is no read-aloud (speech synthesis).</span></p>
-
-    <h2><span class="num">01</span><span data-i18n="lic.attr_h2">저작자 표시 — Opus-MT</span></h2>
-
-    <div class="attrib">
-      <p class="cc">Opus-MT models by Helsinki-NLP, licensed under CC BY 4.0.</p>
-      <p style="margin-top:8px"><a href="https://creativecommons.org/licenses/by/4.0/">creativecommons.org/licenses/by/4.0</a></p>
-    </div>
-
-    <p><span lang="ko">기본 한영 로컬 번역은 헬싱키 대학교 언어기술 연구 그룹(Helsinki-NLP)의 Opus-MT 모델을 ONNX 형식으로 변환해 사용합니다. 아래는 언어쌍별 원저작물의 고지이며 모두 현재 기본 배포물에 동봉됐다는 뜻은 아닙니다. 선택 설치하는 0.3 다국어 M2M100 팩은 별도 MIT 모델입니다.</span><br>
-      <span lang="en">The default Korean–English local translator uses Helsinki-NLP Opus-MT models converted to ONNX. The notices below describe the original language-pair models; they do not mean every listed pair is bundled in the baseline. The optional 0.3 multilingual pack uses the separate MIT-licensed M2M100 model.</span></p>
-    <p class="dim" data-i18n="lic.attr_p2">라이선스가 언어쌍마다 다릅니다. 아래 네 쌍은 CC-BY-4.0이라 저작자 표시가 의무이고, 나머지 쌍은 Apache-2.0입니다. 2026-07-29 확인 기준입니다.</p>
-
-    <div class="scroll" role="region" tabindex="0" aria-label="표 2 · 가로로 스크롤할 수 있습니다">
-      <table>
-        <thead><tr>
-          <th data-i18n="lic.th_pair">언어쌍</th>
-          <th data-i18n="lic.th_model">모델</th>
-          <th data-i18n="lic.th_license">라이선스</th>
-        </tr></thead>
-        <tbody>
-          <tr><td data-i18n="lic.pair_enko">영어 → 한국어</td><td><code>opus-mt-tc-big-en-ko</code></td><td class="lic">CC-BY-4.0</td></tr>
-          <tr><td data-i18n="lic.pair_zhen">중국어 → 영어</td><td><code>opus-mt-zh-en</code></td><td class="lic">CC-BY-4.0</td></tr>
-          <tr><td data-i18n="lic.pair_ruen">러시아어 → 영어</td><td><code>opus-mt-ru-en</code></td><td class="lic">CC-BY-4.0</td></tr>
-          <tr><td data-i18n="lic.pair_ende">영어 → 독일어</td><td><code>opus-mt-en-de</code></td><td class="lic">CC-BY-4.0</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="note" data-i18n="lic.attr_apache">Apache-2.0인 나머지 쌍: opus-mt-ko-en, opus-mt-ja-en, opus-mt-en-jap, opus-mt-en-zh, opus-mt-en-ru, opus-mt-es-en, opus-mt-en-es, opus-mt-roa-en, opus-mt-fr-en, opus-mt-en-fr, opus-mt-de-en.</p>
-
-    <h2><span class="num">02</span><span data-i18n="lic.sw_h2">소프트웨어</span></h2>
-
-    <div class="scroll" role="region" tabindex="0" aria-label="표 3 · 가로로 스크롤할 수 있습니다">
-      <table>
-        <thead><tr>
-          <th data-i18n="lic.th_component">구성요소</th>
-          <th data-i18n="lic.th_holder">저작권자</th>
-          <th data-i18n="lic.th_license">라이선스</th>
-          <th data-i18n="lic.th_use">용도</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="name"><a href="https://github.com/dotnet/runtime">.NET 10 LTS</a></td><td>.NET Foundation and Contributors</td><td class="lic">MIT</td><td><span lang="ko">현재 빌드 후보의 self-contained 런타임 10.0.13 · SDK 10.0.402</span><br><span lang="en">Current build candidate: self-contained runtime 10.0.13 · SDK 10.0.402</span></td></tr>
-          <tr><td class="name"><a href="https://github.com/naudio/NAudio">NAudio</a></td><td>Mark Heath &amp; Contributors</td><td class="lic">MIT</td><td data-i18n="lic.sw_naudio">장치 루프백·마이크 캡처</td></tr>
-          <tr><td class="name"><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></td><td>Microsoft Corporation</td><td class="lic">MIT</td><td data-i18n="lic.sw_ort">VAD·번역 모델 추론</td></tr>
-          <tr><td class="name"><a href="https://github.com/dotnet/machinelearning">Microsoft.ML.Tokenizers</a></td><td>.NET Foundation</td><td class="lic">MIT</td><td data-i18n="lic.sw_tokenizers">SentencePiece 토크나이저</td></tr>
-          <tr><td class="name"><a href="https://github.com/sandrohanea/whisper.net">Whisper.net</a></td><td>Sandro Hanea</td><td class="lic">MIT</td><td data-i18n="lic.sw_whispernet">whisper.cpp 바인딩</td></tr>
-          <tr><td class="name"><a href="https://github.com/ggerganov/whisper.cpp">whisper.cpp</a></td><td>Georgi Gerganov</td><td class="lic">MIT</td><td data-i18n="lic.sw_whispercpp">음성 인식 추론 엔진</td></tr>
-          <tr><td class="name"><a href="https://github.com/rlabrecque/Steamworks.NET">Steamworks.NET</a></td><td>Riley Labrecque</td><td class="lic">MIT</td><td data-i18n="lic.sw_steamworks">스팀 연동</td></tr>
-          <tr><td class="name"><a href="https://github.com/xunit/xunit">xUnit.net</a></td><td>.NET Foundation and Contributors</td><td class="lic">Apache-2.0</td><td data-i18n="lic.sw_xunit">테스트 (배포에 미포함)</td></tr>
-          <tr><td class="name"><a href="https://github.com/fluentassertions/fluentassertions">FluentAssertions 6.x</a></td><td>Dennis Doomen</td><td class="lic">Apache-2.0</td><td data-i18n="lic.sw_fluent">테스트 (배포에 미포함)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="note" data-i18n="lic.sw_note">FluentAssertions는 7.0부터 상용 라이선스로 바뀌었습니다. 온말은 Apache-2.0인 6.12.2에 고정해 씁니다.</p>
-
-    <!-- These deployment facts are bilingual and intentionally have no i18n attributes. -->
-    <h3><span lang="ko">Hy-MT2 번역 실행기 (0.1.1부터)</span> · <span lang="en">Hy-MT2 translation runtime (since 0.1.1)</span></h3>
-    <div class="scroll" id="llm-components">
-      <table>
-        <thead><tr><th>구성요소 · Component</th><th>저작권자 · Copyright holder</th><th>라이선스 · License</th><th>용도 · Use</th></tr></thead>
-        <tbody>
-          <tr><td class="name"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12359">llama.cpp b12359 (llama-server, ggml)</a></td><td>The ggml authors</td><td class="lic">MIT</td><td>Hy-MT2 실행 · Runs Hy-MT2</td></tr>
-          <tr><td>BoringSSL</td><td>Google Inc. and others</td><td class="lic">Apache-2.0</td><td>llama-server 구성요소 · Built into llama-server</td></tr>
-          <tr><td>cpp-httplib</td><td>Yuji Hirose</td><td class="lic">MIT</td><td>llama-server 구성요소 · Built into llama-server</td></tr>
-          <tr><td>nlohmann/json</td><td>Niels Lohmann</td><td class="lic">MIT</td><td>llama-server 구성요소 · Built into llama-server</td></tr>
-          <tr><td>LLVM OpenMP</td><td>LLVM Project contributors</td><td class="lic">Apache-2.0 with LLVM exception</td><td>llama-server 구성요소 · Built into llama-server</td></tr>
-          <tr><td>sha256 · xxhash · rotate-bits</td><td>각 저작권자 · Respective authors</td><td class="lic">각 전문 · See texts</td><td>llama-server 구성요소 · Built into llama-server</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note"><span lang="ko">전문은 앱의 <code>native/llm/licenses/</code>에 함께 들어 있습니다. 번역 서버는 이 PC의 127.0.0.1에서만 열리고 밖으로 아무것도 보내지 않습니다.</span><br>
-      <span lang="en">Full texts ship in the app's <code>native/llm/licenses/</code>. The translation server listens only on this PC's 127.0.0.1 and sends nothing out.</span></p>
-
-    <h3><span lang="ko">개발 중인 0.3 네이티브 번역 구성</span> · <span lang="en">Native translation components in the 0.3 candidate</span></h3>
-    <div class="scroll" id="native-components">
-      <table>
-        <thead><tr><th>구성요소 · Component</th><th>저작권자 · Copyright holder</th><th>라이선스 · License</th><th>용도 · Use</th></tr></thead>
-        <tbody>
-          <tr><td class="name"><a href="https://github.com/OpenNMT/CTranslate2/blob/v4.8.3/LICENSE">CTranslate2 4.8.3</a></td><td>SYSTRAN; The OpenNMT Authors</td><td class="lic">MIT</td><td>M2M100 CPU 추론 · CPU inference</td></tr>
-          <tr><td class="name"><a href="https://github.com/google/sentencepiece/blob/v0.2.1/LICENSE">SentencePiece 0.2.1</a></td><td>Google Inc.</td><td class="lic">Apache-2.0</td><td>토크나이저 · Tokenizer</td></tr>
-          <tr><td class="name"><a href="https://github.com/BYVoid/OpenCC/blob/ver.1.2.0/LICENSE">OpenCC 1.2.0</a></td><td>Carbo Kuo and contributors</td><td class="lic">Apache-2.0</td><td>중국어 간체·번체 변환 · Simplified/Traditional Chinese conversion</td></tr>
-          <tr><td class="name"><a href="https://github.com/nlohmann/json/blob/v3.11.2/LICENSE.MIT">JSON for Modern C++ 3.11.2</a></td><td>Niels Lohmann</td><td class="lic">MIT</td><td>프로토콜·모델 설정 · Protocol and model configuration</td></tr>
-          <tr><td class="name"><a href="https://github.com/Tencent/rapidjson/blob/v1.1.0/license.txt">RapidJSON 1.1.0</a></td><td>THL A29 Limited; Milo Yip; Alexander Chemeris</td><td class="lic">MIT; msinttypes BSD-3-Clause</td><td>OpenCC 설정 · OpenCC configuration. JSON_checker 미동봉 · not included</td></tr>
-          <tr><td>ruy</td><td>Google LLC and contributors</td><td class="lic">Apache-2.0</td><td>ruy-Apache-2.0.txt</td></tr>
-          <tr><td>cpu_features</td><td>Google LLC; The Android Open Source Project and others</td><td class="lic">Apache-2.0; Android BSD notices</td><td>cpu-features-Apache-2.0.txt</td></tr>
-          <tr><td>cpuinfo</td><td>Google LLC; Facebook Inc.; Georgia Institute of Technology; Marat Dukhan</td><td class="lic">BSD-2-Clause</td><td>cpuinfo.txt</td></tr>
-          <tr><td>spdlog</td><td>Gabi Melman</td><td class="lic">MIT</td><td>spdlog-MIT.txt</td></tr>
-          <tr><td>Darts-clone</td><td>Susumu Yata</td><td class="lic">BSD-3-Clause</td><td>darts-clone.txt</td></tr>
-          <tr><td>Abseil</td><td>Google Inc.</td><td class="lic">Apache-2.0</td><td>absl-Apache-2.0.txt</td></tr>
-          <tr><td>Protocol Buffers lite</td><td>Google Inc.</td><td class="lic">BSD-3-Clause</td><td>protobuf-lite.txt</td></tr>
-          <tr><td>marisa-trie</td><td>Susumu Yata</td><td class="lic">BSD-2-Clause 선택 · selected</td><td>marisa.txt</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note"><span lang="ko">0.3 후보는 위 구성요소의 전문·저작권 고지를 네이티브 runtime의 licenses 폴더에 동봉합니다. marisa의 BSD-2-Clause/LGPL 이중 라이선스 중 BSD 조건을 선택했습니다. OpenCC s2t/t2s 설정은 동봉 텍스트 사전을 읽도록 형식·경로만 변경했고 사전 내용은 수정하지 않았습니다. 번역 worker는 별도 C++ 프로세스이며 Python 런타임을 동봉하지 않습니다.</span><br>
-      <span lang="en">The 0.3 candidate includes full license texts and copyright notices in the native runtime's licenses directory. marisa is used under the BSD-2-Clause option of its BSD/LGPL dual license. The OpenCC s2t/t2s configurations change only the format and paths used to read bundled text dictionaries; dictionary contents are unmodified. Translation runs in a separate C++ worker, with no bundled Python runtime.</span></p>
-    <p class="note"><span lang="ko">.NET 10 LTS 후보의 Microsoft.Extensions.Hosting, DependencyInjection.Abstractions, Logging.Abstractions, Options, Http 10.0.13은 .NET Foundation and Contributors의 MIT 라이선스입니다. Windows API 키 보호에 사용하는 System.Security.Cryptography.ProtectedData는 동봉 WindowsDesktop 런타임에서 제공합니다.</span><br>
-      <span lang="en">The .NET 10 LTS candidate uses Microsoft.Extensions.Hosting, DependencyInjection.Abstractions, Logging.Abstractions, Options and Http 10.0.13 under the .NET Foundation and Contributors' MIT license. System.Security.Cryptography.ProtectedData for Windows API-key protection is supplied by the bundled WindowsDesktop runtime.</span></p>
-
-    <h2><span class="num">03</span><span data-i18n="lic.model_h2">모델</span></h2>
-
-    <div class="scroll" role="region" tabindex="0" aria-label="표 4 · 가로로 스크롤할 수 있습니다">
-      <table>
-        <thead><tr>
-          <th data-i18n="lic.th_model">모델</th>
-          <th data-i18n="lic.th_holder">저작권자</th>
-          <th data-i18n="lic.th_license">라이선스</th>
-          <th data-i18n="lic.th_use">용도</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="name"><a href="https://github.com/openai/whisper">Whisper</a></td><td>OpenAI</td><td class="lic">MIT</td><td data-i18n="lic.model_whisper">음성 인식·언어 감지 (ggml 변환본)</td></tr>
-          <tr><td class="name"><a href="https://github.com/snakers4/silero-vad">Silero VAD</a></td><td>Silero Team</td><td class="lic">MIT</td><td data-i18n="lic.model_vad">발화 구간 감지</td></tr>
-          <tr><td class="name"><a href="https://github.com/Helsinki-NLP/Opus-MT">Opus-MT</a></td><td>Helsinki-NLP</td><td class="lic">CC-BY-4.0 / Apache-2.0</td><td data-i18n="lic.model_opusmt">로컬 번역 — 위 저작자 표시 참조</td></tr>
-          <tr><td class="name"><a href="https://huggingface.co/tencent/Hy-MT2-1.8B-GGUF/tree/a0c709d9fac510f2c807aa3af52872340dc37a4a">Hy-MT2-1.8B (GGUF Q4_K_M)</a></td><td>Tencent</td><td class="lic">Apache-2.0</td><td>PC 안 다국어 번역 (0.1.1부터 동봉) · On-device multilingual translation (bundled since 0.1.1)</td></tr>
-          <tr><td class="name"><a href="https://huggingface.co/facebook/m2m100_418M/tree/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636">M2M100 418M</a></td><td>Facebook, Inc. and its affiliates</td><td class="lic">MIT</td><td>이전 시험판의 선택 다국어 팩 (0.1.1에서 제거) · Optional multilingual pack of earlier test builds (removed in 0.1.1)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="note" id="model-distribution"><span lang="ko">기본 Steam 배포에는 Whisper·Silero VAD·한영 Marian ONNX·Hy-MT2에 필요한 모델 파일이 동봉됩니다. 0.1.1부터 앱은 M2M100·Noto 팩을 내려받지 않습니다. 코드 저장소에 모델 가중치를 포함하지 않는다는 사실과 앱 배포물에 기본 모델을 동봉한다는 사실은 다릅니다.</span><br>
-      <span lang="en">The baseline Steam distribution bundles the model files needed for Whisper, Silero VAD, Korean–English Marian ONNX and Hy-MT2. From 0.1.1 the app no longer downloads the M2M100/Noto pack. Model weights being absent from the code repository does not mean baseline models are absent from the app distribution.</span></p>
-    <p class="note" id="optional-model-pack"><span lang="ko">0.1.1부터 앱은 이 팩을 쓰지 않습니다. <a href="https://github.com/KDYPOHO/onmal-models/releases/tag/m2m100-418m-int8-1.0.0">실험적 M2M100·Noto 팩 1.0.0</a>은 공개된 모델 자산입니다. M2M100 원본 revision은 55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636이며 CTranslate2 INT8 형식으로 변환했습니다. 원본 MIT 전문과 출처를 포함합니다. 다운로드는 477,535,844 bytes, 설치 파일은 518,690,560 bytes이며 임시 설치 여유 공간이 추가로 필요합니다. 품질은 미검증이며 언어 목록에 있다고 음성 인식·번역 품질이 검증됐다는 뜻은 아닙니다.</span><br>
-      <span lang="en">From 0.1.1 the app no longer uses this pack. The linked experimental M2M100/Noto pack 1.0.0 is a published model asset. M2M100 revision 55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636 was converted to CTranslate2 INT8. Original MIT text and source provenance are included. Download size is 477,535,844 bytes; installed files total 518,690,560 bytes, with additional temporary installation space required. Quality remains unverified, and a language appearing in the selection list is not proof of validated speech recognition or translation quality.</span><br>
-      ZIP SHA-256: <code style="overflow-wrap:anywhere">d20724adde0110ca151a41bf73904271da4dd9a2e3dca11fd648d29e0cb01a38</code></p>
-
-    <h2><span class="num">04</span><span data-i18n="lic.font_h2">글꼴</span></h2>
-
-    <div class="scroll" role="region" tabindex="0" aria-label="표 5 · 가로로 스크롤할 수 있습니다">
-      <table>
-        <thead><tr>
-          <th data-i18n="lic.th_font">글꼴</th>
-          <th data-i18n="lic.th_holder">저작권자</th>
-          <th data-i18n="lic.th_license">라이선스</th>
-          <th data-i18n="lic.th_status">상태</th>
-        </tr></thead>
-        <tbody>
-          <!--
-            🔴 상태 칸은 <b>번역하지 않습니다</b> (data-i18n 없음).
-               2026-08-03 결정: 이 칸은 배포 사실에 관한 법적 진술입니다. 번역 키로
-               두면 한국어만 고쳤을 때 나머지 30개 언어가 계속 옛 사실("미동봉 ·
-               OFL 의무 없음")을 말하고, check-i18n.ps1 은 키 집합만 보므로 그것을
-               잡지 못합니다. CC-BY 저작자 표시 문구와 같은 취급입니다.
-          -->
-          <tr class="bundled"><td class="name"><a href="https://github.com/orioncactus/pretendard">Pretendard</a></td><td>길형진 (Kil Hyung-jin)</td><td class="lic">SIL OFL 1.1</td><td>앱에 동봉 (OTF Regular · Medium · SemiBold) · 이 홈페이지에 동봉 (자른 가변 woff2)<br>Bundled in the app and on this site</td></tr>
-          <tr class="bundled"><td class="name"><a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a></td><td>JetBrains s.r.o.</td><td class="lic">SIL OFL 1.1</td><td>이 홈페이지에 동봉 (자른 woff2 400 · 500)<br>Bundled on this site</td></tr>
-          <tr class="bundled"><td class="name"><a href="https://fonts.google.com/specimen/Gowun+Batang">Gowun Batang</a></td><td>Yanghee Ryu, Yang Jang</td><td class="lic">SIL OFL 1.1</td><td>이 홈페이지에 동봉 (자른 woff2 700)<br>Bundled on this site</td></tr>
-          <tr><td class="name"><a href="https://github.com/notofonts">Noto Sans / Noto Naskh Arabic / Noto Sans CJK</a></td><td>The Noto Project Authors and original copyright holders</td><td class="lic">SIL OFL 1.1</td><td><span lang="ko">앱 미동봉 · 이전 시험판의 선택 팩에 수정하지 않은 TTF 21개와 CJK TTC 1개 동봉 (0.1.1에서 팩 제거)</span><br><span lang="en">Not bundled in the app; 21 unmodified TTF files and one CJK TTC were included in the optional pack of earlier test builds (pack removed in 0.1.1)</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <!-- 🔴 아래 세 문단도 번역하지 않습니다 — 위 표와 같은 이유입니다. -->
-    <p class="note">동봉한 세 글꼴의 OFL 전문은 <a href="fonts/Pretendard-OFL.txt">fonts/Pretendard-OFL.txt</a> ·
-      <a href="fonts/JetBrainsMono-OFL.txt">fonts/JetBrainsMono-OFL.txt</a> ·
-      <a href="fonts/GowunBatang-OFL.txt">fonts/GowunBatang-OFL.txt</a> 에 있고, Pretendard 는 앱 배포물에도 함께 들어 있습니다.
-      OFL 조건에 따라 글꼴을 단독으로 판매하지 않습니다.<br>
-      Full OFL texts for the three bundled fonts are linked above; none of them is sold on its own.</p>
-
-    <p class="note">이 홈페이지의 글꼴은 여기 나오는 글자(2,056자)만 남기고 잘라 냈습니다. 자르는 것은 OFL 이 말하는
-      “고친 판(Modified Version)”입니다. Pretendard 는 저작권 줄에 <code>with Reserved Font Name 'Pretendard'</code> 가
-      붙어 있어, OFL 제3조에 따라 고친 판이 그 이름을 쓸 수 없습니다. 그래서 <b>자른 판의 이름만</b>
-      <code>Onmal Sans</code> 로 바꿨습니다 — 글꼴 파일 안의 저작권(길형진)과 라이선스 문자열은 그대로입니다.
-      Gowun Batang 과 JetBrains Mono 는 Reserved Font Name 이 없어 이름을 그대로 씁니다.<br>
-      The bundled fonts are subsets. Pretendard carries a Reserved Font Name, so the subset is renamed
-      “Onmal Sans” per OFL §3; its copyright and license strings are unchanged.</p>
-
-    <p class="note">동봉하지 않은 글꼴은 시스템에 이미 있는 것으로 대체됩니다. 배포물에 들어가지 않으므로 OFL 의무도 생기지 않습니다.<br>
-      Fonts that are not bundled are substituted from the system and carry no OFL obligation here.</p>
-    <p class="note"><span lang="ko">선택 팩의 Noto 파일은 Noto Fonts revision ffebf8c1ee449e544955a7e813c54f9b73848eac와 Noto CJK revision f8d157532fbfaeda587e826d4cd5b21a49186f7c에서 가져왔습니다. 팩의 fonts 폴더에는 LICENSE-Noto.txt, LICENSE-Noto-CJK.txt와 font-provenance.json을 포함하며 글꼴을 단독으로 판매하지 않습니다. 다양한 문자 표시를 위한 폴백이며 모든 글리프·RTL·조합 표시의 실제 화면 검증을 완료했다는 뜻은 아닙니다.</span><br>
-      <span lang="en">The optional pack uses Noto Fonts revision ffebf8c1ee449e544955a7e813c54f9b73848eac and Noto CJK revision f8d157532fbfaeda587e826d4cd5b21a49186f7c. Its fonts directory includes LICENSE-Noto.txt, LICENSE-Noto-CJK.txt and font-provenance.json; fonts are not sold on their own. They provide multilingual fallback, without claiming that every glyph, RTL or combining sequence has passed actual screen validation.</span></p>
-
-    <h2><span class="num">05</span><span data-i18n="lic.icon_h2">아이콘</span></h2>
-
-    <div class="scroll" role="region" tabindex="0" aria-label="표 6 · 가로로 스크롤할 수 있습니다">
-      <table>
-        <thead><tr>
-          <th data-i18n="lic.th_set">세트</th>
-          <th data-i18n="lic.th_holder">저작권자</th>
-          <th data-i18n="lic.th_license">라이선스</th>
-          <th data-i18n="lic.th_status">상태</th>
-        </tr></thead>
-        <tbody>
-          <tr class="bundled"><td class="name"><a href="https://github.com/lucide-icons/lucide">Lucide</a></td><td>Lucide Contributors</td><td class="lic">ISC</td><td data-i18n="lic.icon_lucide">사용 중 — 설정 창 아이콘 17종을 SVG 패스로 인라인. 패키지·아이콘 폰트를 쓰지 않습니다</td></tr>
-          <tr><td class="name"><a href="https://github.com/phosphor-icons/homepage">Phosphor Icons</a></td><td>Phosphor Icons</td><td class="lic">MIT</td><td data-i18n="lic.icon_phosphor">후보 (미사용)</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="note" data-i18n="lic.icon_note">ISC는 저작권 고지 유지를 요구합니다. 이 표와 앱 소스의 머리말 주석이 그 고지입니다.</p>
-
-    <h2><span class="num">06</span><span data-i18n="lic.excl_h2">쓰지 않기로 한 것</span></h2>
-
-    <p data-i18n="lic.excl_intro">배제한 것도 기록해 둡니다. 나중에 "왜 안 썼지?" 하고 다시 검토하는 비용을 줄이기 위해서이고, 온말이 라이선스를 어떻게 다루는지 보여주기 위해서입니다.</p>
-
-    <div class="scroll" role="region" tabindex="0" aria-label="표 7 · 가로로 스크롤할 수 있습니다">
-      <table>
-        <thead><tr>
-          <th data-i18n="lic.th_item">항목</th>
-          <th data-i18n="lic.th_license">라이선스</th>
-          <th data-i18n="lic.th_reason">배제 사유</th>
-        </tr></thead>
-        <tbody>
-          <tr><td class="name">NLLB-200</td><td class="lic">CC-BY-NC-4.0</td><td data-i18n="lic.excl_nllb">비상업 전용입니다. 번역 품질과 무관하게 코드베이스에 넣지 않습니다.</td></tr>
-          <tr><td class="name">Parakeet TDT / Canary</td><td class="lic">CC-BY-4.0</td><td data-i18n="lic.excl_parakeet">속도는 우수하지만 저작자 표시 의무가 늘어납니다. v1은 Whisper(MIT) 단독으로 갑니다.</td></tr>
-          <tr><td class="name">FFmpeg</td><td class="lic">LGPL / GPL</td><td data-i18n="lic.excl_ffmpeg">스팀 SDK와 호환되지 않을 수 있습니다. 리샘플링은 직접 구현했습니다.</td></tr>
-          <tr><td class="name">SF Pro / SF Symbols</td><td class="lic">Apple</td><td><span lang="ko">Apple 글꼴·심볼 파일은 Windows 배포물에 동봉하지 않습니다. macOS 앱은 macOS가 제공하는 시스템 글꼴·심볼을 해당 OS에서 사용하며 별도 파일로 재배포하지 않습니다.</span><br><span lang="en">Apple font and symbol files are not bundled in the Windows distribution. The macOS app uses system-provided fonts and symbols on macOS without redistributing their files.</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p class="note"><span lang="ko">CTranslate2는 0.2.2 기본 번역에서 사용하지 않았으며 ONNX Runtime을 사용했습니다. 개발 중인 0.3 선택 M2M100 경로는 직접 배포하는 C++ worker와 CTranslate2를 사용합니다. 기존 한영 ONNX 경로는 유지합니다.</span><br>
-      <span lang="en">CTranslate2 was not used for baseline 0.2.2 translation, which uses ONNX Runtime. The optional M2M100 path in the 0.3 candidate uses CTranslate2 through a bundled C++ worker. The existing Korean–English ONNX path is retained.</span></p>
-
-    <h2><span class="num">07</span><span data-i18n="lic.tm_h2">상표</span></h2>
-
-    <p class="dim" data-i18n="lic.tm_p">Steam 및 Steam 로고는 Valve Corporation의 상표입니다. Discord는 Discord Inc.의 상표입니다. Windows는 Microsoft Corporation의 상표입니다. 온말은 위 기업들과 제휴 관계가 없으며, 호환성을 설명하기 위해서만 명칭을 사용합니다.</p>
-
-    <h2><span class="num">08</span><span data-i18n="lic.full_h2">라이선스 전문</span></h2>
-
-    <p class="dim" data-i18n="lic.full_p">각 라이선스의 전문은 다음에서 확인할 수 있습니다.</p>
-
-    <ul class="full">
-      <li>MIT — <a href="https://opensource.org/licenses/MIT">opensource.org/licenses/MIT</a></li>
-      <li>Apache-2.0 — <a href="https://www.apache.org/licenses/LICENSE-2.0">apache.org/licenses/LICENSE-2.0</a></li>
-      <li>ISC — <a href="https://opensource.org/licenses/ISC">opensource.org/licenses/ISC</a></li>
-      <li>SIL OFL 1.1 — <a href="https://openfontlicense.org/">openfontlicense.org</a></li>
-      <li>CC-BY-4.0 — <a href="https://creativecommons.org/licenses/by/4.0/legalcode">creativecommons.org/licenses/by/4.0/legalcode</a></li>
-    </ul>
+<p>온말은 아래 소프트웨어와 모델을 사용합니다. 각 저작권자와 라이선스를 밝힙니다.</p>
+<h2>온말 0.6.0 Windows Playtest 배포 기준</h2>
+<p><em>최종 갱신: 2026-12-05</em> · 대상: Steam 온말 Playtest(앱 5456700)의 Windows 앱 디포와 모델 디포.</p>
+<h3>이번 배포에 포함된 모델</h3>
+<p>Steam 모델 디포에 실제로 들어가는 것은 아래 여덟 개뿐입니다(<code>tools/steam/steam.config.json</code>, <code>tools/steam/stage-depot.ps1</code> 기준).</p>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silero VAD (<code>silero_vad.onnx</code>)</td>
+<td>Silero Team</td>
+<td>MIT</td>
+<td>말소리 구간 감지</td>
+</tr>
+<tr>
+<td>Whisper tiny (<code>ggml-tiny.bin</code>, ggml 변환본)</td>
+<td>OpenAI</td>
+<td>MIT</td>
+<td>음성 인식·언어 감지</td>
+</tr>
+<tr>
+<td>Whisper base (<code>ggml-base.bin</code>, ggml 변환본)</td>
+<td>OpenAI</td>
+<td>MIT</td>
+<td>음성 인식·언어 감지</td>
+</tr>
+<tr>
+<td>Whisper large-v3-turbo q8_0 (<code>ggml-large-v3-turbo-q8_0.bin</code>, ggml 8비트 양자화 변환본)</td>
+<td>OpenAI</td>
+<td>MIT</td>
+<td>최고 품질 음성 인식·언어 감지</td>
+</tr>
+<tr>
+<td>Opus-MT <code>opus-mt-ko-en</code> (ONNX 변환본)</td>
+<td>Helsinki-NLP</td>
+<td>Apache-2.0</td>
+<td>한국어 → 영어 번역</td>
+</tr>
+<tr>
+<td>Opus-MT <code>opus-mt-tc-big-en-ko</code> (ONNX 변환본)</td>
+<td>Helsinki-NLP</td>
+<td><strong>CC-BY-4.0 (저작자 표시 의무)</strong></td>
+<td>영어 → 한국어 번역</td>
+</tr>
+<tr>
+<td>Hy-MT3-1.8B (<code>llm/Hy-MT3-1.8B-Q4_K_M.gguf</code>, Tencent 공식 GGUF 4비트 양자화본, 0.5.0부터. 0.4.x까지는 Hy-MT2-1.8B)</td>
+<td>Tencent</td>
+<td>Apache-2.0 (모델 저장소 <code>LICENSE.txt</code> 원문, 추가 제한 없음, 2026-12-04 확인)</td>
+<td>한국어·영어를 포함한 33개 이상 언어의 PC 안 번역</td>
+</tr>
+<tr>
+<td>3D-Speaker CAM++ 화자 특징 모델 (<code>speaker/campplus_zh_en_16k_advanced.onnx</code>, 원본 <code>iic/speech_campplus_sv_zh_en_16k-common_advanced</code>의 sherpa-onnx ONNX 변환본, SHA-256 <code>53CAB20B…4A4574B</code>)</td>
+<td>Alibaba DAMO Academy (3D-Speaker)</td>
+<td>Apache-2.0 (ModelScope 모델 정보와 README 머리말, 2026-11-21 확인)</td>
+<td>게임 음성에서 말하는 사람 구분 (0.2.0부터). 목소리 특징은 앱을 켜 둔 동안 메모리에만 두고 저장하지 않습니다</td>
+</tr>
+<tr>
+<td>한국어 스트리밍 Zipformer 받아쓰기 모델 (<code>stream-ko/*.int8.onnx</code>, <code>kangkyu/icefall-asr-ko-streaming-zipformer-174m</code> 리비전 f0e73b16, chunk 16, SHA-256은 <code>licenses/icefall-ko-streaming/SOURCE.txt</code>)</td>
+<td>kangkyu (k2-fsa icefall로 학습)</td>
+<td>Apache-2.0 (모델 카드, 2026-12-05 확인)</td>
+<td>말하는 동안 한국어 글자를 0.3초마다 보여 주는 실시간 중간 자막 (0.6.0부터). 최종 자막은 Whisper</td>
+</tr>
+</tbody>
+</table>
+<h3>이번 배포에 포함된 소프트웨어</h3>
+<p>.NET 10 런타임(self-contained), Whisper.net·whisper.cpp, ONNX Runtime, Microsoft.ML.Tokenizers, NAudio, Steamworks.NET과 Valve <code>steam_api64.dll</code>, Microsoft.Extensions 구성요소, llama.cpp <code>llama-server</code>(공식 릴리스 b12359, <code>native/llm</code>)와 함께 빌드된 구성요소, Lucide 아이콘, 앱에 넣은 글꼴입니다. 각 항목의 저작권자와 라이선스는 아래 표와 전문에 있습니다.</p>
+<h3>0.6.0 번역 읽어 주기 (AI 음성)</h3>
+<table>
+<thead>
+<tr>
+<th>구성요소</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen3-TTS 0.6B Base (<code>tts/qwen3-tts-0.6b-gguf</code>, llama.cpp b12359 로 GGUF q8_0 변환)</td>
+<td>Alibaba Qwen 팀</td>
+<td>Apache-2.0 (<code>licenses/qwen3-tts/</code>)</td>
+<td>그래픽카드 여유가 있을 때 사람 같은 목소리(번역과 같은 llama.cpp 런타임)</td>
+</tr>
+<tr>
+<td>Qwen3-TTS 1.7B VoiceDesign (배포하지 않음)</td>
+<td>Alibaba Qwen 팀</td>
+<td>Apache-2.0</td>
+<td>성격 목소리 9개를 글 설명으로 만들 때만 개발 PC에서 사용</td>
+</tr>
+<tr>
+<td>Supertonic 3 (<code>tts/supertonic-3</code>)</td>
+<td>Supertone Inc.</td>
+<td>BigScience Open RAIL-M (모델, 사용 제한 13개, <code>licenses/supertonic-3/</code>) · MIT (예제 코드, <code>SUPERTONIC_CODE_LICENSE.txt</code>)</td>
+<td>가벼운 대체 목소리</td>
+</tr>
+<tr>
+<td>DirectML 1.15.2 (<code>DirectML.dll</code>)</td>
+<td>Microsoft Corporation</td>
+<td>Microsoft 소프트웨어 라이선스(재배포 허용, <code>licenses/directml/</code>)</td>
+<td>그래픽카드 실행</td>
+</tr>
+</tbody>
+</table>
+<p>모두 이 PC에서만 돌고 목소리를 저장·전송하지 않습니다. 실제 사람의 목소리를 흉내 내는 복제 기능은 없습니다.</p>
+<h3>이 문서의 나머지 항목</h3>
+<p>아래에 적힌 그 밖의 모델과 구성요소(Whisper small, 다른 Opus-MT 언어쌍, M2M100·Noto 팩, CTranslate2 네이티브 번역 구성, Supertonic 음성, macOS 구성요소)는 <strong>이번 Windows 배포물에 들어 있지 않습니다.</strong> 이전 시험 패키지에 쓰였던 것이라 기록으로 남겨 둡니다. 0.1.1에서 앱의 M2M100 선택 팩 받기를 없앴고, 다국어 번역은 Hy-MT2가 맡습니다. 0.1.1에서 읽어주기(Supertonic) 코드와 모델을 앱에서 뺐고, <strong>0.6.0에서 「번역 읽어 주기」로 다시 넣었습니다</strong>(위 "0.6.0 번역 읽어 주기" 절).</p>
+<h3>Hy-MT 번역 구성 (0.1.1부터 Hy-MT2, 0.5.0부터 Hy-MT3)</h3>
+<table>
+<thead>
+<tr>
+<th>구성</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hy-MT3-1.8B (<code>models/llm/Hy-MT3-1.8B-Q4_K_M.gguf</code>)</td>
+<td>Tencent</td>
+<td>Apache-2.0</td>
+<td>PC 안에서 하는 다국어 번역</td>
+</tr>
+<tr>
+<td>llama.cpp <code>llama-server</code>와 ggml (공식 릴리스 b12359, <code>native/llm</code>)</td>
+<td>The ggml authors</td>
+<td>MIT</td>
+<td>Hy-MT3 실행</td>
+</tr>
+<tr>
+<td>llama-server에 함께 빌드된 BoringSSL · cpp-httplib · nlohmann/json · LLVM OpenMP · 해시 구현</td>
+<td>각 저작권자</td>
+<td>Apache-2.0 · MIT · MIT · Apache-2.0 with LLVM exception · 각 전문</td>
+<td>llama.cpp 구성요소</td>
+</tr>
+</tbody>
+</table>
+<p>전문은 <code>native/llm/licenses/</code>(저장소 <code>licenses/llama.cpp/</code>, Hy-MT3 원문은 <code>licenses/hy-mt3/</code>)에 있습니다. 번역 서버는 이 PC의 127.0.0.1에서만 열리고 밖으로 아무것도 보내지 않습니다.</p>
+<blockquote>
+<p><strong>의존성을 추가하거나 버전을 올릴 때는 이 파일을 같은 커밋에서 갱신하십시오.</strong>
+이 저장소에는 CI가 없으므로 배포 전에 <code>tools/licenses/check-licenses.ps1</code> 을 직접 실행합니다.
+판정 기준은 <code>docs/04_법률_라이선스_컴플라이언스.md</code> §6.</p>
+<p>홈페이지의 같은 문서(<code>onmal-site/licenses.html</code>)와 <strong>함께</strong> 고치십시오.
+저장소가 분리돼 있어 한쪽만 고치기 쉽고, 실제로 그랬습니다.
+<code>tools/licenses/check-notices-sync.ps1</code> 이 어긋남을 잡습니다.</p>
+</blockquote>
+<hr />
+<h2>⚠️ 저작자 표시가 의무인 항목</h2>
+<p>아래 항목은 <strong>CC-BY-4.0</strong> 이라 저작자 표시 없이 배포하면 라이선스 위반입니다.
+앱 내 <code>정보 → 저작권 및 라이선스</code> 화면에서 이 문서를 볼 수 있어야 합니다.</p>
+<h3>Opus-MT (Helsinki-NLP)</h3>
+<ul>
+<li><strong>저작자</strong>: Helsinki-NLP / University of Helsinki, Language Technology Research Group</li>
+<li><strong>용도</strong>: 로컬 기계 번역 모델 가중치</li>
+<li><strong>원저작물</strong>: <a href="https://github.com/Helsinki-NLP/Opus-MT">https://github.com/Helsinki-NLP/Opus-MT</a></li>
+<li><strong>변경 사항</strong>: 추론을 위해 ONNX 형식으로 변환했습니다. 가중치 자체는 수정하지 않았습니다.</li>
+</ul>
+<blockquote>
+<p>⚠️ <strong>라이선스가 언어쌍마다 다릅니다.</strong> 2026-07-29 Hugging Face 확인 기준.
+<code>src/Onmal.Translate/Local/OpusMtCatalog.cs</code> 가 쌍별 라이선스를 들고 있습니다.</p>
+</blockquote>
+<p><strong>CC-BY-4.0 — 저작자 표시 의무 있음</strong></p>
+<table>
+<thead>
+<tr>
+<th>언어쌍</th>
+<th>모델</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>영어 → 한국어</td>
+<td><code>opus-mt-tc-big-en-ko</code></td>
+</tr>
+<tr>
+<td>중국어 → 영어</td>
+<td><code>opus-mt-zh-en</code></td>
+</tr>
+<tr>
+<td>러시아어 → 영어</td>
+<td><code>opus-mt-ru-en</code></td>
+</tr>
+<tr>
+<td>영어 → 독일어</td>
+<td><code>opus-mt-en-de</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>Opus-MT models by Helsinki-NLP, licensed under CC BY 4.0.
+<a href="https://creativecommons.org/licenses/by/4.0/">https://creativecommons.org/licenses/by/4.0/</a></p>
+</blockquote>
+<p><strong>Apache-2.0</strong> — 나머지 쌍 (<code>opus-mt-ko-en</code>, <code>opus-mt-ja-en</code>, <code>opus-mt-en-jap</code>,
+<code>opus-mt-en-zh</code>, <code>opus-mt-en-ru</code>, <code>opus-mt-es-en</code>, <code>opus-mt-en-es</code>, <code>opus-mt-roa-en</code>,
+<code>opus-mt-fr-en</code>, <code>opus-mt-en-fr</code>, <code>opus-mt-de-en</code>)</p>
+<hr />
+<h2>소프트웨어</h2>
+<table>
+<thead>
+<tr>
+<th>구성요소</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/dotnet/runtime">.NET 10 LTS</a></td>
+<td>.NET Foundation and Contributors</td>
+<td>MIT</td>
+<td>self-contained 런타임 10.0.13 (빌드 SDK 10.0.402)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/naudio/NAudio">NAudio</a></td>
+<td>Mark Heath &amp; Contributors</td>
+<td>MIT</td>
+<td>장치 루프백·마이크 캡처</td>
+</tr>
+<tr>
+<td><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime</a></td>
+<td>Microsoft Corporation</td>
+<td>MIT</td>
+<td>VAD·번역 모델 추론</td>
+</tr>
+<tr>
+<td><a href="https://github.com/dotnet/machinelearning">Microsoft.ML.Tokenizers</a></td>
+<td>.NET Foundation</td>
+<td>MIT</td>
+<td>SentencePiece 토크나이저</td>
+</tr>
+<tr>
+<td><a href="https://github.com/sandrohanea/whisper.net">Whisper.net</a></td>
+<td>Sandro Hanea</td>
+<td>MIT</td>
+<td>whisper.cpp 바인딩</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ggerganov/whisper.cpp">whisper.cpp</a></td>
+<td>Georgi Gerganov</td>
+<td>MIT</td>
+<td>음성 인식 추론 엔진</td>
+</tr>
+<tr>
+<td><a href="https://github.com/rlabrecque/Steamworks.NET">Steamworks.NET</a></td>
+<td>Riley Labrecque</td>
+<td>MIT</td>
+<td>Steam 연동(친구·방)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/xunit/xunit">xUnit.net</a></td>
+<td>.NET Foundation and Contributors</td>
+<td>Apache-2.0</td>
+<td>테스트 (배포에 미포함)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/fluentassertions/fluentassertions">FluentAssertions 6.x</a></td>
+<td>Dennis Doomen</td>
+<td>Apache-2.0</td>
+<td>테스트 (배포에 미포함)</td>
+</tr>
+</tbody>
+</table>
+<h3>개발 중인 0.3의 네이티브 번역 구성</h3>
+<table>
+<thead>
+<tr>
+<th>구성요소</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>용도·버전</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/OpenNMT/CTranslate2/blob/v4.8.3/LICENSE">CTranslate2</a></td>
+<td>SYSTRAN; The OpenNMT Authors</td>
+<td>MIT</td>
+<td>4.8.3, M2M100 CPU 추론</td>
+</tr>
+<tr>
+<td><a href="https://github.com/google/sentencepiece/blob/v0.2.1/LICENSE">SentencePiece</a></td>
+<td>Google Inc.</td>
+<td>Apache-2.0</td>
+<td>0.2.1, M2M100 토크나이저</td>
+</tr>
+<tr>
+<td><a href="https://github.com/BYVoid/OpenCC/blob/ver.1.2.0/LICENSE">OpenCC</a></td>
+<td>Carbo Kuo 및 기여자</td>
+<td>Apache-2.0</td>
+<td>1.2.0, 중국어 간체·번체 변환</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nlohmann/json/blob/v3.11.2/LICENSE.MIT">JSON for Modern C++</a></td>
+<td>Niels Lohmann</td>
+<td>MIT</td>
+<td>3.11.2, worker 프로토콜·모델 설정</td>
+</tr>
+<tr>
+<td><a href="https://github.com/Tencent/rapidjson/blob/v1.1.0/license.txt">RapidJSON</a></td>
+<td>THL A29 Limited; Milo Yip; Alexander Chemeris</td>
+<td>MIT; msinttypes BSD-3-Clause</td>
+<td>1.1.0, OpenCC 설정 해석. JSON_checker는 동봉하지 않음</td>
+</tr>
+</tbody>
+</table>
+<p>네이티브 소스 revision은 <code>src/Onmal.Native.Translate/CMakeLists.txt</code>에 고정합니다.
+빌드된 runtime의 licenses 폴더에는 위 구성요소와 아래 하위 의존성의 전문을 함께 둡니다.
+이 worker는 별도 프로세스로 실행하며 Python 런타임을 동봉하지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>하위 구성요소</th>
+<th>저작권자</th>
+<th>채택 라이선스</th>
+<th>고지 파일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ruy</td>
+<td>Google LLC 및 기여자</td>
+<td>Apache-2.0</td>
+<td>ruy-Apache-2.0.txt</td>
+</tr>
+<tr>
+<td>cpu_features</td>
+<td>Google LLC; The Android Open Source Project 등</td>
+<td>Apache-2.0; 포함 Android BSD 고지</td>
+<td>cpu-features-Apache-2.0.txt</td>
+</tr>
+<tr>
+<td>cpuinfo</td>
+<td>Google LLC; Facebook Inc.; Georgia Institute of Technology; Marat Dukhan</td>
+<td>BSD-2-Clause</td>
+<td>cpuinfo.txt</td>
+</tr>
+<tr>
+<td>spdlog</td>
+<td>Gabi Melman</td>
+<td>MIT</td>
+<td>spdlog-MIT.txt</td>
+</tr>
+<tr>
+<td>Darts-clone</td>
+<td>Susumu Yata</td>
+<td>BSD-3-Clause</td>
+<td>darts-clone.txt</td>
+</tr>
+<tr>
+<td>Abseil</td>
+<td>Google Inc.</td>
+<td>Apache-2.0</td>
+<td>absl-Apache-2.0.txt</td>
+</tr>
+<tr>
+<td>Protocol Buffers lite</td>
+<td>Google Inc.</td>
+<td>BSD-3-Clause</td>
+<td>protobuf-lite.txt</td>
+</tr>
+<tr>
+<td>marisa-trie</td>
+<td>Susumu Yata</td>
+<td><strong>BSD-2-Clause를 선택</strong></td>
+<td>marisa.txt</td>
+</tr>
+</tbody>
+</table>
+<p>marisa는 BSD-2-Clause/LGPL 이중 라이선스 중 BSD 조건으로 사용합니다. 각 원저작권 고지를
+그대로 유지합니다. OpenCC의 s2t/t2s 설정은 동봉 텍스트 사전을 읽도록 경로·사전 형식만
+변경했습니다. 네 사전의 내용은 수정하지 않았고 OpenCC 라이선스를 함께 배포합니다.</p>
+<p>.NET 10 LTS 후보는 Microsoft.Extensions.Hosting, DependencyInjection.Abstractions,
+Logging.Abstractions, Options, Http <strong>10.0.13</strong>을 사용합니다. 모두 .NET Foundation and
+Contributors의 <strong>MIT</strong> 라이선스이며, 공식 NuGet 패키지의 저장소 revision은
+<code>dotnet/dotnet</code> commit <code>4099f83977f4d29604a9aeb971fb0a7bc1d5f699</code>입니다.
+Windows DPAPI의 <code>System.Security.Cryptography.ProtectedData</code>는 별도 NuGet이 아닌 동봉
+Microsoft.WindowsDesktop.App <strong>10.0.13</strong>에서 제공합니다. API 키 저장 정책은 유지합니다.</p>
+<blockquote>
+<p><strong>FluentAssertions 버전 주의</strong>: 7.0 이상은 상용 라이선스로 전환되었습니다.
+이 저장소는 Apache-2.0 인 <strong>6.12.2 에 고정</strong>되어 있습니다. <code>Directory.Packages.props</code> 를 확인하십시오.</p>
+</blockquote>
+<hr />
+<h2>모델</h2>
+<table>
+<thead>
+<tr>
+<th>모델</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>용도</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/openai/whisper">Whisper</a> (ggml 변환본)</td>
+<td>OpenAI</td>
+<td>MIT</td>
+<td>음성 인식·언어 감지. GGML 다운로드는 ggerganov/whisper.cpp revision <code>5359861c739e955e79d9a303bcbc70fb988958b1</code>로 고정; tiny/base/small/large-v3-turbo-q8_0 SHA256은 WhisperModelCatalog에서 검증. large-v3-turbo q8_0(874,188,075 bytes)은 2026-11-20 받은 실물의 SHA256을 계산해 Hugging Face X-Linked-ETag와 대조함. large-v3는 0.1.1부터 배포하지 않음</td>
+</tr>
+<tr>
+<td><a href="https://github.com/snakers4/silero-vad">Silero VAD</a></td>
+<td>Silero Team</td>
+<td>MIT</td>
+<td>발화 구간 감지</td>
+</tr>
+<tr>
+<td><strong>Opus-MT</strong></td>
+<td>Helsinki-NLP</td>
+<td><strong>CC-BY-4.0</strong></td>
+<td>로컬 번역 — <em>위 저작자 표시 참조</em></td>
+</tr>
+<tr>
+<td><a href="https://huggingface.co/facebook/m2m100_418M/tree/55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636">M2M100 418M</a></td>
+<td>Facebook, Inc. and its affiliates</td>
+<td>MIT</td>
+<td><strong>0.3 선택 설치 팩</strong>의 다국어 번역</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>모델 가중치는 저장소에 포함되지 않습니다. <code>tools/models/fetch-models.ps1</code> 로 내려받습니다.</p>
+</blockquote>
+<p>M2M100 선택 설치 팩은 0.1.1부터 배포하지 않습니다. 과거 팩은 원본 revision
+<code>55c2e61bbf05dfb8d7abccdc3fae6fc8512fd636</code>을 CTranslate2 INT8 형식으로 변환한 것이며(변환 도구는
+저장소 기록에 남아 있음), 원본 MIT 전문과 출처를 동봉했습니다. 양자화·형식 변환을 수행했으며
+번역 품질을 개선했다는 뜻은 아닙니다.</p>
+<hr />
+<h2>글꼴</h2>
+<table>
+<thead>
+<tr>
+<th>글꼴</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/orioncactus/pretendard">Pretendard</a></td>
+<td>길형진 (Kil Hyung-jin)</td>
+<td>SIL Open Font License 1.1</td>
+<td><strong>동봉</strong> (Regular · Medium · SemiBold)</td>
+</tr>
+<tr>
+<td><a href="https://github.com/JetBrains/JetBrainsMono">JetBrains Mono</a></td>
+<td>JetBrains s.r.o.</td>
+<td>SIL Open Font License 1.1</td>
+<td>미동봉</td>
+</tr>
+<tr>
+<td><a href="https://github.com/notofonts">Noto Sans / Noto Naskh Arabic / Noto Sans CJK</a></td>
+<td>The Noto Project Authors 및 각 원저작권자</td>
+<td>SIL Open Font License 1.1</td>
+<td><strong>0.2.2 미동봉; 0.3 선택 팩 동봉</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>동봉한 것</strong> (각 약 1.5 MB, v1.3.9):
+<code>assets/fonts/Pretendard-Regular.otf</code>, <code>assets/fonts/Pretendard-Medium.otf</code>,
+<code>assets/fonts/Pretendard-SemiBold.otf</code>.
+OFL 전문은 <code>assets/fonts/OFL.txt</code> 에 함께 넣었고 배포물에 포함됩니다.</p>
+<p>0.3 선택 설치 팩에는 변경하지 않은 Noto Regular <strong>TTF 21개와 CJK TTC 1개</strong>를 포함합니다.
+언어 문자에 맞는 UI·자막 폴백을 위한 것으로, 모든 언어의 글리프·조합 렌더링 검증을
+완료했다는 뜻은 아닙니다. <code>tools/fonts/fetch_noto.py</code>는 Noto Fonts
+revision <code>ffebf8c1ee449e544955a7e813c54f9b73848eac</code>와 Noto CJK
+revision <code>f8d157532fbfaeda587e826d4cd5b21a49186f7c</code>에서 가져옵니다.
+각 팩의 fonts 폴더에 LICENSE-Noto.txt, LICENSE-Noto-CJK.txt와 font-provenance.json을 동봉합니다.</p>
+<blockquote>
+<p>굵기 세 종을 넣는 이유: UI 본문이 Medium(500), 제목·자막이 SemiBold(600) 입니다.
+<strong>지정한 굵기를 동봉하지 않으면 WPF 가 조용히 다른 굵기로 대체합니다</strong> — 실제로
+Medium 을 안 넣은 채 지정해서 자막이 얇게 나왔습니다. 굵기를 추가·삭제할 때는
+<code>Theme/Controls.xaml</code> 과 이 표를 함께 고치십시오.</p>
+<p>OFL 조건: 라이선스 전문을 동봉하고, 글꼴을 <strong>단독으로 판매하지 않습니다</strong>.
+Reserved Font Name 은 "Pretendard" 이므로, 고쳐서 쓸 일이 생기면 이름을 바꿔야 합니다.</p>
+</blockquote>
+<p><strong>동봉하지 않은 것</strong>은 시스템에 이미 있는 글꼴로 대체됩니다. 배포물에 들어가지 않으므로
+OFL 의무도 발생하지 않습니다.</p>
+<table>
+<thead>
+<tr>
+<th>쓰임</th>
+<th>지정 순서</th>
+<th>동봉 안 했을 때 잡히는 것 (Windows 11)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>본문</td>
+<td><strong>Pretendard(동봉)</strong> → Segoe UI → Noto Sans Arabic/Thai → 맑은 고딕</td>
+<td>—</td>
+</tr>
+<tr>
+<td>고정폭</td>
+<td>JetBrains Mono → Cascadia Mono → Consolas → 맑은 고딕</td>
+<td><strong>Cascadia Mono · Consolas</strong></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ 이 문서에서 <code>백틱 경로</code> 는 "지금 저장소에 있다"는 뜻입니다. 라이선스 검사가 실재를 확인합니다.
+아직 없는 파일을 가리킬 때는 백틱을 쓰지 마십시오.</p>
+</blockquote>
+<hr />
+<h2>아이콘</h2>
+<table>
+<thead>
+<tr>
+<th>세트</th>
+<th>저작권자</th>
+<th>라이선스</th>
+<th>상태</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/lucide-icons/lucide">Lucide</a></td>
+<td>Lucide Contributors</td>
+<td>ISC</td>
+<td><strong>사용 중</strong> — 설정 창 아이콘 17종을 SVG 패스 데이터로 인라인 (<code>src/Onmal.App/Theme/Icons.xaml</code>, 2026-07-31, v0.525.0 기준). 패키지·아이콘 폰트 미사용</td>
+</tr>
+<tr>
+<td><a href="https://github.com/phosphor-icons/homepage">Phosphor Icons</a></td>
+<td>Phosphor Icons</td>
+<td>MIT</td>
+<td>후보 (미사용)</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>ISC 조건: 저작권 고지 유지. 이 표와 <code>Icons.xaml</code> 머리말 주석이 그 고지입니다.</p>
+</blockquote>
+<hr />
+<h2>사용하지 않는 것 (의도적 배제)</h2>
+<p>배제 결정도 기록해 둡니다. 나중에 "왜 안 썼지?" 하고 다시 검토하는 비용을 줄이기 위해서입니다.</p>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>라이선스</th>
+<th>배제 사유</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>NLLB-200</strong></td>
+<td>CC-BY-NC-4.0</td>
+<td>비상업 전용. 유료 DLC 를 판매하면 명백한 위반입니다. 코드베이스에 넣지 않습니다.</td>
+</tr>
+<tr>
+<td><strong>Parakeet TDT / Canary</strong></td>
+<td>CC-BY-4.0</td>
+<td>속도는 우수하나 저작자 표시 의무가 추가됩니다. v1 에서는 Whisper(MIT) 단독으로 갑니다.</td>
+</tr>
+<tr>
+<td><strong>FFmpeg</strong></td>
+<td>LGPL 또는 GPL</td>
+<td>Steamworks SDK 와 호환되지 않을 수 있습니다. 리샘플링은 직접 구현했습니다.</td>
+</tr>
+<tr>
+<td><strong>SF Pro / SF Symbols</strong></td>
+<td>Apple 독점</td>
+<td>애플 OS 에서 실행되는 소프트웨어로 용도가 한정됩니다. Windows 앱에 쓸 수 없습니다.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>CTranslate2의 배포 이력</strong>: 0.2.2 기본 번역에서는 ONNX Runtime을 사용했습니다
+(<code>docs/ADR-001-로컬-번역-백엔드.md</code>). 개발 중인 0.3의 선택 설치 M2M100 경로에서는
+C++ worker를 직접 배포하므로 CTranslate2를 사용합니다. 기존 한영 ONNX 경로도 유지합니다.</p>
+<hr />
+<h2>상표</h2>
+<h3>플랫폼</h3>
+<p>Steam 및 Steam 로고는 Valve Corporation 의 상표입니다.
+Discord 는 Discord Inc. 의 상표입니다.
+Windows 는 Microsoft Corporation 의 상표입니다.</p>
+<h3>동봉 용어집이 다루는 게임</h3>
+<p>온말은 여러 게임에서 쓰이는 콜아웃을 알아듣도록 용어집을 동봉합니다.
+그 게임들의 이름은 각 권리자의 상표입니다.</p>
+<table>
+<thead>
+<tr>
+<th>이름</th>
+<th>권리자</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>발로란트 (VALORANT)</td>
+<td>Riot Games, Inc.</td>
+</tr>
+<tr>
+<td>배틀그라운드 (PUBG: BATTLEGROUNDS)</td>
+<td>크래프톤 주식회사</td>
+</tr>
+<tr>
+<td>에이펙스 레전드 (Apex Legends)</td>
+<td>Electronic Arts Inc.</td>
+</tr>
+<tr>
+<td>오버워치 (Overwatch)</td>
+<td>Blizzard Entertainment, Inc.</td>
+</tr>
+</tbody>
+</table>
+<h3>제휴 관계 없음</h3>
+<p><strong>온말은 위 어느 기업과도 제휴·후원·보증 관계가 없습니다.</strong>
+명칭을 사용하는 것은 오로지 <strong>온말이 무엇과 함께 동작하는지, 어떤 말을 알아듣는지를
+설명하기 위해서</strong>입니다. 온말은 이들 기업의 <strong>로고·서체·이미지를 사용하지 않습니다.</strong></p>
+<p>그 밖에 이 문서와 앱에 언급되는 모든 상표는 <strong>각 소유자의 재산</strong>입니다.</p>
+<blockquote>
+<p>판단 근거와 새 게임팩을 넣을 때 밟을 규칙은
+<code>docs/04_법률_라이선스_컴플라이언스.md</code> §8.2~§8.3 에 있습니다.</p>
+<p>⚠️ <strong>이 「동봉 용어집이 다루는 게임」 절은 홈페이지 <code>licenses.html</code> 에 일부러 넣지
+않았습니다</strong> (2026-08-06). 홈페이지는 게임 이름을 <strong>한 곳도 언급하지 않으므로</strong>
+그쪽에 귀속 고지를 둘 대상이 없고, 넣으면 30개 언어 사전에 키를 늘려야 합니다.
+<strong>이 갈라짐은 의도된 것입니다 — "동기화가 깨졌다"고 보고 옮기지 마십시오.</strong>
+홈페이지가 게임 이름을 쓰기 시작하면 그때 함께 넣으십시오.</p>
+</blockquote>
+<hr />
+<h2>라이선스 전문</h2>
+<h3>Supertonic C# text processing and inference</h3>
+<blockquote>
+<p>0.1.1부터 읽어주기(TTS) 기능, <code>Onmal.Tts</code>/<code>Onmal.Tts.Local</code> 코드, Supertonic 모델과 <code>SUPERTONIC_CODE_LICENSE.txt</code>는 배포물에 들어 있지 않습니다. 아래는 이 구성요소를 동봉했던 이전 시험 패키지(0.1.0까지)의 기록입니다.
+From 0.1.1 the read-aloud (TTS) feature, its code, the Supertonic model and <code>SUPERTONIC_CODE_LICENSE.txt</code> are no longer shipped. The text below records earlier test packages (up to 0.1.0) that included them.</p>
+</blockquote>
+<p><code>Onmal.Tts.Local</code> adapts the Supertonic C# example by Supertone Inc.
+(copyright 2025), under the MIT License. The fixed source is
+<a href="https://github.com/supertone-oss-archive/supertonic/blob/1e9799e964ea4c0dad7cde993b65c3c813a7b373/csharp/Helper.cs">https://github.com/supertone-oss-archive/supertonic/blob/1e9799e964ea4c0dad7cde993b65c3c813a7b373/csharp/Helper.cs</a>.
+Onmal adds bounded validation, cancellation, serial ownership and memory-only PCM output.
+The full code license was included at <code>licenses/SUPERTONIC_CODE_LICENSE.txt</code>.
+The model weights and presets have a separate BigScience Open RAIL-M license;
+the code license does not grant rights to those assets. This local Windows test package
+includes the fixed model revision and M1/F1 presets under models/speech-packs/supertonic-3/.
+The full model license, Korean use restrictions and AI-generation notice are included at
+licenses/supertonic-3/. Explicit model-terms acceptance remains required before use.
+Loading requires all ten assets to match the reviewed fixed revision manifest; filenames
+or file presence alone do not make the engine ready.</p>
+<p>각 라이선스의 전문은 다음에서 확인할 수 있습니다.</p>
+<ul>
+<li>MIT: <a href="https://opensource.org/licenses/MIT">https://opensource.org/licenses/MIT</a></li>
+<li>Apache-2.0: <a href="https://www.apache.org/licenses/LICENSE-2.0">https://www.apache.org/licenses/LICENSE-2.0</a></li>
+<li>ISC: <a href="https://opensource.org/licenses/ISC">https://opensource.org/licenses/ISC</a></li>
+<li>SIL OFL 1.1: <a href="https://openfontlicense.org/">https://openfontlicense.org/</a></li>
+<li>CC-BY-4.0: <a href="https://creativecommons.org/licenses/by/4.0/legalcode">https://creativecommons.org/licenses/by/4.0/legalcode</a></li>
+</ul>
   </article>
   </main>
 
