@@ -134,3 +134,13 @@
 
 .foot p { max-width: 90ch; }
 @media (max-width: 760px) { .block { padding: 4rem var(--pad); } .road li { grid-template-columns: 3rem 1fr; } }
+
+/* 2026-12-06 카드 기울이기: 마우스를 따라 살짝(최대 6도) 기울고 빛이 스친다. 마우스가 없거나 움직임 줄이기면 꺼짐 */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  [data-tilt] { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .5s cubic-bezier(.2,.7,.2,1); will-change: transform; }
+  [data-tilt].tilting { transition: transform .08s linear; }
+  [data-tilt]::after { content: ""; position: absolute; left: 0; top: 0; right: 0; aspect-ratio: 1; border-radius: 6px; pointer-events: none; opacity: var(--glare, 0); transition: opacity .4s;
+    background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,236,190,.16), transparent 55%); }
+  .shots figure[data-tilt] { position: relative; }
+  .shots figure[data-tilt]::after { aspect-ratio: 1180 / 820; }
+}

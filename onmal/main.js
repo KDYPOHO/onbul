@@ -36,3 +36,30 @@ if (heroVideo && heroArt && !window.matchMedia("(prefers-reduced-motion: reduce)
   });
   heroVideo.addEventListener("pause", () => { cancelAnimationFrame(raf); heroArt.classList.remove("live"); });
 }
+
+// 카드 기울이기 (영상·앱 화면). 마우스가 있는 기기에서만, 움직임 줄이기 설정이면 하지 않는다.
+if (window.matchMedia("(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+  for (const el of document.querySelectorAll("[data-tilt]")) {
+    let raf = 0;
+    el.addEventListener("pointermove", (e) => {
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        const r = el.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.classList.add("tilting");
+        el.style.setProperty("--ry", ((x - 0.5) * 12).toFixed(2) + "deg");
+        el.style.setProperty("--rx", ((0.5 - y) * 12).toFixed(2) + "deg");
+        el.style.setProperty("--gx", (x * 100).toFixed(1) + "%");
+        el.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+        el.style.setProperty("--glare", "1");
+      });
+    });
+    el.addEventListener("pointerleave", () => {
+      cancelAnimationFrame(raf);
+      el.classList.remove("tilting");
+      el.style.setProperty("--rx", "0deg");
+      el.style.setProperty("--ry", "0deg");
+      el.style.setProperty("--glare", "0");
+    });
+  }
+}
