@@ -47,3 +47,5 @@ p+p{margin-top:.9rem}
 .aibadge{position:absolute;left:var(--pad);bottom:1rem;z-index:2;font-size:.78rem;color:#f1dcc4;background:rgba(24,18,32,.55);padding:.25rem .7rem;border-radius:99px}
 .hero{background:#2d2140}
 @media (prefers-reduced-motion:reduce){.bgv{display:none}.hero{background:#2d2140 url(dg/scene-sunset.jpg) center/cover}.vid{background:#18121f}}
+
+.plain{padding-left:1.2rem;margin-top:1rem}.plain li{margin:.4rem 0}.plain a{color:var(--accent)}
