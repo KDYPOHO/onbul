@@ -2,101 +2,119 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<style>html.i18n-wait body{visibility:hidden}</style><script>document.documentElement.classList.add("i18n-wait");setTimeout(function(){document.documentElement.classList.remove("i18n-wait")},3000)</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>온불 — 온말 · 봉화</title>
-<meta name="description" content="온불 — 게임 음성 통역 앱 온말, 근미래 부산 5대5 전술 슈팅 봉화.">
-<link rel="icon" href="assets/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta name="theme-color" content="#101a2e">
+<title>돌아오는 길 — Return Road · 온불</title>
+<meta name="description" content="돌아오는 길 — 부산 북구를 배경으로, 서로에게 돌아가려는 공무원 부부의 이야기. 개발 중인 PC(Windows)용 감동 어드벤처. 전투 없음.">
+<link rel="icon" href="assets/dg/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/dg/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/dg/icon-192.png">
+<link rel="apple-touch-icon" href="assets/dg/apple-touch-icon.png">
+<meta name="theme-color" content="#2d2140">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="온불 Onbul">
-<meta property="og:title" content="온불 Onbul">
+<meta property="og:title" content="돌아오는 길 · Return Road">
+<meta property="og:description" content="서로에게 돌아가는 길. 개발 중인 PC용 감동 어드벤처.">
 <meta property="og:url" content="https://kdypoho.github.io/onbul/">
-<meta property="og:image" content="https://kdypoho.github.io/onbul/assets/og.jpg">
+<meta property="og:image" content="https://kdypoho.github.io/onbul/assets/dg/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kdypoho.github.io/onbul/assets/og.jpg">
+<meta name="twitter:image" content="https://kdypoho.github.io/onbul/assets/dg/og.jpg">
 <link rel="stylesheet" href="assets/base.css">
-<style>
-  :root { --bg: #13110f; --ink: #efe6d6; --muted: #a39a8a; --accent: #e3a84a; --on-accent: #13110f; }
-  .split { display: flex; min-height: 100svh; }
-  .panel { flex: 1 1 0; transition: flex-grow .7s cubic-bezier(.2,.7,.2,1); }
-  .split:hover .panel { flex-grow: .75; } .split .panel:hover, .split .panel:focus-visible { flex-grow: 1.35; }
-  .panel { position: relative; overflow: hidden; display: grid; align-items: end; text-decoration: none; color: var(--ink); isolation: isolate; }
-  .panel canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; transition: filter .5s; filter: brightness(.8); }
-  .panel:hover canvas, .panel:focus-visible canvas { filter: brightness(1.08); }
-  .panel:focus-visible { outline-offset: -6px; }
-  .copy { padding: 0 clamp(1.2rem, 4vw, 4rem) clamp(3rem, 10vh, 6rem); max-width: 34rem; }
-  .copy h2 { font: 800 clamp(3.5rem, 8vw, 6.5rem)/1 var(--serif); }
-  .copy .logo-img { width: min(70%, 380px); height: auto; margin-left: -4%; }
-  .copy .what { margin-top: .5rem; font: 400 clamp(1.1rem, 2vw, 1.45rem)/1.45 var(--serif); }
-  .copy p:not(.what) { margin-top: .8rem; color: var(--muted); max-width: 36ch; }
-  .copy .go { display: inline-block; margin-top: 1.4rem; font-weight: 700; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
-  .onmal .copy h2 { color: #f2e8d6; } .onmal .go { color: #d9a84e; }
-  .bonghwa .copy h2 { color: #ebe4d3; } .bonghwa .go { color: #f2a541; }
-  .bonghwa { border-left: 1px solid rgba(239,230,214,.12); }
-  .intro .brand { width: min(46vw, 240px); height: auto; margin: 0 auto .4rem; }
-  .intro { position: absolute; top: 4.2rem; left: 50%; translate: -50% 0; text-align: center; width: min(90%, 30rem); font-size: .95rem; color: var(--muted); z-index: 2; pointer-events: none; }
-  @media (max-width: 760px) {
-    .split { flex-direction: column; }
-    .split:hover .panel, .split .panel:hover { flex-grow: 1; }
-    .panel { min-height: 80svh; }
-    .bonghwa { border-left: 0; border-top: 1px solid rgba(239,230,214,.12); }
-    .intro { position: static; translate: none; margin: 5rem auto 0; padding: 0 1rem; }
-  }
-</style>
+<link rel="stylesheet" href="assets/dg.css">
 </head>
 <body>
 <header class="bar">
-  <a class="home" href="./"><img src="assets/onbul-icon.png" alt="" width="34" height="34">온불</a>
-  <nav aria-label="제품">
-    <a href="onmal/">온말</a>
-    <a href="bonghwa/">봉화</a>
-  </nav>
-  <select class="langsel" data-langsel aria-label="언어 선택"></select>
+  <a class="home" href="./"><img src="assets/dg/favicon-32.png" alt="" width="30" height="30">돌아오는 길 <small>· 온불</small></a>
+  <nav aria-label="바로가기"><a href="#story">이야기</a><a href="#people">두 사람</a><a href="#flow">흐름</a><a href="#about">게임 소개</a><a href="#status">개발 현황</a><a href="#studio">온불</a></nav>
 </header>
 <main>
-  <div class="intro"><img src="assets/onbul-logo.svg" alt="온불" class="brand"><p>온 세상의 말에 불을 밝히다. 온불이 만드는 두 가지.<br>공적인 업무를 병행하는 1인 개발자가 만듭니다.</p></div>
-  <div class="split">
-    <a class="panel onmal" href="onmal/">
-      <canvas id="wave" aria-hidden="true"></canvas>
-      <div class="copy">
-        <h2><img src="onmal/logo.svg" alt="온말" class="logo-img"></h2>
-        <p class="what">외국 팀원의 말이 게임 화면 위 자막으로.</p>
-        <p>내 PC에서 듣고 번역하는 무료 음성 통역 앱. 계정도 광고도 없습니다.</p>
-        <span class="go">온말 보러 가기</span>
-      </div>
-    </a>
-    <a class="panel bonghwa" href="bonghwa/">
-      <canvas id="fire" aria-hidden="true"></canvas>
-      <div class="copy">
-        <h2><img src="bonghwa/img/logo.svg" alt="봉화" class="logo-img"></h2>
-        <p class="what">근미래 부산, 봉수대에 불이 오른다.</p>
-        <p>불씨단과 등대지기가 맞붙는 5대5 라운드전 전술 슈팅. Steam 무료 출시 예정.</p>
-        <span class="go">봉화 보러 가기</span>
-      </div>
-    </a>
+<div class="hero">
+  <video class="bgv" autoplay muted loop playsinline preload="metadata" poster="assets/dg/scene-sunset.jpg" aria-hidden="true"><source src="assets/dg/scene-sunset.mp4" type="video/mp4"></video>
+  <div class="shade" aria-hidden="true"></div>
+  <p class="aibadge">AI로 만든 개념 영상 · AI-generated concept video</p>
+  <div class="hero-in">
+    <h1>돌아오는 길</h1>
+    <img class="logo" src="assets/dg/logo.png" alt="돌아오는 길" width="1156" height="468">
+    <p class="tag">집으로, 서로에게 돌아가는 길.<small>The road back to each other.</small></p>
+    <span class="badge">개발 중 · In development</span>
   </div>
+</div>
+
+<section id="story" class="vid"><video class="bgv" autoplay muted loop playsinline preload="none" poster="assets/dg/scene-market.jpg" aria-hidden="true"><source src="assets/dg/scene-market.mp4" type="video/mp4"></video><div class="shade" aria-hidden="true"></div><div class="wrap">
+  <h2>이야기<small>Story</small></h2>
+  <p class="lead">부산 북구의 평범한 하루. 구포시장에는 사람들이 오가고, 구청과 행정복지센터에는 오늘도 민원이 쌓입니다.</p>
+  <p class="lead">그러다 속보가 하나둘 들어옵니다. 그리고 큰 지진. 이어서 기침으로만 옮는 낯선 병이 퍼지며 오해와 불안이 거리를 덮습니다.</p>
+  <p class="lead">총도, 싸움도 없습니다. 재난 속에서 사람들을 설득하고 지키며, 서로에게 돌아가려는 두 사람의 이야기입니다.</p>
+</div></section>
+
+<section id="people"><div class="wrap">
+  <h2>두 사람<small>The two of you play</small></h2>
+  <p>초등학교 동창으로 만나 어른이 되어 부부가 된 두 사람. 번갈아 조작하며 같은 목표를 향해 갑니다.</p>
+  <div class="grid">
+    <div class="card"><h3>다온</h3><span class="en">Daon</span><p>북구청 안전 팀장(6급). 재난 상황판을 보며 판단을 내리고 사람들을 이끕니다.</p></div>
+    <div class="card"><h3>한결</h3><span class="en">Hangyeol</span><p>행정복지센터 주무관(7급). 가장 가까운 곳에서 주민을 만나고 챙깁니다.</p></div>
+    <div class="card"><h3>그리고 이웃들</h3><span class="en">And the neighbors</span><p>상인, 어르신, 아이들, 사회복무요원까지. 모두 가상의 인물이에요.</p></div>
+  </div>
+</div></section>
+
+<section id="flow" class="vid"><video class="bgv" autoplay muted loop playsinline preload="none" poster="assets/dg/scene-fog.jpg" aria-hidden="true"><source src="assets/dg/scene-fog.mp4" type="video/mp4"></video><div class="shade" aria-hidden="true"></div><div class="wrap">
+  <h2>이야기의 흐름<small>How the days unfold</small></h2>
+  <ol class="steps">
+    <li><div><b>평범한 하루</b>공무원의 일상을 따라가며 두 사람과 동네에 정이 들어요.</div></li>
+    <li><div><b>속보</b>하나둘 들어오는 뉴스. 아직은 “설마” 하는 마음입니다.</div></li>
+    <li><div><b>대지진</b>모든 것이 바뀌는 날. 짧은 시간 안에 판단해야 합니다.</div></li>
+    <li><div><b>기침으로만 옮는 병</b>무서운 소문과 오해 속에서, 설득하고 지키는 길을 찾습니다.</div></li>
+  </ol>
+  <p class="note">장면마다 긴장이 이어지지만, 끝에는 따뜻한 마음이 남도록 만들고 있어요. 전체 10장 구성이며, 먼저 한 장면씩 완성해 가고 있습니다.</p>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>게임 소개<small>About the game</small></h2>
+  <div class="grid">
+    <div class="card"><h3>감동 어드벤처</h3><span class="en">Story adventure</span><p>전투 없이 선택과 대화, 이동으로 이야기를 풀어 가요.</p></div>
+    <div class="card"><h3>실제 같은 북구</h3><span class="en">A real-feeling Buk-gu</span><p>실제 북구 지형과 구포시장을 바탕으로, 가상의 이야기를 담습니다.</p></div>
+    <div class="card"><h3>그날의 날씨</h3><span class="en">Real Busan weather</span><p>부산의 실제 날씨 자료를 참고해 하늘과 공기를 만듭니다.</p></div>
+    <div class="card"><h3>소리와 그래픽</h3><span class="en">Sound & visuals</span><p>언리얼 엔진 5로, 공간감 있는 소리와 현실감 있는 화면을 목표로 합니다.</p></div>
+    <div class="card"><h3>부산 사투리 음성</h3><span class="en">Busan-dialect voices</span><p>한국어 음성이 기본이며, 영어 기본 화면과 여러 언어 자막을 준비합니다.</p></div>
+    <div class="card"><h3>패드도, 키보드도</h3><span class="en">Controller or keyboard</span><p>콘솔 게임처럼 패드를 권장하고, 키보드·마우스도 지원합니다.</p></div>
+  </div>
+</div></section>
+
+<section id="status"><div class="wrap">
+  <h2>개발 현황<small>Status</small></h2>
+  <table class="facts">
+    <tr><th>상태</th><td>개발 중입니다. 판매·출시일·가격은 아직 정해지지 않았어요.</td></tr>
+    <tr><th>플랫폼</th><td>PC (Windows) · Unreal Engine 5</td></tr>
+    <tr><th>이용 등급</th><td>15세 이용가를 목표로 만들고 있으며, 출시 전에 등급 심의를 받을 예정이에요.</td></tr>
+    <tr><th>개인정보</th><td>게임은 이야기를 즐기는 데 필요한 것 외에는 아무것도 밖으로 보내지 않도록 만듭니다. 이 사이트도 방문 정보를 수집하지 않고 쿠키·분석 도구를 쓰지 않아요.</td></tr>
+  </table>
+  <p class="note"><b>AI 사용 안내 · AI disclosure</b><br>이 프로젝트의 소개용 영상과 일부 그림은 생성형 AI(Higgsfield 등)의 도움을 받아 만든 <b>개념 자료</b>이며, 실제 게임 화면이 아닙니다. 이 페이지 배경의 움직이는 장면도 AI로 만든 영상이며 실제 촬영이나 실제 게임 화면이 아닙니다. 로고와 나머지 그림은 직접 디자인했어요.</p>
+  <p class="note"><b>가상 안내 · Fiction</b><br>이야기의 인물, 기관, 방송사, 로고, 사건은 모두 가상입니다. 실제 인물·단체와 관계가 없습니다. 실제 지명과 지형은 배경으로만 사용합니다.</p>
+  <div class="links">
+    <a class="btn" href="https://discord.gg/W6rv7ABFpy" target="_blank" rel="noopener">디스코드에서 소식 받기</a>
+    <a class="btn ghost" href="https://www.instagram.com/onbul.studio/" target="_blank" rel="noopener">인스타그램</a>
+  </div>
+</div></section>
+<section id="studio"><div class="wrap">
+  <h2>만드는 곳, 온불<small>About Onbul</small></h2>
+  <p class="lead">온 세상의 말에 불을 밝히다.</p>
+  <p>온불(Onbul)은 사람 사이의 말과 마음이 닿도록 돕는 것을 만드는 1인 개발 스튜디오입니다. 온불은 공적인 일을 합니다. 공적인 업무를 병행하는 1인 개발자가 한 걸음씩 만들기 때문에 속도는 느리지만, 하나를 만들면 끝까지 돌봅니다.</p>
+  <ul class="plain">
+    <li>돌아오는 길 — 개발 중인 이야기 어드벤처 (이 페이지)</li>
+    <li>게임에서 개인정보를 모으지 않는 것을 원칙으로 합니다. <a href="dg/privacy.html">개인정보 처리방침</a></li>
+    <li>소식과 문의는 디스코드와 인스타그램에서 받습니다.</li>
+  </ul>
+</div></section>
 </main>
 <footer class="foot">
   <div class="foot-links">
-    <a href="onmal/">온말</a>
-    <a href="bonghwa/">봉화</a>
     <a href="https://www.instagram.com/onbul.studio/" target="_blank" rel="noopener">온불 인스타그램</a>
     <a href="https://discord.gg/W6rv7ABFpy" target="_blank" rel="noopener">온불 디스코드</a>
+    <a href="dg/privacy.html">돌아오는 길 개인정보 처리방침</a>
+    <a href="onmal/legal/privacy.html">온말 개인정보 처리방침</a>
   </div>
-  <p>온불은 공적인 업무를 병행하는 1인 개발자가 만듭니다. 답변이 늦어질 수 있습니다.</p>
+  <p>온불은 공적인 일을 합니다. 공적인 업무를 병행하는 1인 개발자가 만들기 때문에 답변이 늦어질 수 있습니다.</p>
   <p>이 사이트는 방문 정보를 수집하지 않고 쿠키와 분석 도구를 쓰지 않습니다. © 2026 온불</p>
 </footer>
-<script type="module">
-  import { voiceField, fireScene } from "./assets/scenes.js";
-  import { initLang } from "./assets/i18n.js";
-  initLang();
-  voiceField(document.getElementById("wave"));
-  fireScene(document.getElementById("fire"));
-</script>
 </body>
 </html>

@@ -1,0 +1,51 @@
+:root{--bg:#1c1626;--bg2:#2a2036;--ink:#f6ecdc;--muted:#bfb2a6;--accent:#f0a56a;--on-accent:#1c1626;--card:rgba(255,244,226,.06);--line:rgba(255,244,226,.16)}
+body{background:var(--bg)}
+.bar{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.hero{position:relative;min-height:100svh;display:grid;place-items:center;text-align:center;overflow:hidden;isolation:isolate;
+ background:linear-gradient(#2d2140 0%,#68404a 38%,#b86a52 62%,#ee9462 74%,#5a456a 74.2%,#3b2d4d 100%);padding:6rem var(--pad) 8rem}
+.hero .sun{position:absolute;left:50%;top:52%;width:min(70vw,620px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(circle,rgba(255,206,140,.55),rgba(255,160,100,0) 65%);z-index:-1;animation:breathe 7s ease-in-out infinite}
+.hills{position:absolute;inset:auto 0 0;width:100%;height:42%;z-index:-1}
+.road{position:absolute;left:50%;bottom:0;translate:-50% 0;height:40%;width:min(90vw,520px);z-index:0;overflow:visible}
+.road path{fill:none;stroke:#ffe9c4;stroke-width:9;stroke-linecap:round;stroke-dasharray:.1 22;filter:drop-shadow(0 0 6px rgba(255,220,160,.9));animation:walk 14s linear infinite}
+.hero-in{position:relative;z-index:1;margin-top:-6vh}
+.hero .logo{width:min(82vw,560px);height:auto;margin:0 auto;filter:drop-shadow(0 0 22px rgba(255,200,140,.55))}
+.hero h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.tag{font:400 clamp(1.15rem,2.6vw,1.6rem)/1.5 var(--serif);margin-top:1rem;text-shadow:0 2px 18px rgba(30,15,30,.6)}
+.tag small{display:block;font:400 .95rem var(--sans);color:#f1dcc4;margin-top:.3rem}
+.badge{display:inline-block;margin-top:1.4rem;padding:.4rem 1rem;border-radius:99px;border:1px solid rgba(255,233,196,.6);font-weight:700;font-size:.95rem;background:rgba(30,15,30,.35)}
+@keyframes walk{to{stroke-dashoffset:-440}}
+@keyframes breathe{50%{scale:1.08;opacity:.85}}
+section{padding:clamp(3.5rem,9vw,7rem) var(--pad)}
+section:nth-of-type(even){background:var(--bg2)}
+.wrap{max-width:62rem;margin:0 auto}
+h2{font:800 clamp(1.8rem,4.2vw,2.6rem)/1.25 var(--serif);margin-bottom:1.2rem;color:#ffe9c4}
+h2 small{display:block;font:400 .9rem var(--sans);color:var(--muted);margin-top:.4rem;letter-spacing:.02em}
+p+p{margin-top:.9rem}
+.lead{font:400 clamp(1.15rem,2.3vw,1.4rem)/1.8 var(--serif);max-width:38rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));margin-top:1.8rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:1.4rem}
+.card h3{font:700 1.15rem var(--sans);color:var(--accent);margin-bottom:.35rem}
+.card .en{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.6rem}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:1rem;margin-top:1.8rem}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3rem 1fr;gap:1rem;align-items:start;padding:1rem 0;border-top:1px solid var(--line)}
+.steps li::before{content:counter(s);font:800 2rem/1 var(--serif);color:var(--accent)}
+.steps b{display:block;font-size:1.1rem}
+.facts{width:100%;border-collapse:collapse;margin-top:1.4rem}
+.facts th,.facts td{text-align:left;padding:.8rem .6rem;border-top:1px solid var(--line);vertical-align:top}
+.facts th{width:9rem;color:var(--muted);font-weight:700}
+.note{margin-top:1.4rem;padding:1.1rem 1.3rem;border-left:3px solid var(--accent);background:var(--card);font-size:.98rem;color:#e9dccb}
+.links{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+@media (max-width:760px){.bar nav{display:none}.facts th{width:6.5rem}.hero{padding-bottom:9rem}}
+@media (prefers-reduced-motion:reduce){.road path,.hero .sun{animation:none}}
+
+.bgv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(28,22,38,.35),rgba(28,22,38,.15) 40%,rgba(28,22,38,.8))}
+.vid{position:relative;overflow:hidden;isolation:isolate;background:var(--bg)}
+.vid .shade{background:rgba(24,18,32,.72)}
+.vid:nth-of-type(even){background:var(--bg)}
+.aibadge{position:absolute;left:var(--pad);bottom:1rem;z-index:2;font-size:.78rem;color:#f1dcc4;background:rgba(24,18,32,.55);padding:.25rem .7rem;border-radius:99px}
+.hero{background:#2d2140}
+@media (prefers-reduced-motion:reduce){.bgv{display:none}.hero{background:#2d2140 url(dg/scene-sunset.jpg) center/cover}.vid{background:#18121f}}
+
+.plain{padding-left:1.2rem;margin-top:1rem}.plain li{margin:.4rem 0}.plain a{color:var(--accent)}
