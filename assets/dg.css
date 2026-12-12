@@ -214,3 +214,5 @@ main.doc p,main.doc li{color:#e6dacb}
  .foot-in{grid-template-columns:1fr 1fr}
 }
 @media (prefers-reduced-motion:reduce){.work-img img{transition:none}.work:hover .work-img img{scale:1}}
+.wordmark{font:800 2rem/1.2 var(--serif);color:var(--cream);margin:0 0 .2rem}
+.wordmark small{font:700 .72rem var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-left:.5rem}
