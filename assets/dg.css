@@ -213,38 +213,3 @@ main.doc p,main.doc li{color:#3d3340}
  .js .rv{opacity:1;translate:0;transition:none}
  .person,.btn{transition:none}
 }
-
-/* ── 한국 전통 + 현대 ───────────────────────────── */
-/* 한지 결 */
-body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.5;mix-blend-mode:multiply;
- background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75 .12' numOctaves='3' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .2 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
-/* 색동 띠 (오방색) */
-.saek{height:6px;background:repeating-linear-gradient(90deg,#2b4a78 0 44px,#f6efe3 0 50px,#b3261e 0 94px,#f6efe3 0 100px,#dba63a 0 144px,#f6efe3 0 150px,#2f6b57 0 194px,#f6efe3 0 200px,#211a26 0 244px,#f6efe3 0 250px)}
-/* 낙관(도장) 번호 */
-.kicker::before{display:none}
-.seal{display:inline-grid;place-items:center;width:2rem;height:2rem;background:#b3261e;color:#fff3e0;font:800 .86rem/1 var(--serif);letter-spacing:0;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(255,243,224,.55),0 0 0 1px #b3261e}
-.dark .kicker{color:var(--cream)}
-/* 첫 화면: 세로쓰기 한 줄 */
-.tag-en{font:400 .95rem var(--sans);color:#f1dcc4;letter-spacing:.04em;margin-top:.2rem}
-@media (min-width:861px){
- .hero .tag{position:absolute;right:calc(var(--pad) + .5rem);top:50%;translate:0 -52%;writing-mode:vertical-rl;white-space:nowrap;font-size:clamp(1.4rem,2.1vw,1.85rem);letter-spacing:.22em;line-height:1;padding:.3rem 1.1rem .3rem 0;border-right:1px solid rgba(255,233,196,.45)}
- .hero .tag::after{content:"길";display:grid;place-items:center;writing-mode:horizontal-tb;width:1.9rem;height:1.9rem;margin:.9rem 0 0;background:#b3261e;color:#fff3e0;font:800 .95rem var(--serif);letter-spacing:0;border-radius:3px;box-shadow:inset 0 0 0 1.5px rgba(255,243,224,.5)}
- .tag-en{margin-top:.6rem}
-}
-/* 수묵 산세: 한지에서 밤으로 */
-.ridge{height:clamp(70px,11vw,170px);margin-bottom:-1px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath d='M0 110C120 60 220 90 340 70S560 20 700 60 940 100 1080 50 1320 40 1440 80V160H0Z' fill='%23211a26' fill-opacity='.16'/%3E%3Cpath d='M0 130C160 90 260 120 420 95S700 70 820 105 1100 120 1220 85 1380 95 1440 110V160H0Z' fill='%23211a26' fill-opacity='.42'/%3E%3Cpath d='M0 150C200 120 340 145 520 125S860 110 1000 135 1300 140 1440 128V160H0Z' fill='%2317121f'/%3E%3C/svg%3E") bottom/100% 100% no-repeat}
-#flow{padding-bottom:clamp(2rem,4vw,3.5rem)}
-/* 창살 무늬 (어두운 띠) */
-section.band,.foot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cpath d='M10 10H46V46H10ZM0 28H10M46 28H56M28 0V10M28 46V56' fill='none' stroke='%23ffe9c4' stroke-opacity='.055'/%3E%3C/svg%3E")}
-/* 두 사람: 옛 책 매듭(오침) */
-.person{position:relative;border-top:1px solid var(--line);border-radius:3px;padding-left:3.2rem;background:
- radial-gradient(circle,#b3261e 0 2.5px,transparent 3px) .95rem 0/8px 20% repeat-y,
- linear-gradient(var(--paper),var(--paper))}
-.person::before{content:"";position:absolute;left:calc(.95rem + 3.5px);top:0;bottom:0;width:1px;background:rgba(179,38,30,.55)}
-.person::after{content:"";position:absolute;left:2.1rem;top:0;bottom:0;width:1px;background:var(--line)}
-/* 장면 그림: 족자처럼 위아래 가는 줄 */
-.media{border-radius:4px;outline:1px solid var(--line);outline-offset:7px}
-.row h3{position:relative;padding-top:1rem}
-.row h3::before{content:"";position:absolute;left:0;top:0;width:2.2rem;height:2px;background:#b3261e}
-.app{border-radius:6px}.note,.aside{border-radius:3px}.aside{border-radius:0 3px 3px 0}
-@media (max-width:860px){.person{padding-left:3rem}.media{outline-offset:5px}}
