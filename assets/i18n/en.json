@@ -164,6 +164,7 @@
 "음성 인식과 번역에 공개 모델을 씁니다: Whisper(OpenAI, MIT), Silero VAD(MIT), OPUS-MT(Helsinki-NLP, CC BY 4.0). 전체 목록은 저작권·라이선스 문서에 있습니다.": "Open models are used for speech recognition and translation: Whisper (OpenAI, MIT), Silero VAD (MIT), OPUS-MT (Helsinki-NLP, CC BY 4.0). The full list is in the copyright and licenses document.",
 "Steam 및 Steam 로고는 Valve Corporation의 상표입니다. Discord는 Discord Inc.의 상표입니다. 게임 이름과 게임 속 명칭은 각 권리자의 상표이며, 온말은 해당 기업과 제휴하지 않았습니다.": "Steam and the Steam logo are trademarks of Valve Corporation. Discord is a trademark of Discord Inc. Game names and in-game names are trademarks of their owners, and Onmal is not affiliated with those companies.",
 "주요 메뉴": "Main menu",
+"메뉴": "Menu",
 "자막 예시": "Subtitle example",
 "온말 앱의 홈 화면. 소리 가져올 곳과 팀원이 하는 말, 내 언어를 고르는 화면": "The home screen of the Onmal app, where you choose the sound source, the language teammates speak and your own language",
 "온말 앱의 설정 화면. 자막 크기와 위치, 창 색, 앱 언어를 정하는 화면": "The settings screen of the Onmal app, where you set subtitle size and position, window color and app language",
