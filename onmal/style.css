@@ -144,3 +144,49 @@
   .shots figure[data-tilt] { position: relative; }
   .shots figure[data-tilt]::after { aspect-ratio: 1028 / 741; }
 }
+
+/* ── 2026-12-12 홈페이지(돌아오는 길)와 같은 모양: 밝은 한지색 바탕, 첫 화면·머리말·바닥글만 어두운 띠 ── */
+:root { --bg: #f6efe3; --card: #ede3d2; --paper: #fffaf1; --ink: #211a26; --muted: #6d6168; --accent: #b3261e; --on-accent: #fff7ea; --line: rgba(33,26,38,.14); --red: #b3261e; }
+body { -webkit-font-smoothing: antialiased; }
+.bar, .hero, .foot, .scene { --ink: #f6ecdc; --muted: #b9ac9f; --accent: #f0a56a; --on-accent: #1c1626; --line: rgba(255,244,226,.15); color: var(--ink); }
+.bar { padding: .7rem var(--pad); background: rgba(23,18,31,.88); border-bottom: 1px solid var(--line); }
+.home { font-size: 1rem; }
+.btn { border-radius: 99px; padding: .85rem 1.6rem; }
+.hero { --bg: #16120d; background: #16120d; }
+.hero-video { border-radius: 14px; }
+.hero-art .caption-demo { border-radius: 0 0 13px 13px; }
+.lede { color: #ffe9c4; }
+.status b { color: var(--accent); }
+
+.block { padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad); }
+.block > *, .how > *, .words > * { margin-inline: auto; }
+.block > h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); letter-spacing: -.015em; max-width: none; }
+.block > h2::before { content: ""; display: block; width: 1.8rem; height: 1px; background: var(--accent); margin-bottom: 1.1rem; }
+.block > h2, .block > .lead, .block > .note, .block > .flow, .block > .shots, .block > .scene, .block > .grid, .block > .compare, .block > .packs,
+.block > .trio, .block > .chips, .block > .points, .block > .tablewrap, .block > .road, .block > .faq { max-width: 70rem; margin-inline: auto; }
+.block > .lead { font-size: 1.08rem; }
+.block > .lead, .block > .note { padding-right: max(0px, calc(100% - 60ch)); }
+.flow li { border-top: 1px solid rgba(33,26,38,.3); position: relative; padding-top: 1.4rem; }
+.flow li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(179,38,30,.15); }
+.flow li p, .grid article p, .trio article p, .faq details p { color: #4a404d; opacity: 1; }
+.shots figure img { border-radius: 14px; box-shadow: 0 30px 60px -30px rgba(33,20,30,.55), 0 0 0 1px var(--line); }
+.scene { border-radius: 18px; margin-inline: 0; box-shadow: 0 30px 60px -30px rgba(33,20,30,.6); }
+.block > .scene { margin-left: max(0px, calc((100% - 70rem) / 2)); }
+.grid article, .trio article { background: var(--paper); border: 1px solid var(--line); border-radius: 14px; padding: 1.5rem; }
+.grid, .trio { gap: 1.1rem; }
+.grid article h3, .trio article h3, .compare h3 { font-size: 1.2rem; color: var(--ink); }
+.doc { background: var(--paper); border-radius: 14px; padding: 1.5rem; }
+.compare > div { background: var(--paper); border-radius: 14px; padding: 1.5rem; }
+.compare .bad h3 { color: #8a6a3a; } .compare .good { border-color: var(--accent); } .compare .good h3 { color: var(--accent); }
+.compare code { background: rgba(33,26,38,.08); }
+.packs li { border-color: var(--accent); color: var(--accent); background: var(--paper); }
+.chips li { background: var(--paper); }
+.points b { color: var(--accent); }
+.spec thead th { color: var(--accent); }
+.road b { color: var(--accent); }
+.faq summary { padding: .2rem 0; }
+.foot { background: #120e19; border-top: 0; padding: 3.5rem var(--pad) 2.5rem; }
+.foot > * { max-width: 70rem; margin-inline: auto; width: 100%; }
+.foot-links a { text-decoration: none; opacity: .9; font-size: .95rem; }
+.foot-links a:hover { color: var(--accent); }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) { [data-tilt]::after { border-radius: 14px; } }
