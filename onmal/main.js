@@ -3,7 +3,7 @@ initLang();
 import { voiceField } from "../assets/scenes.js";
 import { applyLinks } from "../assets/links.js";
 applyLinks("onmal");
-voiceField(document.getElementById("wave"));
+voiceField(document.getElementById("wave"), { bg: 0x0f1a2a });
 
 // 첫 화면 영상: 움직임 줄이기 설정이면 첫 장면(포스터)에 멈추고, 화면 밖이면 멈춰 배터리·CPU를 아낀다.
 const heroVideo = document.querySelector(".hero-video");

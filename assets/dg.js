@@ -17,16 +17,6 @@ if (btn) {
   addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
 }
 
-// 나타나기
-const rv = document.querySelectorAll(".rv");
-if (still || !("IntersectionObserver" in window)) rv.forEach((el) => el.classList.add("in"));
-else {
-  const io = new IntersectionObserver((es) => es.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-  }), { rootMargin: "0px 0px -8% 0px" });
-  rv.forEach((el) => io.observe(el));
-}
-
 // 지금 보고 있는 구역을 메뉴에 표시
 const links = new Map([...document.querySelectorAll('.bar nav a[href^="#"]')].map((a) => [a.hash.slice(1), a]));
 if ("IntersectionObserver" in window && links.size) {
