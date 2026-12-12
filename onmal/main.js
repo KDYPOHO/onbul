@@ -5,6 +5,16 @@ import { applyLinks } from "../assets/links.js";
 applyLinks("onmal");
 voiceField(document.getElementById("wave"), { bg: 0x0f1a2a });
 
+// 모바일 메뉴 여닫기
+const bar = document.querySelector(".bar");
+const menuBtn = document.querySelector(".menu-btn");
+if (bar && menuBtn) {
+  const close = () => { bar.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); };
+  menuBtn.addEventListener("click", () => menuBtn.setAttribute("aria-expanded", String(bar.classList.toggle("open"))));
+  bar.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", close));
+  addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
+}
+
 // 첫 화면 영상: 움직임 줄이기 설정이면 첫 장면(포스터)에 멈추고, 화면 밖이면 멈춰 배터리·CPU를 아낀다.
 const heroVideo = document.querySelector(".hero-video");
 if (heroVideo && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {

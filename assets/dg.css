@@ -81,7 +81,6 @@ p+p{margin-top:.9rem}
 .media{position:relative;margin:0;aspect-ratio:16/10;border-radius:18px;overflow:hidden;background:#1a1420;box-shadow:0 30px 60px -30px rgba(33,20,30,.55),0 0 0 1px var(--line)}
 .media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .chip{position:absolute;left:.8rem;bottom:.8rem;font-size:.72rem;color:#dfe6ec;background:rgba(15,26,42,.72);border:1px solid rgba(238,242,244,.18);padding:.2rem .65rem;border-radius:99px}
-.num{font:800 1rem var(--serif);color:var(--accent);letter-spacing:.1em}
 .row h3{font:800 clamp(1.7rem,3.4vw,2.5rem)/1.25 var(--serif);margin:.5rem 0 1rem;letter-spacing:-.01em}
 .row p{font:400 1.12rem/1.9 var(--serif);color:#3d3340}
 
@@ -94,13 +93,6 @@ p+p{margin-top:.9rem}
 .person p{color:#4a404d}
 
 /* 흐름 */
-.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.6rem}
-.steps li{counter-increment:s;position:relative;padding-top:3.6rem;border-top:1px solid rgba(20,32,46,.3)}
-.steps li::before{content:"0" counter(s);position:absolute;left:0;top:1.1rem;font:800 1.7rem/1 var(--serif);color:var(--accent)}
-.steps li::after{content:"";position:absolute;left:0;top:-5px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(31,78,121,.15)}
-.steps b{display:block;font:800 1.25rem/1.4 var(--serif);margin-bottom:.3rem}
-.steps div{color:#4a404d}
-.aside{margin-top:2.6rem;padding:1.2rem 1.5rem;border-left:3px solid var(--accent);background:var(--paper);border-radius:0 14px 14px 0;max-width:46rem;color:#4a404d}
 
 /* 게임 소개 (어두운 띠) */
 .feats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
@@ -113,9 +105,14 @@ p+p{margin-top:.9rem}
 
 /* 개발 현황 */
 .status{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(1.5rem,4vw,3.5rem);align-items:start}
-.facts{width:100%;border-collapse:collapse;border-bottom:1px solid var(--line)}
-.facts th,.facts td{text-align:left;padding:1.05rem .2rem;border-top:1px solid var(--line);vertical-align:top}
-.facts th{width:7.5rem;color:var(--accent);font-weight:700;font-size:.92rem;padding-top:1.13rem}
+.faq details{border-top:1px solid var(--line)}
+.faq details:last-child{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem;padding:1.05rem .2rem;font:800 1.15rem/1.4 var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.4rem/1 var(--sans);color:var(--accent)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{padding:0 .2rem 1.2rem;color:var(--muted);max-width:38rem}
+.faq a{color:var(--accent)}
 .notes{display:grid;gap:1rem}
 .note{padding:1.3rem 1.4rem;border:1px solid var(--line);border-radius:14px;background:var(--paper);font-size:.94rem;color:#4a404d}
 .note>b:first-child{display:block;color:var(--ink);margin-bottom:.4rem;font-size:.88rem;letter-spacing:.02em}
@@ -188,20 +185,15 @@ main.doc p,main.doc li{color:#3d3340}
  .strip div:nth-child(n+3){border-top:1px solid var(--line)}
  .row{grid-template-columns:1fr;gap:1.4rem}
  .row:nth-child(even) .media{order:0}
- .people,.steps,.status,.app{grid-template-columns:1fr}
- .steps{gap:0}
- .steps li{padding:1.3rem 0 1.3rem 3.6rem;border-top:1px solid var(--line)}
- .steps li::before{top:1.2rem}
- .steps li::after{display:none}
+ .people,.status,.app{grid-template-columns:1fr}
  .feats{grid-template-columns:1fr}
  .feat{display:grid;grid-template-columns:auto 1fr;column-gap:1.1rem;padding:1.4rem 1.2rem}
  .feat svg{grid-row:1/4;margin:0}
- .facts th{width:5.8rem}
  .app-img{min-height:0;aspect-ratio:4/3;margin:0 0 0 1.3rem}
  .foot-in{grid-template-columns:1fr 1fr}
  .foot-brand{grid-column:1/-1}
 }
-@media (min-width:861px) and (max-width:1050px){.feats{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}}
+@media (min-width:861px) and (max-width:1050px){.feats{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){
  .bgv{display:none}
  .hero{background:#1a2638 url(dg/scene-sunset.jpg) center/cover}
