@@ -203,3 +203,7 @@ body { -webkit-font-smoothing: antialiased; }
   .bar.open nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .3rem var(--pad) 1rem; background: #0f1a2a; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
   .bar.open nav a, .bar.open nav a:hover { padding: .85rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; max-width: none; font: inherit; opacity: 1; }
 }
+
+/* 첫 화면 오른쪽: 실제 앱 화면 + 자막 예시 띠 (시연 영상 대신) */
+.hero-shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
+.hero-art.shot .caption-demo { position: static; margin: 1rem auto 0; width: fit-content; max-width: 100%; display: grid; justify-items: center; text-align: center; padding: .8rem 1.4rem; background: rgba(0,0,0,.6); border: 1px solid var(--line); border-radius: 10px; }
