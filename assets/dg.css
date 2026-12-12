@@ -175,3 +175,42 @@ main.doc p,main.doc li{color:#e6dacb}
  #about .card .en{margin-bottom:.4rem}
  .hero-cta .btn{padding:.75rem 1.2rem;font-size:.95rem}
 }
+
+/* 작품 */
+.works{display:grid;gap:1.4rem;margin-top:1.8rem}
+.work{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;transition:border-color .25s}
+.work:hover{border-color:rgba(240,165,106,.55)}
+.work-img{position:relative;display:block;min-height:15rem;background:#0f0b15;overflow:hidden}
+.work-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .6s ease}
+.work-img.shot img{object-position:left top}
+.work:hover .work-img img{scale:1.04}
+.chip{position:absolute;left:.8rem;bottom:.8rem;font-size:.72rem;color:#f1dcc4;background:rgba(24,18,32,.7);border:1px solid var(--line);padding:.2rem .65rem;border-radius:99px}
+.work-txt{padding:1.8rem 1.8rem 1.6rem;display:flex;flex-direction:column}
+.work-type{font-size:.74rem;letter-spacing:.1em;color:var(--muted);text-transform:uppercase}
+.work h3{margin:.7rem 0 .2rem}
+.work h3 img{height:3.6rem;width:auto;margin-left:-.5rem}
+.work h3 img.onmal{height:4.4rem;margin:-.4rem 0 -.4rem -.6rem}
+.work-tag{font:400 1.15rem/1.5 var(--serif);color:var(--cream);margin-bottom:.6rem}
+.work-txt p:not([class]){font-size:.97rem;color:#dccfbf;margin-top:0}
+.work-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1rem;margin-top:auto;padding-top:1.3rem}
+.state{display:inline-flex;align-items:center;gap:.45rem;font-size:.82rem;font-weight:700;color:var(--cream)}
+.state::before{content:"";width:.45rem;height:.45rem;border-radius:50%;background:var(--accent)}
+.more{font-weight:700;font-size:.95rem;color:var(--accent);text-decoration:none}
+.more::after{content:" →";display:inline-block;transition:translate .2s}
+.more:hover::after{translate:4px 0}
+
+/* 맺음 띠 */
+.closing{text-align:center;isolation:isolate;padding-block:clamp(5rem,11vw,8.5rem);background:
+ linear-gradient(var(--bg2),rgba(23,18,31,.72) 30%,rgba(23,18,31,.72) 70%,#120e19),url(dg/scene-sunset.jpg) center 60%/cover}
+.closing-tag{font:800 clamp(1.7rem,4.4vw,2.8rem)/1.35 var(--serif);color:var(--cream);text-shadow:0 2px 20px rgba(20,10,20,.8)}
+.closing p+p{color:#e6dacb;margin-top:.8rem}
+.foot{border-top:0}
+.foot-in{grid-template-columns:1.5fr .8fr 1fr 1.2fr}
+
+@media (max-width:860px){
+ .work{grid-template-columns:1fr}
+ .work-img{min-height:0;aspect-ratio:16/9}
+ .work-txt{padding:1.4rem 1.3rem}
+ .foot-in{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){.work-img img{transition:none}.work:hover .work-img img{scale:1}}
