@@ -44,5 +44,5 @@ if (!still && "IntersectionObserver" in window) {
     if (e.isIntersecting) e.target.play().catch(() => {});
     else e.target.pause();
   }), { rootMargin: "200px 0px" });
-  document.querySelectorAll("video.bgv").forEach((v) => vo.observe(v));
+  document.querySelectorAll("video").forEach((v) => vo.observe(v));
 }
