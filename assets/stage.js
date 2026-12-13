@@ -29,11 +29,11 @@ export function initStage(root, opts = {}) {
   let ratio = Math.min(devicePixelRatio || 1, lite ? 1 : 1.5);
   renderer.setPixelRatio(ratio);
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  renderer.toneMappingExposure = 1.25;
 
   const HORIZON = new THREE.Color(0x2b2747), TOP = new THREE.Color(0x070a17);
   const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(HORIZON, 0.0125);
+  scene.fog = new THREE.FogExp2(HORIZON, 0.011);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
 
   // 하늘: 위는 짙은 남색, 지평선은 보랏빛
@@ -44,7 +44,7 @@ export function initStage(root, opts = {}) {
     fragmentShader: "uniform vec3 top; uniform vec3 hor; varying vec3 vP; void main(){ float h = normalize(vP).y; vec3 c = mix(hor, top, smoothstep(-.02, .45, h)); c += vec3(.25,.16,.32) * pow(1. - abs(h), 12.) * .35; gl_FragColor = vec4(c, 1.); }",
   }));
   scene.add(sky);
-  scene.add(new THREE.HemisphereLight(0x5c5a9a, 0x0b0b14, 0.9));
+  scene.add(new THREE.HemisphereLight(0x6a68b0, 0x0b0b14, 1.4));
   const moon = new THREE.DirectionalLight(0x9fa8ff, 0.55); moon.position.set(-30, 50, -20); scene.add(moon);
 
   // 길: 언덕 사이를 굽이쳐 집으로 가는 길
@@ -59,7 +59,7 @@ export function initStage(root, opts = {}) {
   // 땅 (낮은 다각형, 산 위쪽은 조금 밝게)
   const seg = lite ? 90 : 130;
   const ground = new THREE.PlaneGeometry(260, 260, seg, seg); ground.rotateX(-Math.PI / 2);
-  { const p = ground.attributes.position, col = new Float32Array(p.count * 3), lo = new THREE.Color(0x0d0f1c), hi = new THREE.Color(0x2a2944), c = new THREE.Color();
+  { const p = ground.attributes.position, col = new Float32Array(p.count * 3), lo = new THREE.Color(0x0d0f1c), hi = new THREE.Color(0x3b3864), c = new THREE.Color();
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i) - 20, h = height(x, z); p.setY(i, h); p.setZ(i, z); c.copy(lo).lerp(hi, clamp(h / 22, 0, 1)); col.set([c.r, c.g, c.b], i * 3); }
     ground.setAttribute("color", new THREE.BufferAttribute(col, 3)); ground.computeVertexNormals(); }
   scene.add(new THREE.Mesh(ground, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95 })));
@@ -94,25 +94,25 @@ export function initStage(root, opts = {}) {
     const m = new THREE.Matrix4(); poles.forEach(([x, z], i) => pole.setMatrixAt(i, m.makeTranslation(x, 1.55, z))); scene.add(pole); }
 
   // 산비탈의 집과 아파트, 그리고 창문 불빛
-  { const count = lite ? 420 : 900, box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, 0.5, 0);
-    const blocks = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x1a1a28, roughness: 0.9 }), count);
+  { const count = lite ? 520 : 1100, box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, 0.5, 0);
+    const blocks = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x262438, roughness: 0.9 }), count);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), v = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     const wp = [], wc = [], warm = new THREE.Color(0xffd28a), cool = new THREE.Color(0xc9d4ff), c = new THREE.Color();
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     let n = 0;
     for (let tries = 0; n < count && tries < count * 8; tries++) {
       const x = (rnd() - 0.5) * 150, z = 60 - rnd() * 150, d = distRoad(x, z);
-      if (d < 3.6 || d > 48) continue;
-      const h = height(x, z, d), tall = rnd() < 0.18 && d > 10, w = tall ? 2.4 + rnd() * 1.6 : 1.4 + rnd() * 1.6, hh = tall ? 6 + rnd() * 10 : 1.4 + rnd() * 2.2, dd = 1.4 + rnd() * 1.8, ry = rnd() * Math.PI;
+      if (d < 3.6 || d > 55) continue;
+      const h = height(x, z, d), tall = rnd() < 0.08 && d > 12, w = tall ? 2.4 + rnd() * 1.6 : 1.2 + rnd() * 1.4, hh = tall ? 4 + rnd() * 5 : 1 + rnd() * 1.4, dd = 1.4 + rnd() * 1.8, ry = rnd() * Math.PI;
       q.setFromAxisAngle(up, ry); s.set(w, hh, dd); v.set(x, h - 0.2, z); m.compose(v, q, s); blocks.setMatrixAt(n++, m);
       // 창문: 상자 앞뒤 면에 작은 불빛 점
       const rows = Math.max(1, Math.floor(hh / 1.1)), cols = Math.max(1, Math.floor(w / 0.9));
-      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { if (rnd() > 0.42) continue;
+      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { if (rnd() > 0.5) continue;
         const face = rnd() < 0.5 ? 1 : -1, lx = (k + 0.5) / cols * w - w / 2, ly = 0.6 + r * 1.1, lz = face * (dd / 2 + 0.05);
         const wx = x + lx * Math.cos(ry) + lz * Math.sin(ry), wz = z - lx * Math.sin(ry) + lz * Math.cos(ry);
-        wp.push(wx, h - 0.2 + ly, wz); c.copy(rnd() < 0.78 ? warm : cool).multiplyScalar(0.55 + rnd() * 0.45); wc.push(c.r, c.g, c.b); } }
+        wp.push(wx, h - 0.2 + ly, wz); c.copy(rnd() < 0.78 ? warm : cool).multiplyScalar(0.7 + rnd() * 0.5); wc.push(c.r, c.g, c.b); } }
     blocks.count = n; scene.add(blocks);
-    points(wp, wc, glowMat(0.55)); }
+    points(wp, wc, glowMat(1.1)); }
 
   // 길 끝, 집에 켜진 불빛
   const home = new THREE.Vector3(1.6, 0, -50);
@@ -136,19 +136,19 @@ export function initStage(root, opts = {}) {
 
   // 말소리 빛의 고리: 하늘 위에서 퍼져 나가는 점의 물결 (온말)
   const ringU = { t: { value: 0 }, show: { value: 0 } };
-  const ringC = new THREE.Vector3(0, 26, -30);
+  const ringC = new THREE.Vector3(0, 31, -34);
   { const rings = 26, per = 220, pos = new Float32Array(rings * per * 3), rr = new Float32Array(rings * per);
     for (let r = 0; r < rings; r++) for (let k = 0; k < per; k++) { const i = r * per + k, a = k / per * Math.PI * 2; pos.set([Math.cos(a), Math.sin(a), 0], i * 3); rr[i] = r / rings; }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3)); g.setAttribute("ring", new THREE.BufferAttribute(rr, 1));
     const m = new THREE.Points(g, new THREE.ShaderMaterial({ uniforms: { ...ringU, map: { value: dotTex } }, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: "uniform float t; uniform float show; attribute float ring; varying float a; varying vec3 c; void main(){ float ang = atan(position.y, position.x); float r = 1.2 + ring * 16.; float wave = sin(ring * 18. - t * 2.2) ; float voice = pow(max(0., sin(ang * 3. + t * .7 + ring * 4.)), 6.) * (1. - ring) ; r += wave * .25 + voice * 1.6 * show; vec3 p = vec3(cos(ang) * r, sin(ang) * r * .62, sin(ring * 9. - t) * .4); a = (1. - ring) * (.45 + .55 * max(0., wave)) * show; c = mix(vec3(1., .78, .3), vec3(.75, .72, 1.), ring); vec4 mv = modelViewMatrix * vec4(p, 1.); gl_PointSize = (2.2 + 3. * (1. - ring)) * (60. / -mv.z); gl_Position = projectionMatrix * mv; }",
+      vertexShader: "uniform float t; uniform float show; attribute float ring; varying float a; varying vec3 c; void main(){ float ang = atan(position.y, position.x); float r = 1.2 + ring * 16.; float wave = sin(ring * 18. - t * 2.2) ; float voice = pow(max(0., sin(ang * 3. + t * .7 + ring * 4.)), 6.) * (1. - ring) ; r += wave * .25 + voice * 1.6 * show; vec3 p = vec3(cos(ang) * r, sin(ang) * r * .62, sin(ring * 9. - t) * .4); a = min(1., (1.15 - ring) * (.6 + .7 * max(0., wave))) * show; c = mix(vec3(1., .78, .3), vec3(.75, .72, 1.), ring); vec4 mv = modelViewMatrix * vec4(p, 1.); gl_PointSize = (3.5 + 5. * (1. - ring)) * (60. / -mv.z); gl_Position = projectionMatrix * mv; }",
       fragmentShader: "uniform sampler2D map; varying float a; varying vec3 c; void main(){ vec4 d = texture2D(map, gl_PointCoord); gl_FragColor = vec4(c * d.a, d.a * a); }" }));
     m.position.copy(ringC); m.frustumCulled = false; scene.add(m); }
 
   // 카메라 길: 스크롤 위치(0~1)에 따라 하늘 → 길 → 집 → 하늘의 고리
   const keyP = [0, 0.24, 0.46, 0.64, 0.82, 1];
-  const camPath = new THREE.CatmullRomCurve3([[0, 40, 78], [7, 16, 42], [0.6, 1.9, 24], [-1.2, 2.1, -4], [0.5, 11, -16], [0, 26, 8]].map((p) => new THREE.Vector3(...p)));
-  const lookPath = new THREE.CatmullRomCurve3([[0, 3, -12], [0, 1.5, 4], [-1.2, 1.6, 0], [1.4, 1.6, -36], [0, 20, -40], ringC.toArray()].map((p) => new THREE.Vector3(...p)));
+  const camPath = new THREE.CatmullRomCurve3([[0, 30, 74], [7, 14, 42], [0.6, 1.9, 24], [-1.2, 2.1, -4], [0.5, 12, -16], [0, 31, 4]].map((p) => new THREE.Vector3(...p)));
+  const lookPath = new THREE.CatmullRomCurve3([[0, 2, -8], [0, 1.5, 4], [-1.2, 1.6, 0], [1.4, 1.6, -36], [0, 24, -40], ringC.toArray()].map((p) => new THREE.Vector3(...p)));
   const curveT = (p) => { let i = 0; while (i < keyP.length - 2 && p > keyP[i + 1]) i++; return (i + clamp((p - keyP[i]) / (keyP[i + 1] - keyP[i]), 0, 1)) / (keyP.length - 1); };
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), wantPos = new THREE.Vector3(), wantLook = new THREE.Vector3();
 
