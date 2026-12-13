@@ -230,3 +230,5 @@ h2, h3, .lede { text-wrap: balance; }
   .priv > h2 { align-self: end; }
   .priv .hl { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
+/* 머리말 로고: 홈페이지와 같은 규칙(30px 아이콘 + 굵은 1rem 글씨) */
+.home img { border-radius: 7px; }
