@@ -222,6 +222,11 @@ body { -webkit-font-smoothing: antialiased; }
 /* 점검 기준(unslop·Hallmark)에 맞춘 마무리 + 선 그림(hairline) */
 html, body { overflow-x: clip; }
 h2, h3, .lede { text-wrap: balance; }
-.priv { position: relative; }
-.priv .hl { width: min(20rem, 70vw); margin: 0 auto 1.5rem max(0px, calc((100% - 70rem) / 2)); --hairline-plate: #ededed; }
-@media (min-width: 900px) { .priv .hl { position: absolute; right: max(var(--pad), calc((100% - 70rem) / 2)); top: 3rem; margin: 0; width: 17rem; } .priv > h2 { padding-right: 19rem; } }
+.priv .hl { width: 100%; max-width: 30rem; margin: 0 auto 1rem; --hairline-plate: #ededed; --hairline-edge: #6f6f6f; --hairline-mid: #9a9a9a; }
+@media (min-width: 900px) {
+  .priv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: 3rem; align-items: center; padding-inline: max(var(--pad), calc((100% - 70rem) / 2)); }
+  .priv > h2, .priv > .points { grid-column: 1; margin-inline: 0; max-width: none; }
+  .priv > .points { grid-template-columns: 1fr; gap: 1.4rem; align-self: start; }
+  .priv > h2 { align-self: end; }
+  .priv .hl { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}

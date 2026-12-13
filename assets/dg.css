@@ -216,5 +216,6 @@ html,body{overflow-x:clip}
 h2,h3,.tag{text-wrap:balance}
 a,.btn,.bar,.bar nav a::after,.feat,.person{transition-timing-function:cubic-bezier(.22,1,.36,1)}
 .head.withfig{display:flex;align-items:end;justify-content:space-between;gap:2rem;max-width:none}
-.hl{width:min(22rem,40vw);flex:none;--hairline-plate:#0e0e0e;--hairline-hi:#f4c542}
-@media (max-width:860px){.head.withfig{display:block}.hl{width:min(18rem,80vw);margin:1.2rem 0 0}}
+.hl{width:min(38rem,52vw);flex:none;margin:-3rem 0 -2rem;--hairline-plate:#0e0e0e;--hairline-hi:#f4c542;--hairline-edge:#9a9a9a;--hairline-mid:#6a6a6a;--hairline-lo:#444444}
+.head.withfig{align-items:center}
+@media (max-width:860px){.head.withfig{display:block}.hl{width:100%;margin:1rem 0 0}}
