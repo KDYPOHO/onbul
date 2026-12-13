@@ -65,18 +65,19 @@ export function initStage(root, opts = {}) {
   scene.add(new THREE.Mesh(ground, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95 })));
 
   // 젖은 길: 가로등 불빛이 길게 비치는 무늬를 그림으로 만들어 덮는다
-  const rt = document.createElement("canvas"); rt.width = 64; rt.height = 1024;
-  { const g = rt.getContext("2d"); g.fillStyle = "#121426"; g.fillRect(0, 0, 64, 1024);
-    for (let y = 0; y < 1024; y += 64) { const gr = g.createRadialGradient(10, y + 30, 0, 10, y + 30, 40); gr.addColorStop(0, "rgba(255,200,110,.85)"); gr.addColorStop(1, "rgba(255,200,110,0)"); g.fillStyle = gr; g.fillRect(0, y, 64, 64);
-      const g2 = g.createRadialGradient(54, y + 2, 0, 54, y + 2, 40); g2.addColorStop(0, "rgba(255,200,110,.85)"); g2.addColorStop(1, "rgba(255,200,110,0)"); g.fillStyle = g2; g.fillRect(0, y - 32, 64, 64);
-      g.fillStyle = "rgba(244,197,66,.55)"; g.fillRect(30.5, y + 20, 3, 22); } }
-  const roadTex = new THREE.CanvasTexture(rt); roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(1, 34); roadTex.colorSpace = THREE.SRGBColorSpace;
+  const rt = document.createElement("canvas"); rt.width = 64; rt.height = 256;
+  { const g = rt.getContext("2d"); g.fillStyle = "#0f1122"; g.fillRect(0, 0, 64, 256);
+    // 가로등 하나마다 길 위에 세로로 길게 번진 불빛 한 줄 (양쪽 번갈아)
+    const streak = (x, y) => { g.save(); g.translate(x, y); g.scale(1, 4.5); const gr = g.createRadialGradient(0, 0, 0, 0, 0, 13); gr.addColorStop(0, "rgba(255,196,110,.5)"); gr.addColorStop(1, "rgba(255,196,110,0)"); g.fillStyle = gr; g.fillRect(-13, -13, 26, 26); g.restore(); };
+    streak(12, 64); streak(52, 192);
+    g.fillStyle = "rgba(244,197,66,.28)"; g.fillRect(31, 20, 2, 40); g.fillRect(31, 148, 2, 40); }
+  const roadTex = new THREE.CanvasTexture(rt); roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(1, 35); roadTex.colorSpace = THREE.SRGBColorSpace;
   { const n = 400, w = 1.9, pos = [], uv = [], idx = [];
     for (let i = 0; i <= n; i++) { const t = i / n, p = road.getPointAt(t), tg = road.getTangentAt(t), side = new THREE.Vector3(-tg.z, 0, tg.x).normalize();
       pos.push(p.x - side.x * w, 0.03, p.z - side.z * w, p.x + side.x * w, 0.03, p.z + side.z * w); uv.push(0, t, 1, t);
       if (i < n) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-    scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: roadTex, emissiveMap: roadTex, emissive: 0xffffff, emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.4, side: THREE.DoubleSide }))); }
+    scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: roadTex, emissiveMap: roadTex, emissive: 0xffffff, emissiveIntensity: 0.7, roughness: 0.3, metalness: 0.2, side: THREE.DoubleSide }))); }
 
   // 둥근 빛 그림 하나를 가로등·창문·집 불빛에 같이 쓴다
   const dot = document.createElement("canvas"); dot.width = dot.height = 64;
