@@ -1,7 +1,5 @@
 // 돌아오는 길 홈페이지: 머리말, 모바일 메뉴, 스크롤 효과, 배경 영상(보일 때만 재생). 외부 요청 없음.
-import { lineField } from "./lines.js";
 const bar = document.querySelector(".bar");
-document.querySelectorAll(".linebg").forEach((c) => lineField(c));
 const btn = document.querySelector(".menu-btn");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -38,3 +36,7 @@ if (!still && "IntersectionObserver" in window) {
   }), { rootMargin: "200px 0px" });
   document.querySelectorAll("video").forEach((v) => vo.observe(v));
 }
+
+// 선 그림(hairline): 화면에 들어올 때 한 번만 불러와 그린다. 마우스에 반응한다.
+const figs = document.querySelectorAll("[data-fig]");
+if (figs.length) import("./vendor/hairline.js").then((hl) => figs.forEach((el) => hl[el.dataset.fig]?.(el, { theme: "dark", play: true }))).catch(() => {});

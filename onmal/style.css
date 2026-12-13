@@ -211,12 +211,24 @@ body { -webkit-font-smoothing: antialiased; }
 /* 강조색은 노랑 하나. 버튼은 밝은 곳·어두운 곳 모두 노랑 바탕에 검은 글씨 */
 .btn:not(.ghost){background:#f4c542;color:#111111}
 /* 앱 화면을 담는 창 틀 */
-.win{display:block;border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden;background:#1b1b1b;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.win{display:block;border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden;background:#1b1b1b}
 .win::before{content:"";display:block;height:1.9rem;background:radial-gradient(circle,#6b6b6b 0 .28rem,transparent .3rem) .9rem 50%/.6rem .6rem no-repeat,radial-gradient(circle,#6b6b6b 0 .28rem,transparent .3rem) 1.9rem 50%/.6rem .6rem no-repeat,radial-gradient(circle,#6b6b6b 0 .28rem,transparent .3rem) 2.9rem 50%/.6rem .6rem no-repeat,#242424;border-bottom:1px solid rgba(255,255,255,.1)}
 .win img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
-.linebg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #wave{position:absolute;inset:0;width:100%;height:100%}
-.shots .win{box-shadow:0 20px 50px -28px rgba(0,0,0,.6)}
 .hero-shot{border-radius:0;border:0;box-shadow:none}
 .shots figure .win img{border-radius:0;box-shadow:none}
 .scene { background: linear-gradient(#1c1c1c, #0e0e0e); }
+
+/* 점검 기준(unslop·Hallmark)에 맞춘 마무리 + 선 그림(hairline) */
+html, body { overflow-x: clip; }
+h2, h3, .lede { text-wrap: balance; }
+.priv .hl { width: 100%; max-width: 30rem; margin: 0 auto 1rem; --hairline-plate: #ededed; --hairline-edge: #6f6f6f; --hairline-mid: #9a9a9a; }
+@media (min-width: 900px) {
+  .priv { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 30rem); column-gap: 3rem; align-items: center; padding-inline: max(var(--pad), calc((100% - 70rem) / 2)); }
+  .priv > h2, .priv > .points { grid-column: 1; margin-inline: 0; max-width: none; }
+  .priv > .points { grid-template-columns: 1fr; gap: 1.4rem; align-self: start; }
+  .priv > h2 { align-self: end; }
+  .priv .hl { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+/* 머리말 로고: 홈페이지와 같은 규칙(30px 아이콘 + 굵은 1rem 글씨) */
+.home img { border-radius: 7px; }
