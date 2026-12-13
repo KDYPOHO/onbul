@@ -40,8 +40,8 @@ export function initStage(root, opts = {}) {
   const sky = new THREE.Mesh(new THREE.SphereGeometry(300, 32, 16), new THREE.ShaderMaterial({
     side: THREE.BackSide, depthWrite: false, fog: false,
     uniforms: { top: { value: TOP }, hor: { value: HORIZON } },
-    vertexShader: "varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
-    fragmentShader: "uniform vec3 top; uniform vec3 hor; varying vec3 vP; void main(){ float h = normalize(vP).y; vec3 c = mix(hor, top, smoothstep(-.02, .45, h)); c += vec3(.25,.16,.32) * pow(1. - abs(h), 12.) * .35; gl_FragColor = vec4(c, 1.); }",
+    vertexShader: "varying vec3 vW; void main(){ vW = (modelMatrix * vec4(position,1.)).xyz; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }",
+    fragmentShader: "uniform vec3 top; uniform vec3 hor; varying vec3 vW; void main(){ float h = normalize(vW - cameraPosition).y; vec3 c = mix(hor, top, smoothstep(.0, .6, h)); c += vec3(.25,.16,.32) * pow(1. - abs(h), 12.) * .35; gl_FragColor = vec4(c, 1.); }",
   }));
   scene.add(sky);
   scene.add(new THREE.HemisphereLight(0x6a68b0, 0x0b0b14, 1.4));
@@ -66,11 +66,11 @@ export function initStage(root, opts = {}) {
 
   // 젖은 길: 가로등 불빛이 길게 비치는 무늬를 그림으로 만들어 덮는다
   const rt = document.createElement("canvas"); rt.width = 64; rt.height = 1024;
-  { const g = rt.getContext("2d"); g.fillStyle = "#08090f"; g.fillRect(0, 0, 64, 1024);
-    for (let y = 0; y < 1024; y += 64) { const gr = g.createRadialGradient(10, y + 30, 0, 10, y + 30, 40); gr.addColorStop(0, "rgba(255,200,110,.55)"); gr.addColorStop(1, "rgba(255,200,110,0)"); g.fillStyle = gr; g.fillRect(0, y, 64, 64);
-      const g2 = g.createRadialGradient(54, y + 2, 0, 54, y + 2, 40); g2.addColorStop(0, "rgba(255,200,110,.5)"); g2.addColorStop(1, "rgba(255,200,110,0)"); g.fillStyle = g2; g.fillRect(0, y - 32, 64, 64);
+  { const g = rt.getContext("2d"); g.fillStyle = "#121426"; g.fillRect(0, 0, 64, 1024);
+    for (let y = 0; y < 1024; y += 64) { const gr = g.createRadialGradient(10, y + 30, 0, 10, y + 30, 40); gr.addColorStop(0, "rgba(255,200,110,.85)"); gr.addColorStop(1, "rgba(255,200,110,0)"); g.fillStyle = gr; g.fillRect(0, y, 64, 64);
+      const g2 = g.createRadialGradient(54, y + 2, 0, 54, y + 2, 40); g2.addColorStop(0, "rgba(255,200,110,.85)"); g2.addColorStop(1, "rgba(255,200,110,0)"); g.fillStyle = g2; g.fillRect(0, y - 32, 64, 64);
       g.fillStyle = "rgba(244,197,66,.55)"; g.fillRect(30.5, y + 20, 3, 22); } }
-  const roadTex = new THREE.CanvasTexture(rt); roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(1, 18); roadTex.colorSpace = THREE.SRGBColorSpace;
+  const roadTex = new THREE.CanvasTexture(rt); roadTex.wrapT = THREE.RepeatWrapping; roadTex.repeat.set(1, 34); roadTex.colorSpace = THREE.SRGBColorSpace;
   { const n = 400, w = 1.9, pos = [], uv = [], idx = [];
     for (let i = 0; i <= n; i++) { const t = i / n, p = road.getPointAt(t), tg = road.getTangentAt(t), side = new THREE.Vector3(-tg.z, 0, tg.x).normalize();
       pos.push(p.x - side.x * w, 0.03, p.z - side.z * w, p.x + side.x * w, 0.03, p.z + side.z * w); uv.push(0, t, 1, t);
@@ -108,11 +108,11 @@ export function initStage(root, opts = {}) {
       // 창문: 상자 앞뒤 면에 작은 불빛 점
       const rows = Math.max(1, Math.floor(hh / 1.1)), cols = Math.max(1, Math.floor(w / 0.9));
       for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { if (rnd() > 0.55) continue;
-        const face = rnd() < 0.5 ? 1 : -1, lx = (k + 0.5) / cols * w - w / 2, ly = 0.6 + r * 1.1, lz = face * (dd / 2 + 0.05);
+        const face = rnd() < 0.5 ? 1 : -1, lx = (k + 0.5) / cols * w - w / 2, ly = 0.6 + r * 1.1, lz = face * (dd / 2 + 0.6);
         const wx = x + lx * Math.cos(ry) + lz * Math.sin(ry), wz = z - lx * Math.sin(ry) + lz * Math.cos(ry);
         wp.push(wx, h - 0.2 + ly, wz); c.copy(rnd() < 0.78 ? warm : cool).multiplyScalar(0.85 + rnd() * 0.5); wc.push(c.r, c.g, c.b); } }
     blocks.count = n; scene.add(blocks);
-    points(wp, wc, glowMat(1.7)); }
+    points(wp, wc, glowMat(1.35)); }
 
   // 길 끝, 집에 켜진 불빛
   const home = new THREE.Vector3(1.6, 0, -50);
