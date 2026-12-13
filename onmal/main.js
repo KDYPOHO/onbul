@@ -1,9 +1,7 @@
 import { initLang } from "../assets/i18n.js";
 initLang();
-import { lineField } from "../assets/lines.js";
 import { applyLinks } from "../assets/links.js";
 applyLinks("onmal");
-lineField(document.getElementById("wave"));
 
 // 모바일 메뉴 여닫기
 const bar = document.querySelector(".bar");
@@ -46,3 +44,7 @@ if (heroVideo && heroArt && !window.matchMedia("(prefers-reduced-motion: reduce)
   });
   heroVideo.addEventListener("pause", () => { cancelAnimationFrame(raf); heroArt.classList.remove("live"); });
 }
+
+// 선 그림(hairline): 마우스에 반응하는 금고 그림.
+const figs = document.querySelectorAll("[data-fig]");
+if (figs.length) import("../assets/vendor/hairline.js").then((hl) => figs.forEach((el) => hl[el.dataset.fig]?.(el, { theme: "light", play: true }))).catch(() => {});
