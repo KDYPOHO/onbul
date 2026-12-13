@@ -4,7 +4,7 @@ const bar = document.querySelector(".bar");
 const btn = document.querySelector(".menu-btn");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const onScroll = () => bar.classList.toggle("top", scrollY < 40 && !!document.querySelector(".hero"));
+const onScroll = () => bar.classList.toggle("top", scrollY < 40 && !!document.querySelector(".stage"));
 onScroll();
 addEventListener("scroll", onScroll, { passive: true });
 
@@ -42,4 +42,16 @@ if (!still && "IntersectionObserver" in window) {
 const figs = document.querySelectorAll("[data-fig]");
 if (figs.length) import("./vendor/hairline.js").then((hl) => figs.forEach((el) => hl[el.dataset.fig]?.(el, { theme: "dark", play: true }))).catch(() => {});
 
-initMotion({ glow: ".band, .closing, .foot" });
+// 첫 화면 3D 장면: 지금 보이는 장면 번호를 기록하고(점 표시·정지 그림), 3D는 따로 불러온다
+const stage = document.querySelector(".stage");
+if (stage) {
+  if ("IntersectionObserver" in window) {
+    const po = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) stage.dataset.now = e.target.dataset.act; }), { rootMargin: "-45% 0px -45% 0px" });
+    stage.querySelectorAll("[data-act]").forEach((p) => po.observe(p));
+    new IntersectionObserver(([e]) => stage.classList.toggle("on-screen", e.isIntersecting), { rootMargin: "-40% 0px -40% 0px" }).observe(stage);
+  }
+  const force = new URLSearchParams(location.search).has("3d");
+  import("./stage.js").then((m) => m.initStage(stage, { force })).catch(() => stage.classList.add("still"));
+}
+
+initMotion({ glow: ".band, .closing, .foot", reveal: ".panel-in > *, .panel-side > *" });

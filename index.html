@@ -35,21 +35,49 @@
   <nav id="nav" aria-label="바로가기"><a href="#story">이야기</a><a href="#people">두 사람</a><a href="#about">게임 소개</a><a href="#faq">질문</a><a href="#onmal">온말</a><a href="#studio">토닥</a><a class="cta" href="https://discord.gg/W6rv7ABFpy" target="_blank" rel="noopener">디스코드</a></nav>
 </header>
 <main>
-<div class="hero dark">
-  <video class="bgv" autoplay muted loop playsinline preload="auto" poster="assets/dg/scene-sunset.jpg" aria-hidden="true"><source src="assets/dg/scene-sunset.mp4" type="video/mp4"></video>
-  <div class="shade" aria-hidden="true"></div>
-  <div class="hero-in">
-    <span class="badge">개발 중 · In development</span>
-    <h1>돌아오는 길</h1>
-    <img class="logo" src="assets/dg/logo.png" alt="돌아오는 길" width="1156" height="468">
-    <p class="tag">집으로, 서로에게 돌아가는 길.<small>The road back to each other.</small></p>
-    <p class="logline">부산 북구를 배경으로, 서로에게 돌아가려는 공무원 부부의 이야기. 전투 없는 감동 어드벤처.</p>
-    <div class="hero-cta">
-      <a class="btn" href="https://discord.gg/W6rv7ABFpy" target="_blank" rel="noopener">디스코드에서 소식 받기</a>
-      <a class="btn ghost" href="#story">이야기 보기</a>
-    </div>
+<div class="stage dark" id="top" data-now="1">
+  <div class="stage-sticky" aria-hidden="true">
+    <img class="stage-still s1" src="assets/dg/stage-1.jpg" alt="" width="1600" height="900" decoding="async">
+    <img class="stage-still s2" src="assets/dg/stage-2.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <img class="stage-still s3" src="assets/dg/stage-3.jpg" alt="" width="1600" height="900" loading="lazy" decoding="async">
+    <canvas class="stage-gl"></canvas>
+    <div class="stage-shade"></div>
+    <p class="aibadge">코드로 그린 3D 장면 · 실제 게임 화면이 아닙니다</p>
   </div>
-  <p class="aibadge">AI로 만든 개념 영상 · AI-generated concept video</p>
+  <div class="stage-panels">
+    <section class="panel p1" data-act="1" aria-label="토닥">
+      <div class="panel-in">
+        <p class="kicker"><span>토닥</span><span>1인 개발 스튜디오</span></p>
+        <p class="display">말과 마음이<br><em>닿는 곳</em>까지.</p>
+      </div>
+      <div class="panel-side">
+        <p>사람 사이의 말과 마음이 닿도록 돕는 것을 만듭니다. 지금은 이야기 어드벤처 <b>돌아오는 길</b>과 통역 앱 <b>온말</b>을 만들고 있어요.</p>
+        <a class="scroll-hint" href="#game">아래로 내려 둘러보기</a>
+      </div>
+    </section>
+    <section class="panel p2" data-act="2" id="game" aria-label="돌아오는 길">
+      <div class="panel-in hero-in">
+        <span class="badge">개발 중 · In development</span>
+        <h1>돌아오는 길</h1>
+        <img class="logo" src="assets/dg/logo.png" alt="돌아오는 길" width="1156" height="468">
+        <p class="tag">집으로, 서로에게 <em>돌아가는 길</em>.<small>The road back to each other.</small></p>
+        <p class="logline">부산 북구를 배경으로, 서로에게 돌아가려는 공무원 부부의 이야기. 전투 없는 감동 어드벤처.</p>
+        <div class="hero-cta">
+          <a class="btn" href="https://discord.gg/W6rv7ABFpy" target="_blank" rel="noopener">디스코드에서 소식 받기</a>
+          <a class="btn ghost" href="#story">이야기 보기</a>
+        </div>
+      </div>
+    </section>
+    <section class="panel p3" data-act="3" aria-label="온말">
+      <div class="panel-in center">
+        <p class="kicker"><span>토닥의 다른 작품</span><span>온말</span></p>
+        <p class="display">모든 말이,<br><em>내 말이</em> 되도록.</p>
+        <p class="panel-sub">게임 중 팀원의 외국어 음성을 알아듣고, 번역해서 게임 화면 위 자막으로 보여 주는 무료 통역 앱이에요.</p>
+        <div class="hero-cta"><a class="btn ghost" href="onmal/">온말 보러 가기</a></div>
+      </div>
+    </section>
+  </div>
+  <ol class="stage-dots" aria-hidden="true"><li>01</li><li>02</li><li>03</li></ol>
 </div>
 <dl class="strip">
   <div><dt>장르 · Genre</dt><dd>감동 어드벤처</dd></div>
@@ -109,7 +137,7 @@
       <details><summary>개인정보를 모으나요?</summary><p>게임은 이야기를 즐기는 데 필요한 것 외에는 아무것도 밖으로 보내지 않도록 만듭니다. 이 사이트도 방문 정보를 수집하지 않고 쿠키·분석 도구를 쓰지 않아요. <a href="dg/privacy.html">개인정보 처리방침</a></p></details>
     </div>
     <div class="notes rv">
-      <p class="note"><b>AI 사용 안내 · AI disclosure</b>이 프로젝트의 소개용 영상과 일부 그림은 생성형 AI(Higgsfield 등)의 도움을 받아 만든 <b>개념 자료</b>이며, 실제 게임 화면이 아닙니다. 이 페이지 배경의 움직이는 장면도 AI로 만든 영상이며 실제 촬영이나 실제 게임 화면이 아닙니다. 로고와 나머지 그림은 직접 디자인했어요.</p>
+      <p class="note"><b>AI 사용 안내 · AI disclosure</b>이 프로젝트의 소개용 영상과 일부 그림은 생성형 AI(Higgsfield 등)의 도움을 받아 만든 <b>개념 자료</b>이며, 실제 게임 화면이 아닙니다. 첫 화면의 3D 장면은 코드로 직접 그린 그림이고, 이것도 실제 게임 화면이 아닙니다. 로고와 나머지 그림은 직접 디자인했어요.</p>
       <p class="note"><b>가상 안내 · Fiction</b>이야기의 인물, 기관, 방송사, 로고, 사건은 모두 가상입니다. 실제 인물·단체와 관계가 없습니다. 실제 지명과 지형은 배경으로만 사용합니다.</p>
     </div>
   </div>
