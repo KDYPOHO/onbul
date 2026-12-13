@@ -145,17 +145,17 @@
   .shots figure[data-tilt]::after { aspect-ratio: 1028 / 741; }
 }
 
-/* ── 2026-12-12 홈페이지(돌아오는 길)와 같은 모양: 밝은 강안개색 바탕, 첫 화면·머리말·바닥글만 어두운 띠 ── */
-:root { --bg: #eff1ee; --card: #e2e6e3; --paper: #fafbf9; --ink: #14202e; --muted: #56626e; --accent: #1f4e79; --on-accent: #ffffff; --line: rgba(20,32,46,.14); --red: #1f4e79; }
+/* ── 2026-12-12 홈페이지(돌아오는 길)와 같은 모양: 흰색·회색·검정에 강조색은 노랑 하나 바탕, 첫 화면·머리말·바닥글만 어두운 띠 ── */
+:root { --bg: #f7f7f7; --card: #ededed; --paper: #ffffff; --ink: #111111; --muted: #5f5f5f; --accent: #111111; --on-accent: #ffffff; --line: rgba(17,17,17,.14); --red: #111111; }
 body { -webkit-font-smoothing: antialiased; }
-.bar, .hero, .foot, .scene { --ink: #eef2f4; --muted: #a9b4bf; --accent: #f4c542; --on-accent: #0f1a2a; --line: rgba(238,242,244,.15); color: var(--ink); }
-.bar { padding: .7rem var(--pad); background: rgba(15,26,42,.88); border-bottom: 1px solid var(--line); }
+.bar, .hero, .foot, .scene { --ink: #f2f2f2; --muted: #a8a8a8; --accent: #f4c542; --on-accent: #0e0e0e; --line: rgba(255,255,255,.15); color: var(--ink); }
+.bar { padding: .7rem var(--pad); background: rgba(14,14,14,.88); border-bottom: 1px solid var(--line); }
 .home { font-size: 1rem; }
 .btn { border-radius: 99px; padding: .85rem 1.6rem; }
-.hero { --bg: #0f1a2a; background: #0f1a2a; }
+.hero { --bg: #0e0e0e; background: #0e0e0e; }
 .hero-video { border-radius: 14px; }
 .hero-art .caption-demo { border-radius: 0 0 13px 13px; }
-.lede { color: #fdeeb5; }
+.lede { color: #f2f2f2; }
 .status b { color: var(--accent); }
 
 .block { padding: clamp(4.5rem, 9vw, 7.5rem) var(--pad); }
@@ -166,9 +166,9 @@ body { -webkit-font-smoothing: antialiased; }
 .block > .trio, .block > .chips, .block > .points, .block > .tablewrap, .block > .road, .block > .faq { max-width: 70rem; margin-inline: auto; }
 .block > .lead { font-size: 1.08rem; }
 .block > .lead, .block > .note { padding-right: max(0px, calc(100% - 60ch)); }
-.flow li { border-top: 1px solid rgba(20,32,46,.3); position: relative; padding-top: 1.4rem; }
-.flow li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(31,78,121,.15); }
-.flow li p, .grid article p, .trio article p, .faq details p { color: #4a404d; opacity: 1; }
+.flow li { border-top: 1px solid rgba(17,17,17,.3); position: relative; padding-top: 1.4rem; }
+.flow li::before { content: ""; position: absolute; left: 0; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px rgba(17,17,17,.15); }
+.flow li p, .grid article p, .trio article p, .faq details p { color: #444444; opacity: 1; }
 .shots figure img { border-radius: 14px; box-shadow: 0 30px 60px -30px rgba(33,20,30,.55), 0 0 0 1px var(--line); }
 .scene { border-radius: 18px; margin-inline: 0; box-shadow: 0 30px 60px -30px rgba(33,20,30,.6); }
 .block > .scene { margin-left: max(0px, calc((100% - 70rem) / 2)); }
@@ -177,15 +177,15 @@ body { -webkit-font-smoothing: antialiased; }
 .grid article h3, .trio article h3, .compare h3 { font-size: 1.2rem; color: var(--ink); }
 .doc { background: var(--paper); border-radius: 14px; padding: 1.5rem; }
 .compare > div { background: var(--paper); border-radius: 14px; padding: 1.5rem; }
-.compare .bad h3 { color: #56626e; } .compare .good { border-color: var(--accent); } .compare .good h3 { color: var(--accent); }
-.compare code { background: rgba(20,32,46,.08); }
+.compare .bad h3 { color: #5f5f5f; } .compare .good { border-color: var(--accent); } .compare .good h3 { color: var(--accent); }
+.compare code { background: rgba(17,17,17,.08); }
 .packs li { border-color: var(--accent); color: var(--accent); background: var(--paper); }
 .chips li { background: var(--paper); }
 .points b { color: var(--accent); }
 .spec thead th { color: var(--accent); }
 .road b { color: var(--accent); }
 .faq summary { padding: .2rem 0; }
-.foot { background: #0a121e; border-top: 0; padding: 3.5rem var(--pad) 2.5rem; }
+.foot { background: #080808; border-top: 0; padding: 3.5rem var(--pad) 2.5rem; }
 .foot > * { max-width: 70rem; margin-inline: auto; width: 100%; }
 .foot-links a { text-decoration: none; opacity: .9; font-size: .95rem; }
 .foot-links a:hover { color: var(--accent); }
@@ -200,10 +200,23 @@ body { -webkit-font-smoothing: antialiased; }
 @media (max-width: 760px) {
   .menu-btn { display: grid; }
   .bar { gap: .6rem; }
-  .bar.open nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .3rem var(--pad) 1rem; background: #0f1a2a; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
+  .bar.open nav { display: flex; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: .3rem var(--pad) 1rem; background: #0e0e0e; border-bottom: 1px solid var(--line); font-size: 1.05rem; }
   .bar.open nav a, .bar.open nav a:hover { padding: .85rem 0; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; max-width: none; font: inherit; opacity: 1; }
 }
 
 /* 첫 화면 오른쪽: 실제 앱 화면 + 자막 예시 띠 (시연 영상 대신) */
 .hero-shot { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 30px 80px -30px rgba(0,0,0,.8); }
 .hero-art.shot .caption-demo { position: static; margin: 1rem auto 0; width: fit-content; max-width: 100%; display: grid; justify-items: center; text-align: center; padding: .8rem 1.4rem; background: rgba(0,0,0,.6); border: 1px solid var(--line); border-radius: 10px; }
+
+/* 강조색은 노랑 하나. 버튼은 밝은 곳·어두운 곳 모두 노랑 바탕에 검은 글씨 */
+.btn:not(.ghost){background:#f4c542;color:#111111}
+/* 앱 화면을 담는 창 틀 */
+.win{display:block;border:1px solid rgba(255,255,255,.16);border-radius:12px;overflow:hidden;background:#1b1b1b;box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
+.win::before{content:"";display:block;height:1.9rem;background:radial-gradient(circle,#6b6b6b 0 .28rem,transparent .3rem) .9rem 50%/.6rem .6rem no-repeat,radial-gradient(circle,#6b6b6b 0 .28rem,transparent .3rem) 1.9rem 50%/.6rem .6rem no-repeat,radial-gradient(circle,#6b6b6b 0 .28rem,transparent .3rem) 2.9rem 50%/.6rem .6rem no-repeat,#242424;border-bottom:1px solid rgba(255,255,255,.1)}
+.win img{display:block;width:100%;height:auto;border:0;border-radius:0;box-shadow:none}
+.linebg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#wave{position:absolute;inset:0;width:100%;height:100%}
+.shots .win{box-shadow:0 20px 50px -28px rgba(0,0,0,.6)}
+.hero-shot{border-radius:0;border:0;box-shadow:none}
+.shots figure .win img{border-radius:0;box-shadow:none}
+.scene { background: linear-gradient(#1c1c1c, #0e0e0e); }
