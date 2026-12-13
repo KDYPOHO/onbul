@@ -1,5 +1,7 @@
 // 돌아오는 길 홈페이지: 머리말, 모바일 메뉴, 스크롤 효과, 배경 영상(보일 때만 재생). 외부 요청 없음.
+import { lineField } from "./lines.js";
 const bar = document.querySelector(".bar");
+document.querySelectorAll(".linebg").forEach((c) => lineField(c));
 const btn = document.querySelector(".menu-btn");
 const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
