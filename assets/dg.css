@@ -219,3 +219,4 @@ a,.btn,.bar,.bar nav a::after,.feat,.person{transition-timing-function:cubic-bez
 .hl{width:min(38rem,52vw);flex:none;margin:-3rem 0 -2rem;--hairline-plate:#0e0e0e;--hairline-hi:#f4c542;--hairline-edge:#9a9a9a;--hairline-mid:#6a6a6a;--hairline-lo:#444444}
 .head.withfig{align-items:center}
 @media (max-width:860px){.head.withfig{display:block}.hl{width:100%;margin:1rem 0 0}}
+.public{font:800 clamp(1.7rem,3.6vw,2.5rem)/1.3 var(--serif);margin-bottom:1.2rem;padding-left:1rem;border-left:4px solid #f4c542}
