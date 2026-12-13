@@ -1,6 +1,7 @@
 import { initLang } from "../assets/i18n.js";
 initLang();
 import { applyLinks } from "../assets/links.js";
+import { initMotion } from "../assets/motion.js";
 applyLinks("onmal");
 
 // 모바일 메뉴 여닫기
@@ -48,3 +49,5 @@ if (heroVideo && heroArt && !window.matchMedia("(prefers-reduced-motion: reduce)
 // 선 그림(hairline): 마우스에 반응하는 금고 그림.
 const figs = document.querySelectorAll("[data-fig]");
 if (figs.length) import("../assets/vendor/hairline.js").then((hl) => figs.forEach((el) => hl[el.dataset.fig]?.(el, { theme: "light", play: true }))).catch(() => {});
+
+initMotion({ reveal: ".block > *", groups: ".flow, .shots, .grid, .trio, .compare, .packs, .chips, .points, .faq", glow: ".hero, .foot" });

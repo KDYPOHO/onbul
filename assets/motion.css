@@ -1,0 +1,75 @@
+/* 두 페이지 공통 움직임. .mo 는 motion.js 가 붙인다(자바스크립트가 없거나 움직임 줄이기 설정이면 붙지 않아 모든 내용이 그대로 보인다). */
+:root { --ease: cubic-bezier(.22, 1, .36, 1); }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* 스크롤하면 나타나기 */
+  .mo .rv { opacity: 0; transform: translateY(22px); }
+  .mo .rv.in { opacity: 1; transform: none; transition: opacity .7s var(--ease) var(--d, 0ms), transform .7s var(--ease) var(--d, 0ms); }
+
+  /* 이야기 장면: 아래에서 위로 걷히며 나타난다 */
+  .mo .row.rv .media { clip-path: inset(100% 0 0 0 round 18px); }
+  .mo .row.rv.in .media { clip-path: inset(0 round 18px); transition: clip-path 1s var(--ease) .1s; }
+  .mo .row.rv .media video, .mo .row.rv .media img { transform: scale(1.12); }
+  .mo .row.rv.in .media video, .mo .row.rv.in .media img { transform: none; transition: transform 1.4s var(--ease) .1s; }
+
+  /* 첫 화면: 붓글씨 로고가 왼쪽부터 그려지고, 글과 버튼이 차례로 올라온다 */
+  @keyframes brush { from { clip-path: inset(-12% 100% -12% -6%); opacity: .2; } to { clip-path: inset(-12% -6% -12% -6%); opacity: 1; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+  @keyframes pop { from { opacity: 0; transform: translateY(26px) scale(.96); } to { opacity: 1; transform: none; } }
+  .mo .hero .logo, .mo .hero .title img { animation: brush 1.3s var(--ease) .15s both; }
+  .mo .hero .badge { animation: rise .7s var(--ease) both; }
+  .mo .hero .tag, .mo .hero .lede { animation: rise .8s var(--ease) .75s both; }
+  .mo .hero .logline, .mo .hero .sub { animation: rise .8s var(--ease) .9s both; }
+  .mo .hero .status { animation: rise .8s var(--ease) 1s both; }
+  .mo .hero .hero-cta, .mo .hero .cta { animation: rise .8s var(--ease) 1.1s both; }
+  .mo .hero .aibadge { animation: rise .8s var(--ease) 1.4s both; }
+  .mo .hero .hero-art { animation: pop 1s var(--ease) .5s both; }
+
+  /* 온말 첫 화면: 앱 창이 천천히 떠 있고, 자막 예시는 원문 뒤에 번역이 한 글자씩 드러난다 */
+  @keyframes float { 50% { transform: translateY(-8px); } }
+  .mo .hero-art .win { animation: float 7s ease-in-out 1.6s infinite; }
+  @keyframes src { 0%, 4% { opacity: 0; } 10%, 90% { opacity: 1; } 100% { opacity: 0; } }
+  @keyframes type { 0%, 14% { clip-path: inset(0 100% 0 0); opacity: 1; } 42%, 90% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+  @keyframes type-rtl { 0%, 14% { clip-path: inset(0 0 0 100%); opacity: 1; } 42%, 90% { clip-path: inset(0 0 0 0); opacity: 1; } 100% { clip-path: inset(0 0 0 0); opacity: 0; } }
+  .mo .hero-art.shot .caption-demo .src { animation: src 7s linear 1.6s infinite both; }
+  .mo .hero-art.shot .caption-demo .dst { animation: type 7s linear 1.6s infinite both; }
+  .mo [dir="rtl"] .hero-art.shot .caption-demo .dst { animation-name: type-rtl; }
+
+  /* 제목 위 짧은 선이 그려진다 (온말) */
+  .mo .block > h2.rv::before { transform: scaleX(0); transform-origin: left; }
+  .mo .block > h2.rv.in::before { transform: none; transition: transform .8s var(--ease) .25s; }
+  .mo [dir="rtl"] .block > h2.rv::before { transform-origin: right; }
+
+  /* 버튼: 올라오고, 누르면 눌린다 */
+  .btn { transition: transform .22s var(--ease), box-shadow .22s var(--ease), filter .2s, background .2s; }
+  .btn:hover { transform: translateY(-2px); translate: none; }
+  .btn:not(.ghost):hover { box-shadow: 0 12px 26px -12px rgba(244, 197, 66, .7); }
+  .btn:active { transform: translateY(0) scale(.97); transition-duration: .08s; }
+
+  /* 카드: 살짝 떠오르고 테두리가 진해진다 */
+  .person, .feat, .note, .grid article, .trio article, .doc, .compare > *, .shots figure, .flow li {
+    transition: transform .3s var(--ease), box-shadow .3s var(--ease), border-color .3s, background .3s; }
+  .mo .rv.in:is(.person, .note, .doc, .shots figure):hover,
+  .mo .grid article.rv.in:hover, .mo .trio article.rv.in:hover { transform: translateY(-5px); transition-delay: 0s; box-shadow: 0 24px 44px -28px rgba(0, 0, 0, .45); }
+  .person:hover { translate: none; }
+  .mo .feat.rv.in:hover svg { transform: scale(1.25) rotate(-6deg); }
+  .feat svg { transition: transform .35s var(--ease); }
+  .packs li, .chips li { transition: transform .2s var(--ease), background .2s, color .2s; }
+  .packs li:hover, .chips li:hover { transform: translateY(-2px); }
+
+  /* 자주 묻는 질문: 열릴 때 답이 내려온다 */
+  @keyframes drop { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+  details[open] > p { animation: drop .35s var(--ease); }
+
+  /* 어두운 띠에서 마우스를 따라오는 은은한 빛 */
+  .glow { position: relative; }
+  .glow::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: var(--go, 0); transition: opacity .5s;
+    background: radial-gradient(460px circle at var(--gx, 50%) var(--gy, 50%), rgba(244, 197, 66, .09), transparent 70%); }
+  .glow > * { position: relative; z-index: 1; }
+}
+
+/* 위쪽 진행 막대 */
+.progress { position: fixed; inset: 0 0 auto 0; height: 2px; z-index: 30; background: #f4c542; transform: scaleX(0); transform-origin: left; pointer-events: none; }
+[dir="rtl"] .progress { transform-origin: right; }
