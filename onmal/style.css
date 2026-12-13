@@ -220,7 +220,6 @@ body { -webkit-font-smoothing: antialiased; }
 .scene { background: linear-gradient(#1c1c1c, #0e0e0e); }
 
 /* 점검 기준(unslop·Hallmark)에 맞춘 마무리 + 선 그림(hairline) */
-html, body { overflow-x: clip; }
 h2, h3, .lede { text-wrap: balance; }
 .priv .hl { width: 100%; max-width: 30rem; margin: 0 auto 1rem; --hairline-plate: #ededed; --hairline-edge: #6f6f6f; --hairline-mid: #9a9a9a; }
 @media (min-width: 900px) {
@@ -232,3 +231,17 @@ h2, h3, .lede { text-wrap: balance; }
 }
 /* 머리말 로고: 홈페이지와 같은 규칙(30px 아이콘 + 굵은 1rem 글씨) */
 .home img { border-radius: 7px; }
+
+/* 2026-12-13 글이 잘리던 곳 고침 (모바일) */
+.block > h2 + :not(.lead):not(.hl) { margin-top: 2rem; }
+@media (max-width: 760px) {
+  .block > h2 { font-size: 1.75rem; }
+  /* 자막 예시: 높이를 내용에 맞춰 첫 줄이 잘리지 않게 */
+  .scene { aspect-ratio: auto; padding: 3.4rem 1rem 1rem; }
+  .scene .subs { position: static; translate: none; width: 100%; }
+  /* 사양 표: 옆으로 밀려 잘리지 않고 화면 폭 안에서 줄바꿈 */
+  .tablewrap { overflow-x: visible; }
+  .spec { min-width: 0; table-layout: fixed; }
+  .spec th, .spec td { font-size: .84rem; padding-right: .6rem; overflow-wrap: anywhere; }
+  .spec tbody th { white-space: normal; width: 4.4rem; }
+}
