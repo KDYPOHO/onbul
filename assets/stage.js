@@ -59,7 +59,7 @@ export function initStage(root, opts = {}) {
   // 땅 (낮은 다각형, 산 위쪽은 조금 밝게)
   const seg = lite ? 90 : 130;
   const ground = new THREE.PlaneGeometry(260, 260, seg, seg); ground.rotateX(-Math.PI / 2);
-  { const p = ground.attributes.position, col = new Float32Array(p.count * 3), lo = new THREE.Color(0x0d0f1c), hi = new THREE.Color(0x3b3864), c = new THREE.Color();
+  { const p = ground.attributes.position, col = new Float32Array(p.count * 3), lo = new THREE.Color(0x16182b), hi = new THREE.Color(0x3b3864), c = new THREE.Color();
     for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i) - 20, h = height(x, z); p.setY(i, h); p.setZ(i, z); c.copy(lo).lerp(hi, clamp(h / 22, 0, 1)); col.set([c.r, c.g, c.b], i * 3); }
     ground.setAttribute("color", new THREE.BufferAttribute(col, 3)); ground.computeVertexNormals(); }
   scene.add(new THREE.Mesh(ground, new THREE.MeshStandardMaterial({ vertexColors: true, flatShading: true, roughness: 0.95 })));
@@ -76,7 +76,7 @@ export function initStage(root, opts = {}) {
       pos.push(p.x - side.x * w, 0.03, p.z - side.z * w, p.x + side.x * w, 0.03, p.z + side.z * w); uv.push(0, t, 1, t);
       if (i < n) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); } }
     const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-    scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: roadTex, emissiveMap: roadTex, emissive: 0xffffff, emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.4 }))); }
+    scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: roadTex, emissiveMap: roadTex, emissive: 0xffffff, emissiveIntensity: 0.9, roughness: 0.25, metalness: 0.4, side: THREE.DoubleSide }))); }
 
   // 둥근 빛 그림 하나를 가로등·창문·집 불빛에 같이 쓴다
   const dot = document.createElement("canvas"); dot.width = dot.height = 64;
