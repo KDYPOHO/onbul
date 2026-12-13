@@ -95,7 +95,7 @@ export function initStage(root, opts = {}) {
 
   // 산비탈의 집과 아파트, 그리고 창문 불빛
   { const count = lite ? 520 : 1100, box = new THREE.BoxGeometry(1, 1, 1); box.translate(0, 0.5, 0);
-    const blocks = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x262438, roughness: 0.9 }), count);
+    const blocks = new THREE.InstancedMesh(box, new THREE.MeshStandardMaterial({ color: 0x2a2840, emissive: 0x0e0c1c, roughness: 0.85 }), count);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), v = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
     const wp = [], wc = [], warm = new THREE.Color(0xffd28a), cool = new THREE.Color(0xc9d4ff), c = new THREE.Color();
     let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -107,12 +107,12 @@ export function initStage(root, opts = {}) {
       q.setFromAxisAngle(up, ry); s.set(w, hh, dd); v.set(x, h - 0.2, z); m.compose(v, q, s); blocks.setMatrixAt(n++, m);
       // 창문: 상자 앞뒤 면에 작은 불빛 점
       const rows = Math.max(1, Math.floor(hh / 1.1)), cols = Math.max(1, Math.floor(w / 0.9));
-      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { if (rnd() > 0.5) continue;
+      for (let r = 0; r < rows; r++) for (let k = 0; k < cols; k++) { if (rnd() > 0.55) continue;
         const face = rnd() < 0.5 ? 1 : -1, lx = (k + 0.5) / cols * w - w / 2, ly = 0.6 + r * 1.1, lz = face * (dd / 2 + 0.05);
         const wx = x + lx * Math.cos(ry) + lz * Math.sin(ry), wz = z - lx * Math.sin(ry) + lz * Math.cos(ry);
-        wp.push(wx, h - 0.2 + ly, wz); c.copy(rnd() < 0.78 ? warm : cool).multiplyScalar(0.7 + rnd() * 0.5); wc.push(c.r, c.g, c.b); } }
+        wp.push(wx, h - 0.2 + ly, wz); c.copy(rnd() < 0.78 ? warm : cool).multiplyScalar(0.85 + rnd() * 0.5); wc.push(c.r, c.g, c.b); } }
     blocks.count = n; scene.add(blocks);
-    points(wp, wc, glowMat(1.1)); }
+    points(wp, wc, glowMat(1.7)); }
 
   // 길 끝, 집에 켜진 불빛
   const home = new THREE.Vector3(1.6, 0, -50);
