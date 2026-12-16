@@ -259,6 +259,6 @@
 "Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "GPU compatible con Vulkan y 8 GB de VRAM o más (medido en una RTX 4060 de 8 GB)",
 "5 GB 사용 가능 공간": "5 GB de espacio disponible",
 "8 GB 사용 가능 공간 (SSD 권장)": "8 GB de espacio disponible (se recomienda SSD)",
-"꾸민 그림이 아니라 앱을 띄워 그대로 찍은 화면입니다. 지금 Playtest(0.6.0)의 한국 전통 테마 화면입니다. 창은 통역, 설정, 안내 세 군데뿐입니다.": "No son maquetas, sino pantallas capturadas de la app en funcionamiento: el Playtest actual (0.6.0) con el tema tradicional coreano. Solo hay tres lugares: Interpretación, Configuración y Guía.",
-"<b>안내</b>사용 방법과 법적 문서. 인터넷 없이도 읽힙니다.": "<b>Guía</b>Cómo se usa y los documentos legales. Puedes leerlos sin internet."
+"꾸민 그림이 아니라 앱을 띄워 그대로 찍은 화면입니다. 지금 Playtest(0.9.1)의 기본 화면입니다. 창은 홈, 설정, 도움말 세 군데뿐입니다.": "No son maquetas, sino pantallas capturadas de la app en funcionamiento: el Playtest actual (0.9.1) con su aspecto predeterminado. Solo hay tres lugares: Inicio, Configuración y Ayuda.",
+"<b>도움말</b>사용 방법과 법적 문서. 인터넷 없이도 읽힙니다.": "<b>Ayuda</b>Cómo se usa y los documentos legales. Puedes leerlos sin internet."
 }
