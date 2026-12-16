@@ -142,7 +142,7 @@
   [data-tilt]::after { content: ""; position: absolute; left: 0; top: 0; right: 0; aspect-ratio: 1; border-radius: 6px; pointer-events: none; opacity: var(--glare, 0); transition: opacity .4s;
     background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), rgba(255,236,190,.16), transparent 55%); }
   .shots figure[data-tilt] { position: relative; }
-  .shots figure[data-tilt]::after { aspect-ratio: 1028 / 741; }
+  .shots figure[data-tilt]::after { aspect-ratio: 1086 / 743; }
 }
 
 /* ── 2026-12-12 홈페이지(돌아오는 길)와 같은 모양: 흰색·회색·검정에 강조색은 노랑 하나 바탕, 첫 화면·머리말·바닥글만 어두운 띠 ── */
