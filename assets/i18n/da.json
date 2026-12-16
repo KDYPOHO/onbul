@@ -259,6 +259,6 @@
 "Vulkan 지원 GPU, VRAM 8GB 이상 (측정: RTX 4060 8GB)": "Grafikkort med Vulkan-understøttelse og mindst 8 GB VRAM (målt på RTX 4060 8 GB)",
 "5 GB 사용 가능 공간": "5 GB ledig plads",
 "8 GB 사용 가능 공간 (SSD 권장)": "8 GB ledig plads (SSD anbefales)",
-"꾸민 그림이 아니라 앱을 띄워 그대로 찍은 화면입니다. 지금 Playtest(0.9.0)의 한국 전통 테마 화면입니다. 창은 홈, 설정, 도움말 세 군데뿐입니다.": "Det er ikke mock-ups, men skærme fra den kørende app: den nuværende Playtest (0.9.0) med det koreanske traditionelle tema. Der er kun tre steder: Hjem, Indstillinger og Hjælp.",
+"꾸민 그림이 아니라 앱을 띄워 그대로 찍은 화면입니다. 지금 Playtest(0.9.1)의 기본 화면입니다. 창은 홈, 설정, 도움말 세 군데뿐입니다.": "Det er ikke mock-ups, men skærme fra den kørende app: den nuværende Playtest (0.9.1) med standardudseendet. Der er kun tre steder: Hjem, Indstillinger og Hjælp.",
 "<b>도움말</b>사용 방법과 법적 문서. 인터넷 없이도 읽힙니다.": "<b>Hjælp</b>Sådan bruger du den, og de juridiske dokumenter. Du kan læse dem uden internet."
 }
